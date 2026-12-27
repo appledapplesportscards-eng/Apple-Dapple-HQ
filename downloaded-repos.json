@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Comfy-Org/ComfyUI",
+    "commit": "42fcf290e59d10fc02f0ffeda9a2be8232402b88"
+  },
+  {
+    "name": "KlingAIResearch/LivePortrait",
+    "commit": "9b294b3d0536135442ea73cb01e6cb3ca7029dd3"
+  },
+  {
+    "name": "OpenTalker/SadTalker",
+    "commit": "ede53c597821f74383b1e5d4d217b1a18d36197d"
+  },
+  {
+    "name": "assafelovic/gpt-researcher",
+    "commit": "5a97acc4c0b66c6f5036210a5dfb7ccb4771303a"
+  },
+  {
+    "name": "dyad-sh/dyad",
+    "commit": "f205727bdcb93d6cd1167ba15bc75f7f41f7ed85"
+  },
+  {
+    "name": "firecrawl/firecrawl",
+    "commit": "f9f78beab42ab2d645514b072b978137822a5146"
+  },
+  {
+    "name": "ggml-org/whisper.cpp",
+    "commit": "c331e9ca30b539cb5104150cabd654b6d6cd011c"
+  },
+  {
+    "name": "knadh/listmonk",
+    "commit": "154a9a1c4aa48b6ac29e99a37049e2e0cab50cc1"
+  },
+  {
+    "name": "obsproject/obs-websocket",
+    "commit": "920bef75e5f280ab8072e1b410ab75e7f4fd743d"
+  },
+  {
+    "name": "pipecat-ai/pipecat",
+    "commit": "7d96b511273d93a84ba1a1c762a89ea3a70477e1"
+  },
+  {
+    "name": "remotion-dev/remotion",
+    "commit": "b6891efa79254b1f1fda7a2a93f32dd6d00ded14"
+  },
+  {
+    "name": "resemble-ai/chatterbox",
+    "commit": "cc812d31d4a9b05452a1b906b086f5417a4cbd4a"
+  },
+  {
+    "name": "unclecode/crawl4ai",
+    "commit": "ae5bf8403c68688cd2893b5890d32d4dda7cfb19"
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "requested": "ollama/ollama",
+    "repo": "ollama/ollama",
+    "url": "https://github.com/ollama/ollama.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "open-webui/open-webui",
+    "repo": "open-webui/open-webui",
+    "url": "https://github.com/open-webui/open-webui.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "BerriAI/litellm",
+    "repo": "BerriAI/litellm",
+    "url": "https://github.com/BerriAI/litellm.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "ggml-org/whisper.cpp",
+    "repo": "ggml-org/whisper.cpp",
+    "url": "https://github.com/ggml-org/whisper.cpp.git",
+    "branch": "master",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "hexgrad/kokoro",
+    "repo": "hexgrad/kokoro",
+    "url": "https://github.com/hexgrad/kokoro.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "resemble-ai/chatterbox",
+    "repo": "resemble-ai/chatterbox",
+    "url": "https://github.com/resemble-ai/chatterbox.git",
+    "branch": "master",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "Comfy-Org/ComfyUI",
+    "repo": "Comfy-Org/ComfyUI",
+    "url": "https://github.com/Comfy-Org/ComfyUI.git",
+    "branch": "master",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "OpenTalker/SadTalker",
+    "repo": "OpenTalker/SadTalker",
+    "url": "https://github.com/OpenTalker/SadTalker.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "KlingAIResearch/LivePortrait",
+    "repo": "KlingAIResearch/LivePortrait",
+    "url": "https://github.com/KlingAIResearch/LivePortrait.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "dyad-sh/dyad",
+    "repo": "dyad-sh/dyad",
+    "url": "https://github.com/dyad-sh/dyad.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "pipecat-ai/pipecat",
+    "repo": "pipecat-ai/pipecat",
+    "url": "https://github.com/pipecat-ai/pipecat.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "livekit/agents",
+    "repo": "livekit/agents",
+    "url": "https://github.com/livekit/agents.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "crewAIInc/crewAI",
+    "repo": "crewAIInc/crewAI",
+    "url": "https://github.com/crewAIInc/crewAI.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "remotion-dev/remotion",
+    "repo": "remotion-dev/remotion",
+    "url": "https://github.com/remotion-dev/remotion.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "unclecode/crawl4ai",
+    "repo": "unclecode/crawl4ai",
+    "url": "https://github.com/unclecode/crawl4ai.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "browser-use/browser-use",
+    "repo": "browser-use/browser-use",
+    "url": "https://github.com/browser-use/browser-use.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "assafelovic/gpt-researcher",
+    "repo": "assafelovic/gpt-researcher",
+    "url": "https://github.com/assafelovic/gpt-researcher.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "firecrawl/firecrawl",
+    "repo": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "firecrawl/firecrawl-mcp-server",
+    "repo": "firecrawl/firecrawl-mcp-server",
+    "url": "https://github.com/firecrawl/firecrawl-mcp-server.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "knadh/listmonk",
+    "repo": "knadh/listmonk",
+    "url": "https://github.com/knadh/listmonk.git",
+    "branch": "master",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "obsproject/obs-websocket",
+    "repo": "obsproject/obs-websocket",
+    "url": "https://github.com/obsproject/obs-websocket.git",
+    "branch": "master",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "stanfordnlp/dspy",
+    "repo": "stanfordnlp/dspy",
+    "url": "https://github.com/stanfordnlp/dspy.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "promptfoo/promptfoo",
+    "repo": "promptfoo/promptfoo",
+    "url": "https://github.com/promptfoo/promptfoo.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "OpenInterpreter/open-interpreter",
+    "repo": "openinterpreter/openinterpreter",
+    "url": "https://github.com/openinterpreter/openinterpreter.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "simular-ai/Agent-S",
+    "repo": "simular-ai/Agent-S",
+    "url": "https://github.com/simular-ai/Agent-S.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "ag2ai/ag2",
+    "repo": "ag2ai/ag2",
+    "url": "https://github.com/ag2ai/ag2.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "n8n-io/n8n",
+    "repo": "n8n-io/n8n",
+    "url": "https://github.com/n8n-io/n8n.git",
+    "branch": "master",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "ximilar-com/cardloader",
+    "repo": "Ximilar-com/cardloader",
+    "url": "https://github.com/Ximilar-com/cardloader.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "open-jarvis/OpenJarvis",
+    "repo": "open-jarvis/OpenJarvis",
+    "url": "https://github.com/open-jarvis/OpenJarvis.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "royshil/obs-localvocal",
+    "repo": "royshil/obs-localvocal",
+    "url": "https://github.com/royshil/obs-localvocal.git",
+    "branch": "master",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "Comfy-Org/ComfyUI-Manager",
+    "repo": "Comfy-Org/ComfyUI-Manager",
+    "url": "https://github.com/Comfy-Org/ComfyUI-Manager.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "screenpipe/screenpipe",
+    "repo": "screenpipe/screenpipe",
+    "url": "https://github.com/screenpipe/screenpipe.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "linshenkx/prompt-optimizer",
+    "repo": "linshenkx/prompt-optimizer",
+    "url": "https://github.com/linshenkx/prompt-optimizer.git",
+    "branch": "develop",
+    "archived": false,
+    "error": false
+  },
+  {
+    "requested": "fishaudio/fish-speech",
+    "repo": "fishaudio/fish-speech",
+    "url": "https://github.com/fishaudio/fish-speech.git",
+    "branch": "main",
+    "archived": false,
+    "error": false
+  }
+]

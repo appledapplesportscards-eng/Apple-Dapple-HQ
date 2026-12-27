@@ -1,30 +1,61 @@
-# Apple Dapple JARVIS HQ
+# Apple Dapple HQ for Mac
 
-Open **index.html** in Chrome or Safari to run the offline dashboard. No server, app installation, or API key is needed.
+Run the dashboard, Python backend and 69 agent roles on your own Mac. One local Ollama model handles 60 specialist roles and nine JARVIS roles. A separate prompt reviews drafts. These roles run on demand. They do not need 69 model downloads or a Paperclip account.
 
-## Get your copy
+## 1. Get HQ
 
-Accept the GitHub invitation and sign in with the account that received it. Then choose one method.
+**Received a ZIP?** Double-click it in Finder. Move the extracted folder to your home folder and name it `AI_Business_Stack`. Use a new folder. Keep any existing installation separate. Skip the Git step.
 
-**Clone with Git** — Open Terminal on a Mac or PowerShell on Windows. In the folder where you want to keep HQ, run these commands.
+**Using GitHub?** Accept the private repository invitation first. Open Terminal and run this once. If prompted, install Apple Command Line Tools and sign in to GitHub using your own account.
 
-```sh
-git clone https://github.com/appledapplesportscards-eng/Apple-Dapple-HQ.git
-cd Apple-Dapple-HQ
+```bash
+git clone https://github.com/appledapplesportscards-eng/Apple-Dapple-HQ.git "$HOME/AI_Business_Stack"
 ```
 
-**Download without Git** — On the repository page, click **Code → Download ZIP**. If someone already sent you the ZIP, use that copy. Extract it before opening the files.
+## 2. Install and start
 
-## Run HQ
+Install [Python 3.13 or newer](https://www.python.org/downloads/macos/) and [Ollama for Mac](https://ollama.com/download/mac). Open Ollama once and finish its setup. Open a new Terminal window. Run both lines.
 
-1. Open the extracted or cloned folder in Finder or File Explorer.
-2. Double-click **index.html**. If it opens in a text editor, right-click it and choose **Open With → Google Chrome**.
-3. Check that the dashboard appears, the clock ticks, and the animations move. You can disconnect from the internet and refresh the page.
+```bash
+cd "$HOME/AI_Business_Stack"
+bash setup.sh
+```
 
-Agent activity, satellite positions, and business metrics are simulated. This preview has no live backend or connected agents.
+The first run needs internet access and several GB of free storage for Qwen 3.5 2B. Setup builds the apple-dapple model if missing, checks the dashboard and runs two real chat tests. Wait for both draft and QA checks and the Ready message. Leave Terminal open.
 
-## Updates and troubleshooting
+## 3. Try it
 
-- **Repository not found or 404** — Check that you accepted the invitation and signed in with the invited account. If Git asks you to authenticate, complete the GitHub sign-in prompt.
-- **Git command not found** — Use the ZIP method above.
-- **Get updates** — If you cloned the repo, run `git pull --ff-only` inside the Apple-Dapple-HQ folder and refresh your browser. If you used a ZIP, extract the latest download into a fresh folder.
+Open [the local dashboard](http://127.0.0.1:8766/). Use the server URL. Opening the HTML directly skips the backend. Find **Assign a task**, select **JARVIS**, and enter “Plan a three-step checklist for my first card show.” Look for a draft and QA review. Try **Site Auditor** with “Summarize this finding in one sentence. Two links are broken.” Auto-select routes tasks based on their wording.
+
+Press **Control-C** in Terminal to stop HQ. Next time, open Ollama and run the following.
+
+```bash
+cd "$HOME/AI_Business_Stack"
+python3 -B orchestrator/server.py
+```
+
+## If you get stuck
+
+- **404 on GitHub** — Sign in to the invited account and accept the invite, or use the ZIP.
+- **Model offline** — Open Ollama, run `ollama list`, then rerun `bash setup.sh`. If an unrelated model already uses the name apple-dapple, setup preserves it. Review the Modelfile before replacing anything.
+- **Address already in use** — Check [HQ health](http://127.0.0.1:8766/health). Close the earlier HQ session before starting another.
+- **Check your copy** — From the project folder, run `python3 -B verify.py --chat`. For offline unit tests use `python3 -B -m unittest discover -s tests`.
+- **Update a Git clone** — Stop the server, run `git pull --ff-only` from the project folder and rerun setup. Keep private files out of commits.
+
+## Make it yours
+
+Core chat needs no paid API key. The server creates a fresh .local-token. Keep HQ on localhost. Some tools can access local apps or send drafts when configured. Review their settings and replace sample branding, location and business prompts before use. If you need external services, copy config.example.env to .env only if missing, run `chmod 600 .env`, and supply your own credentials. Never share your configured working folder.
+
+[Module notes](MODULES.md) cover optional voice, OCR, media, mobile and account integrations. Some controls reference apps, private artwork, templates or legacy reports from the original Mac. Those resources, private records, automation history, model weights and account connections are excluded. The dashboard setup checklist reflects the source machine. Use the verification commands above to check this installation.
+
+### Optional Paperclip task board
+
+Install Node.js 24 and npm. In a second Terminal run these commands from the HQ folder.
+
+```bash
+cd paperclip
+npm install --no-save paperclipai@2026.1221.0
+bash start.command
+```
+
+Open http://127.0.0.1:3100/ and create your own workspace. For a process agent use the absolute Python path from `command -v python3` as the executable. Supply two arguments, the absolute path to `paperclip/hq_agent.py` and an exact role name such as `JARVIS` or `Site Auditor`. Keep a multiword name together as one argument. Use Paperclip's own agent credentials. With HQ running, assign a sample task and check for a draft in review. The adapter can change issue status and add comments. Test it in a fresh workspace. No existing company, schedules, tasks or keys are imported. This optional integration has not been tested on a fresh Mac.

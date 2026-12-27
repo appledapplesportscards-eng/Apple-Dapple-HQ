@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Product Sourcing Intelligence · Apple Enterprises</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#090f19;color:#e6edf7;--gold:#eac17d;--cyan:#67deea;--muted:#a0b6c9;--panel:#111c2a;--line:#30475e;--green:#90e4ae}*{box-sizing:border-box}body{margin:0}main{max-width:1400px;margin:auto;padding:24px}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-.055em;margin:6px 0;color:var(--gold)}h2{font-size:20px;margin:0 0 9px;color:var(--gold);letter-spacing:-.025em}h3{font-size:16px;margin:0 0 8px}a{color:var(--cyan)}header{padding:0 0 17px;border-bottom:1px solid var(--line)}header p{max-width:800px;margin:7px 0;color:var(--muted)}.sub{font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:850}.box{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:13px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.grid>.box{margin:0}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}.row>*{flex:1;min-width:135px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips button{background:#142b38;color:#bcd4e1;border:1px solid var(--line);margin:0;padding:10px 16px}.chips button[aria-pressed=true]{background:var(--gold);color:#14171a;border-color:var(--gold)}label{display:block;font-size:16px;color:#c8d6e5;margin:8px 0}input,select,textarea{display:block;width:100%;font:inherit;color:inherit;background:#090f19;border:1px solid #3e596e;border-radius:6px;padding:10px;margin-top:4px;min-width:0}input[type=checkbox]{width:auto;display:inline;margin:0 7px 0 0}button{background:var(--gold);color:#14171a;border:0;border-radius:6px;font:700 16px system-ui;padding:11px 16px;margin-top:9px;cursor:pointer}button:disabled{opacity:.45}button.secondary{background:#263b4d;color:#e6f2ff}input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}summary{color:var(--cyan);cursor:pointer;font-weight:750;padding:8px 0}.hint{color:var(--muted);font-size:16px;margin:7px 0}.tag{display:inline-block;font-weight:750;font-size:14px;background:#183945;color:#a7eaf1;padding:4px 7px;border-radius:4px;margin:2px 4px 2px 0}.status{padding:10px 13px;white-space:pre-wrap;background:#102638;color:#a8ebff;border:1px solid var(--line);border-radius:7px;position:sticky;bottom:10px;z-index:3;margin:0}.status.error{background:#432a29;color:#ffcdba}.item{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item:first-child{border-top:0}.item p{margin:5px 0}.value{font-size:22px;color:var(--gold);font-weight:900;font-variant-numeric:tabular-nums}.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:#9ab2c7;font-size:14px;letter-spacing:.025em;text-transform:uppercase}.positive{color:var(--green)}.warn{color:#ffd18b}.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kpi div{background:#0b1520;border-radius:8px;padding:10px;min-width:0}.kpi b{display:block;font-size:20px;color:var(--gold)}.kpi span{display:block;color:var(--muted);font-size:14px}.launch{display:inline-block;background:#1d3a45;padding:9px 12px;border-radius:5px;text-decoration:none;white-space:normal;font-size:16px;font-weight:750;margin:6px 8px 0 0}.release-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.release-grid .item{padding:12px;background:#0b1520;border:1px solid var(--line);border-radius:8px}.hero-note{color:#c4d9ef}.countdown{font-variant-numeric:tabular-nums;font-size:15px;color:var(--green)}.countdown.expired{color:#ffccaa}[hidden]{display:none!important}@media(max-width:850px){.grid{grid-template-columns:1fr}.release-grid{grid-template-columns:1fr}main{padding:14px}.kpi{grid-template-columns:1fr 1fr 1fr}.kpi b{font-size:17px}}@media(max-width:390px){.row>*{min-width:120px}.box{padding:12px}.chips button{padding:8px 10px}}
+</style>
+
+</head><body><main>
+<header><a href="/">← Apple Enterprises</a><div class="sub">Sourcing desk · Evidence first</div><h1>Product Sourcing Intelligence</h1><p class="hero-note">Sports cards, Pokémon and Jordan sneakers. Find releases, log exact listing evidence, compare landed costs and calculate a disciplined maximum bid. No auto-bidding, stock reservation or purchase.</p></header>
+<div class="chips" id="filters" aria-label="Filter desk by product category"><button data-cat="all" aria-pressed="true">All</button><button data-cat="sports" aria-pressed="false">Sports cards</button><button data-cat="pokemon" aria-pressed="false">Pokémon TCG</button><button data-cat="jordan" aria-pressed="false">Jordan sneakers</button></div>
+<section class="box"><div class="sub">Verified evidence shortlist</div><h2>Highest resale potential</h2><p class="hint">Ranked by gross resale spread (median confirmed sold item-price comp minus observed landed purchase cost). This is not net profit. Only exact matches, current listing/stock checked within 24 hours, shipping and tax known; auction prices are current bids, not final prices.</p><div id="ranked"></div><div class="kpi" id="counts"></div></section>
+<div class="grid">
+<section class="box"><h2>Maximum bid calculator</h2><p class="hint">Your landed-cost target defaults to 60% of sold comp. Your remaining inventory budget is the hard cap. The tool calculates, never bids. No price guarantee.</p><form id="calculate">
+<div class="row"><label>Confirmed comp (USD)<input name="comp" id="calcComp" type="number" min=".01" step=".01" required></label><label>Target cost %<input name="target_pct" type="number" min="0" max="100" step=".01" value="60" required></label></div>
+<div class="row"><label>Remaining inventory budget<input name="budget" type="number" min=".01" step=".01" required></label><label>Inbound shipping<input name="shipping" type="number" min="0" step=".01" required placeholder="0 if free"></label></div>
+<div class="row"><label>Tax method<select id="taxMode"><option value="flat">Flat amount</option><option value="rate">Percentage (bid + shipping)</option></select></label><label id="calcTaxFlat">Tax amount<input name="tax" type="number" min="0" step=".01" placeholder="0 if none"></label><label id="calcTaxRate" hidden>Tax rate %<input name="tax_rate" type="number" min="0" max="100" step=".01"></label></div>
+<details><summary>Optional resale profit estimate</summary><div class="row"><label>Seller fee %<input name="seller_fee_pct" type="number" min="0" max="100" step=".01"></label><label>Fixed selling fee<input name="seller_fixed_fee" type="number" min="0" step=".01"></label><label>Outbound shipping<input name="outbound_shipping" type="number" min="0" step=".01"></label></div><p class="hint">Supply all three to estimate net profit; zero if none. Actual marketplace fees may differ.</p></details>
+<button>Calculate ceiling</button><div id="calcResult" aria-live="polite"></div></form></section>
+<section class="box"><h2>Find active listings</h2><p class="hint">Public eBay auction search and your own Facebook Marketplace location. Opens normal browser pages; no automatic scraping, messages or bidding.</p><form id="searchForm"><label>Search exactly<input name="query" id="searchQuery" required maxlength="220" placeholder="Air Jordan 14 IX0206-001 US Men’s 10"></label><label>Facebook region (optional)<input name="location" maxlength="100" placeholder="Lincoln, Maine"></label><label>Your Facebook Marketplace search URL (optional)<input name="fb_search_url" type="url" placeholder="https://www.facebook.com/marketplace/.../search"></label><button>Prepare search links</button><div id="searchLinks"></div></form><p class="hint">Use <a href="https://www.ebay.com/sch/i.html?LH_Auction=1" target="_blank" rel="noopener noreferrer">eBay active auctions</a> · <a href="https://www.facebook.com/marketplace/" target="_blank" rel="noopener noreferrer">Facebook Marketplace</a> manually. Verify authenticity, seller reviews, exact variant and physical condition.</p></section></div>
+<section class="box"><h2>Upcoming releases &amp; format alerts</h2><p class="hint" id="feedstatus"></p><div id="officialReleases" class="release-grid"></div><button id="refresh">Refresh sports release / news feeds</button><div id="calendar"></div><details><summary>Manufacturer and retailer source directory</summary><div id="sources"></div></details></section>
+<div class="grid">
+<section class="box"><h2>Add exact product watch</h2><p class="hint">One watch per product / source / size. Keep variants distinct. SKU/UPC needed for comparison. For Jordan, enter printed style code and size system.</p><form id="add">
+<div class="row"><label>Category<select name="category" id="watchCategory"><option value="sports">Sports Cards</option><option value="pokemon">Pokémon TCG</option><option value="jordan">Jordan sneakers</option></select></label><label id="sportLabel">Sport<select name="sport" id="sport"><option>football</option><option>basketball</option><option>baseball</option><option>hockey</option><option>soccer</option><option>other</option></select></label></div>
+<label>Exact product name<input name="product" maxlength="180" required placeholder="Year, brand, set / model"></label>
+<label id="formatLabel">Exact format<select name="format" id="format"></select></label>
+<label id="identifierLabel">UPC / manufacturer SKU<input name="identifier" maxlength="60" placeholder="Manufacturer identifier, not listing ID"></label>
+<div id="pokemonFacts" hidden><label>Expansion / set name<input name="set_name" maxlength="180" placeholder="Mega Evolution—Flowing Fists"></label><div class="row"><label>Printed language<input name="language" placeholder="English"></label><label>Booster packs per unit<input name="pack_count" type="number" min="0" max="1000" step="1" placeholder="0 only if no packs"></label></div></div>
+<div id="sneakerFacts" hidden><div class="row"><label>Nike style code<input name="style_code" placeholder="IX0206-001"></label><label>Colorway<input name="colorway" placeholder="Chartreuse"></label></div><div class="row"><label>Size system<select name="size_system"><option>US Men's</option><option>US Women's</option><option>US Big Kids</option><option>US Little Kids</option><option>US Toddler</option><option>UK</option><option>EU</option><option>CM</option></select></label><label>Exact size<input name="size" placeholder="10.5"></label></div><label>Condition<select name="condition"><option>new with box</option><option>new without box</option><option>used</option><option>other</option></select></label></div>
+<label>Exact sealed units / pairs included<input name="units" type="number" min="1" max="1000" value="1" required></label>
+<label>Retailer / source label<input name="merchant" maxlength="80" required placeholder="Target or Nike SNKRS"></label><label>Direct public product URL<input name="source_url" type="url" required placeholder="https://..."></label><label>Alert target landed USD (optional)<input name="limit" type="number" min="0" step=".01"></label><button>Add exact watch</button></form></section>
+<section class="box"><h2>Log stock &amp; landed cost</h2><p class="hint">Open the linked source and check the exact packaging or shoe size, seller, availability and total costs. Explicit zero means free; blank means unknown—not rankable.</p><form id="observe"><label>Watched exact product/source<select name="id" data-watch required></select></label><label>Availability<select name="stock"><option value="unknown">Unknown / blocked</option><option value="in_stock">In stock</option><option value="out_of_stock">Out of stock</option><option value="preorder">Preorder</option><option value="backorder">Backorder</option></select></label><div class="row"><label>Item price<input name="price" type="number" min="0" step=".01"></label><label>Currency<select name="currency"><option>USD</option><option>CAD</option><option>GBP</option><option>EUR</option></select></label></div><div class="row"><label>Shipping<input name="shipping" type="number" min="0" step=".01"></label><label>Tax<input name="tax" type="number" min="0" step=".01"></label></div><label><input type="checkbox" name="exact_match"> Confirm exact identity, condition, quantity and source availability</label><details><summary>Optional release evidence</summary><label>Release date<input name="release_date" type="date"></label><div class="row"><label>Time (only source-stated)<input name="release_time" type="time"></label><label>Source timezone<input name="release_timezone" placeholder="America/New_York"></label></div><label>Release source URL<input type="url" name="release_url"></label></details><label>Location / notes<input name="notes" maxlength="300"></label><button>Save observation</button></form></section></div>
+<div class="grid" style="margin-top:13px">
+<section class="box"><h2>Record active marketplace listing</h2><p class="hint">eBay auctions, eBay fixed price or Facebook asking price. Prices are manual snapshots and may change. Use exact item URL, not search page.</p><form id="marketForm"><label>Exact watched product<select name="id" data-watch required></select></label><div class="row"><label>Platform<select name="platform" id="platform"><option value="ebay">eBay US</option><option value="facebook">Facebook Marketplace</option></select></label><label>Listing type<select name="listing_type" id="listingType"></select></label></div><label>Direct item link<input name="listing_url" type="url" required placeholder="https://www.ebay.com/itm/..."></label><label>Availability<select name="listing_status"><option value="active">Currently active (observed)</option><option value="ended">Ended</option><option value="unavailable">Unavailable</option></select></label><label id="auctionEndLabel">Exact end date/time + offset<input name="ends_at" placeholder="2027-01-09T15:00:00-05:00"></label><div class="row"><label>Current bid / asking price<input name="price" type="number" min=".01" step=".01" required></label><label>Currency<select name="currency"><option>USD</option><option>CAD</option><option>GBP</option><option>EUR</option></select></label></div><div class="row"><label>Shipping<input name="shipping" type="number" min="0" step=".01"></label><label>Tax<input name="tax" type="number" min="0" step=".01"></label></div><label>Pickup / delivery region (required for Facebook)<input name="location" maxlength="100" placeholder="Lincoln, ME"></label><label><input type="checkbox" name="exact_match"> I checked seller, exact size, set/pack count, condition, quantity and listing status</label><label>Notes (optional)<input name="notes" maxlength="300"></label><button>Save listing snapshot</button></form></section>
+<section class="box"><h2>Record verified sold comp</h2><p class="hint">Use a confirmed buyer-paid item price, excluding shipping/tax, within 90 days. No current bids, asking prices or unconfirmed Best Offers. Owner verifies evidence; no sold API integration is claimed here.</p><form id="compForm"><label>Exact watched product<select name="id" data-watch required></select></label><label>Actual sold item price<input name="sold_price" type="number" min=".01" step=".01" required></label><div class="row"><label>Sold date<input name="sold_date" type="date" required></label><label>Currency<select name="currency"><option>USD</option><option>CAD</option><option>GBP</option><option>EUR</option></select></label></div><label>Direct sale evidence URL<input name="comp_url" type="url" required></label><label>Evidence provider<input name="source_label" required maxlength="90" placeholder="CompSniper or verified marketplace sale"></label><label><input name="exact_match" type="checkbox"> Exact like-for-like product, quantity, size/condition</label><label><input name="price_confirmed" type="checkbox"> Buyer-paid price confirmed (not asking amount)</label><label>Notes<input name="notes" maxlength="300"></label><button>Save confirmed comp</button></form><p><a href="https://example.invalid/setup-needed" target="_blank" rel="noopener noreferrer">Open existing Card Comp Desk ↗</a></p></section></div>
+<section class="box"><h2>Best exact landed costs · 24 hours</h2><div id="comparisons"></div><p class="hint">Same product name, category, manufacturer SKU, all variant fields, currency and known landed cost. No different pack-count, shoe size or condition comparisons.</p></section>
+<section class="box"><h2>All product watches &amp; evidence history</h2><div id="watches"></div></section>
+<p id="status" class="status" role="status">Loading…</p>
+</main><script>
+"use strict";const $=id=>document.getElementById(id),token="__LOCAL_TOKEN__";let last=null,filter="all";
+const cats={sports:"Sports cards",pokemon:"Pokémon TCG",jordan:"Jordan sneakers"};
+const formats={sports:["hobby box","jumbo hobby box","mega box","blaster/value box","hanger box","fat/value pack","retail box","sealed case","sealed pack","collector kit","tin","complete set","other exact sealed format"],pokemon:["elite trainer box","pokemon center elite trainer box","booster box","booster bundle","collection box","premium collection box","ultra premium collection","blister","checklane blister","booster pack","sleeved booster pack","build & battle box","build & battle stadium","trainer toolkit","deck","mini tin","tin","sealed case","other exact sealed format"],jordan:["sneaker pair"]};
+function n(tag,text="",cls=""){let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function link(t,url){let a=n("a",t);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
+function money(v,c="USD"){return v==null?"Unknown":new Intl.NumberFormat("en-US",{style:"currency",currency:c}).format(v/100)}
+function badge(t){return n("span",t,"tag")}
+function sel(s,values){s.replaceChildren();for(let [v,t] of values){let o=n("option",t);o.value=v;s.append(o)}}
+function toggle(node,show){node.hidden=!show;for(let field of node.querySelectorAll("input,select"))field.disabled=!show}
+function watchFields(){let c=$("watchCategory").value;sel($("format"),formats[c].map(x=>[x,x]));toggle($("sportLabel"),c==="sports");toggle($("identifierLabel"),c!=="jordan");toggle($("pokemonFacts"),c==="pokemon");toggle($("sneakerFacts"),c==="jordan")}
+function marketFields(){let p=$("platform").value;sel($("listingType"),p==="ebay"?[["auction","Auction / current bid"],["fixed_price","Fixed asking price"]]:[["asking_price","Marketplace asking price"]]);auctionFields()}
+function auctionFields(){toggle($("auctionEndLabel"),$("listingType").value==="auction")}
+function payload(form,op){let p={operation:op};for(let [k,v] of new FormData(form))p[k]=v;for(let x of form.querySelectorAll("input[type=checkbox]"))if(!x.disabled)p[x.name]=x.checked;return p}
+function isCat(w){return filter==="all"||w.category===filter}
+function countdown(ends,type="auction"){let e=n("div","","countdown");e.dataset.ends=ends;e.dataset.timer=type;return e}
+function tick(){for(let e of document.querySelectorAll("[data-ends]")){let seconds=Math.ceil((new Date(e.dataset.ends)-Date.now())/1000);e.classList.toggle("expired",seconds<=0);e.textContent=seconds>0?Math.floor(seconds/86400)+"d "+Math.floor(seconds%86400/3600)+"h "+Math.floor(seconds%3600/60)+"m "+seconds%60+"s left (source time)":(e.dataset.timer==="release"?"Release time passed; stock still needs checking.":"Auction ended; no longer eligible. Recheck link.");let rank=e.closest("[data-rank]");if(rank&&seconds<=0)rank.hidden=true}}
+setInterval(tick,1000);
+function render(d){last=d;
+ let watches=d.watches.filter(isCat),ids=new Set(watches.map(w=>w.id)),allids=new Map(d.watches.map(w=>[w.id,w]));
+ $("counts").replaceChildren(...[[watches.length,"Product watches"],[watches.filter(w=>w.restock_observed).length,"Restocks observed"],[d.ranked_resale.filter(r=>ids.has(r.watch_id)).length,"Comparable offers"]].map(([v,t])=>{let k=n("div");k.append(n("b",String(v)),n("span",t));return k}));
+ let ranks=$("ranked");ranks.replaceChildren();let rs=d.ranked_resale.filter(r=>ids.has(r.watch_id));if(!rs.length)ranks.append(n("p","No rankable offers yet. Add a watch, a confirmed sold comp and an exact listing/stock observation including shipping and tax.","hint"));
+ for(let r of rs){let row=n("div","","item");row.dataset.rank="true";row.append(n("b",r.product),badge(r.source+" · "+r.kind),n("div",money(r.gross_spread_cents)+" gross spread",r.gross_spread_cents>0?"value positive":"value warn"),n("p",money(r.landed_cents)+" landed · "+money(r.sold_comp_cents)+" median comp ("+r.sold_comp_count+" sold) · "+r.cost_as_pct+"% of comp","hint"));if(r.within_60_pct)row.append(badge("Within 60% target"));row.append(link("Open source ↗",r.url),n("p","Checked "+new Date(r.checked).toLocaleString(),"hint"));if(r.ends_at)row.append(countdown(r.ends_at));let b=n("button","Use comp in calculator","secondary");b.onclick=()=>{$("calcComp").value=(r.sold_comp_cents/100).toFixed(2);$("calculate").scrollIntoView({behavior:"smooth"})};row.append(b);ranks.append(row)}
+ $("feedstatus").textContent=d.scheduler;let rel=$("officialReleases");rel.replaceChildren();
+ for(let x of d.official_releases.filter(isCat)){let r=n("div","","item");r.append(badge(cats[x.category]),n("b",x.product),n("p",x.release_date+" · date only"),n("p","Source checked "+x.checked_date+" · "+x.confidence,"hint"),link("Official source ↗",x.source_url));rel.append(r)}
+ let cal=$("calendar");cal.replaceChildren();
+ if(filter==="all"||filter==="sports"){for(let f of d.feeds){let det=n("details");det.open=false;det.append(n("summary",f.name+" · "+(f.success?"Fetched":"Needs review")+" · "+new Date(f.checked).toLocaleString()),n("p",f.status,"hint"));for(let i of f.items.slice(0,35)){let row=n("div","","item");row.append(n("b",i.product||i.title),n("p",i.release_date?i.release_date+(i.release_time?" "+i.release_time+" "+(i.release_timezone||"timezone unspecified"):" (date only)"):i.published||"Unknown","hint"),link("Source ↗",i.source_url),n("p",i.confidence,"hint"));if(i.source_note)row.append(n("p",i.source_note,"hint"));det.append(row)}cal.append(det)}}
+ let sources=$("sources");sources.replaceChildren();for(let [name,url,note] of d.sources){let p=n("p");p.append(link(name,url),n("span"," · "+note,"hint"));sources.append(p)}for(let source of d.subscriptions||[]){let p=n("p");p.append(link("Published sports subscription",source.url),n("span"," · "+source.permission,"hint"));sources.append(p)}
+ for(let s of document.querySelectorAll("select[data-watch]")){let prior=s.value;sel(s,d.watches.map(w=>[w.id,(cats[w.category]||w.category)+" · "+w.product+" · "+w.merchant]));if(d.watches.some(w=>w.id===prior))s.value=prior}
+ let comps=$("comparisons");comps.replaceChildren();let cg=d.comparisons.filter(g=>g.lowest_ids.some(id=>ids.has(id)));if(!cg.length)comps.append(n("p","No complete landed-cost comparisons yet.","hint"));for(let g of cg){let r=n("div","","item");r.append(n("b",g.product+" · "+g.format),n("div",money(g.lowest_landed_cents,g.currency)+" landed","value"),n("p",g.offers+" exact offers · "+g.qa,"hint"));for(let id of g.lowest_ids){let w=allids.get(id);if(w)r.append(link(w.merchant+" ↗",w.source_url))}comps.append(r)}
+ let list=$("watches");list.replaceChildren();if(!watches.length)list.append(n("p","No watches in this category. Add an exact product first.","hint"));
+ for(let w of watches){let o=w.latest,r=n("div","","item");r.append(badge(cats[w.category]),n("b",w.product+" · "+w.format),n("p",w.merchant+" · "+(w.identifier||"SKU missing")+" · "+Object.entries(w.details).map(([k,v])=>k.replaceAll("_"," ")+": "+v).join(" · "),"hint"),link("Check source ↗",w.source_url),badge(o?o.stock:"unknown"));if(!w.identity_complete)r.append(n("p","Identity incomplete: legacy history preserved; add a new fully specified watch before ranking.","warn"));if(w.restock_observed)r.append(badge("EXACT RESTOCK OBSERVED"));if(w.alert)r.append(badge("CHECK TARGET"));if(o){r.append(n("p",money(o.price_cents,o.currency)+" item / "+money(w.landed_cents,o.currency)+" landed","value"),n("p","Shipping "+money(o.shipping_cents,o.currency)+" · tax "+money(o.tax_cents,o.currency)+" · checked "+new Date(o.checked).toLocaleString(),"hint"));if(o.release_date){r.append(n("p","Release "+o.release_date+(o.release_time?" "+o.release_time+" "+o.release_timezone:" (time not specified)")));if(o.release_url)r.append(link("Release source",o.release_url));if(w.release_at)r.append(countdown(w.release_at,"release"))}if(o.notes)r.append(n("p",o.notes,"hint"))}
+ if(w.sold_comp_cents!=null)r.append(n("p",money(w.sold_comp_cents)+" median confirmed USD sold comp / "+w.sold_comp_count+" sale(s)","positive"));
+ if(w.market_offers.length){let det=n("details");det.append(n("summary","Marketplace snapshots ("+w.market_offers.length+")"));for(let m of w.market_offers){let a=n("div","","item");a.append(badge(m.platform+" · "+m.listing_type),n("b",m.active_snapshot?"Active when checked":"Ended, stale or unavailable"),n("p",money(m.price_cents,m.currency)+" current / "+money(m.landed_cents,m.currency)+" landed; "+new Date(m.checked).toLocaleString(),"hint"),link("Item link ↗",m.listing_url));if(m.ends_at)a.append(countdown(m.ends_at));if(m.location)a.append(n("p",m.location,"hint"));det.append(a)}r.append(det)}
+ if(w.sold_evidence.length){let det=n("details");det.append(n("summary","Confirmed sale evidence ("+w.sold_evidence.length+")"));for(let s of w.sold_evidence){det.append(n("p",money(s.price_cents,s.currency)+" · "+s.sold_date+" · "+s.source_label,"hint"),link("Source ↗",s.source_url))}r.append(det)}
+ if(w.history.length){let det=n("details");det.append(n("summary","Stock observation history"));for(let h of w.history)det.append(n("p",new Date(h.checked).toLocaleString()+" · "+h.stock+" · "+money(h.price_cents,h.currency)+(h.restock?" · RESTOCK OBSERVED":"")+(h.legacy_identity_unconfirmed?" · prior identity unconfirmed":""),"hint"));r.append(det)}
+ let b=n("button","Update stock","secondary");b.onclick=()=>{let s=$("observe").querySelector("[data-watch]");s.value=w.id;$("observe").scrollIntoView({behavior:"smooth"})};let m=n("button","Record marketplace listing","secondary");m.onclick=()=>{$("marketForm").querySelector("[data-watch]").value=w.id;$("marketForm").scrollIntoView({behavior:"smooth"})};r.append(b,m);list.append(r)}
+ tick();
+}
+async function api(p){let r=await fetch("/api/card-sourcing",{method:"POST",headers:{"Content-Type":"application/json","X-Local-Token":token},body:JSON.stringify(p)}),d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
+function status(t,error=false){$("status").textContent=t;$("status").classList.toggle("error",error)}
+async function act(form,p,callback){let b=form.querySelector("button");if(b)b.disabled=true;status("Checking…");try{let d=await api(p);if(callback)callback(d);else render(d);status(callback?"Local draft/check ready. Nothing submitted.":d.status||d.qa)}catch(e){status(e.message,true)}finally{if(b)b.disabled=false}}
+for(let [id,op] of [["add","add"],["observe","observe"],["marketForm","market_observe"],["compForm","sold_comp"]])$(id).onsubmit=e=>{e.preventDefault();act(e.target,payload(e.target,op))};
+$("calculate").onsubmit=e=>{e.preventDefault();act(e.target,payload(e.target,"calculate"),d=>{let r=$("calcResult");r.replaceChildren(n("div",money(d.max_bid_cents)+" maximum item bid","value"),n("p","Landed cap "+money(d.landed_cap_cents)+" • landed at bid "+money(d.landed_at_cap_cents),"hint"),n("p",d.estimated_profit_cents==null?"Net resale profit not estimated without complete selling costs.":money(d.estimated_profit_cents)+" estimated net profit at cap","hint"),n("p",d.note,"hint"))})};
+$("searchForm").onsubmit=e=>{e.preventDefault();act(e.target,payload(e.target,"search"),d=>{let x=$("searchLinks");x.replaceChildren();let a=link("Open eBay auctions ↗",d.ebay_url);a.className="launch";let b=link("Open Facebook Marketplace ↗",d.facebook_url);b.className="launch";x.append(a,b,n("p",d.notes+(d.location?" Region to choose: "+d.location:""),"hint"))})};
+$("refresh").onclick=async e=>{e.currentTarget.disabled=true;status("Refreshing published sports feeds…");try{let d=await api({operation:"refresh"});render(d);status(d.qa)}catch(err){status(err.message,true)}finally{$("refresh").disabled=false}};
+$("watchCategory").onchange=watchFields;$("platform").onchange=marketFields;$("listingType").onchange=auctionFields;$("taxMode").onchange=()=>{let flat=$("taxMode").value==="flat";toggle($("calcTaxFlat"),flat);toggle($("calcTaxRate"),!flat)};
+$("filters").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;filter=b.dataset.cat;for(let bt of $("filters").querySelectorAll("button"))bt.setAttribute("aria-pressed",String(bt===b));if(last)render(last)};
+watchFields();marketFields();$("taxMode").onchange();api({operation:"view"}).then(d=>{render(d);status(d.qa)}).catch(e=>status(e.message,true));
+</script><!-- APPLE-ENTERPRISE-TOOLS-BEGIN -->
+<style>
+
+/* Apple Enterprises dimensional workspace shell. No external assets or 3D runtime here. */
+:root{--ent-bg:#040c18;--ent-surface:#0b1d2b;--ent-cyan:#62e5fc;--ent-text:#e3f6ff;--ent-muted:#9dbbce;--ent-line:#315e73;--ent-blue:#123e61;--ent-gold:#ffc35b}
+body.ent-workspace{background:radial-gradient(ellipse at 73% -10%,#174f7455,transparent 54%),radial-gradient(ellipse at 20% 60%,#08334630,transparent 65%),#040a13}
+body.ent-workspace #pageTitle,body.ent-chat #pageTitle{position:absolute!important;width:1px;height:1px;margin:0;clip:rect(0,0,0,0);overflow:hidden}
+body.ent-workspace main>article:not(#home):not(#enterprise-chat)>.card{border-color:#315e73!important;background:linear-gradient(145deg,#102a3a,#081724 55%,#0b1e2a)!important;box-shadow:inset 0 1px #73dfff20,0 5px 14px #0004;border-radius:12px}
+body.ent-workspace main>article h2{color:#d1f4ff}
+body.ent-workspace main>article h3{color:#90d9ed}
+body.ent-workspace main>article button:not(.danger),body.ent-workspace main>article a.btn{background:linear-gradient(160deg,#15475f,#0d2536)!important;border:1px solid #3c91ad!important;box-shadow:inset 0 1px #88d8eb2a,0 3px 6px #0003;color:#e0f8ff!important}
+body.ent-workspace main>article input,body.ent-workspace main>article textarea,body.ent-workspace main>article select{background:#071824;border-color:#3a6576;color:#eafaff}
+.entHero{--brain:#58def9;--brain-hi:#d0faff;--brain-dim:#267da0;position:relative;min-height:166px;overflow:hidden;display:flex;align-items:center;margin:0 0 14px;padding:22px 28px;border:1px solid #477f96;border-radius:12px;background:radial-gradient(ellipse at 75% 45%,#17495c77,transparent 55%),linear-gradient(125deg,#071523 5%,#102932 80%);box-shadow:inset 0 1px #85e4ff3b,inset 0 0 24px #41b8e619,0 7px 18px #0004}
+.entHero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#375f6e19 1px,transparent 1px),linear-gradient(0deg,#375f6e19 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000)}
+.entHero:after{content:"";position:absolute;left:22px;right:22px;height:1px;bottom:12px;background:linear-gradient(90deg,var(--brain),transparent 65%,var(--brain-dim));opacity:.52}
+.entHeroText{position:relative;z-index:2;max-width:62%;min-width:0}
+.entHeroKicker{font:13px/1.35 var(--mono,monospace);letter-spacing:2.2px;text-transform:uppercase;color:var(--brain);margin:0 0 9px}
+.entHeroTitle{font-size:clamp(25px,3.6vw,42px);font-weight:680;line-height:1.05;letter-spacing:.2px;margin:0 0 7px;color:#f3fbff;text-shadow:0 0 15px #4ed8ff22}
+.entHeroCaption{font:16px/1.45 system-ui;color:#a7c8d8;margin:8px 0}
+.entHeroBadge{font:13px var(--mono,monospace);color:var(--brain);padding:4px 8px;border:1px solid var(--brain-dim);border-radius:4px;background:#0515209e;display:inline-block;margin-top:7px}
+.entBrain{position:absolute;top:-7%;right:1%;width:49%;height:114%;pointer-events:none;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--brain) 35%,transparent))}
+.entHeroGold{--brain:#ffb63f;--brain-hi:#ffe9b8;--brain-dim:#a06a2d;border-color:#ad7938;background:radial-gradient(ellipse at 76% 45%,#6c411b66,transparent 55%),linear-gradient(125deg,#100e0b,#14212b 75%);box-shadow:inset 0 1px #ffc15b40,inset 0 0 30px #bc772218,0 7px 18px #0005}
+.entHeroGold .entHeroCaption{color:#d3c7ab}
+.entHeroGold .entHeroTitle{text-shadow:0 0 14px #ffbc5c2c;color:#fff0d3}
+.entHeroGold .entHeroBadge{background:#16130eaa}
+.entChatShell{display:flex;flex-direction:column;gap:10px}
+.entChatHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 13px;color:#acbccc;background:#0b1722;border:1px solid #775b34;border-radius:8px;font:14px var(--mono,monospace)}
+.entChatHeader b{color:#ffe0a0}
+.entChatHeader small{font:13px var(--mono,monospace);letter-spacing:.2px}
+.entChatHistory{min-height:260px;height:clamp(290px,44vh,520px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#886135 #08111b;background:radial-gradient(ellipse at 85% 0%,#25332238,transparent 60%),#07111a;border:1px solid #4d6270;box-shadow:inset 0 0 18px #0004;border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:13px}
+.entChatWelcome{margin:auto;max-width:370px;text-align:center;color:#afc5d0;font:16px/1.6 system-ui;padding:12px}
+.entChatWelcome b{display:block;font-size:21px;color:#ffcf7c;letter-spacing:1px;margin-bottom:9px}.entChatWelcome .entChip{display:inline-block;padding:5px 9px;border:1px solid #49616a;border-radius:20px;margin:4px;color:#a7cddc;font:13px var(--mono,monospace)}
+.entBubble{max-width:88%;width:fit-content;border:1px solid #455866;border-radius:12px;padding:11px 13px;box-shadow:0 2px 6px #0003;overflow-wrap:anywhere}
+.entBubble.owner{align-self:flex-end;background:linear-gradient(145deg,#2c271b,#151e22);border-color:#96713b;color:#fbebcc}
+.entBubble.ai{align-self:flex-start;background:linear-gradient(145deg,#112c3b,#0c1a26);border-color:#3b7187;color:#dff6ff}
+.entBubble.error{border-color:#d87f79}
+.entBubbleHeader{display:flex;align-items:center;gap:10px;margin:0 0 7px;font:13px/1.25 var(--mono,monospace);letter-spacing:1.1px;color:#7fd9ef}
+.entBubble.owner .entBubbleHeader{color:#ffce76}
+.entBubbleHeader time{color:#95a6ad;margin-left:auto;font-size:12px;white-space:nowrap;letter-spacing:0}
+.entBubbleText{white-space:pre-wrap;line-height:1.5;font-size:17px}
+.entBubble details{margin-top:9px;border:1px solid #46616c;border-radius:6px;padding:7px;background:#071520}
+.entBubble details summary{cursor:pointer;color:#a6e5f2;font:14px var(--mono,monospace);padding:4px}
+.entBubble details pre{padding:6px;background:none;margin:4px 0;color:#c0d0d6;font:14px/1.4 var(--mono,monospace)}
+.entBubbleStatus{font:13px/1.3 var(--mono,monospace);color:#aebcbd;padding-top:8px}
+.entChatPending{color:#f6c475!important}.entChatPending:after{content:" …";animation:entBlink 1.4s steps(2,end) infinite}
+@keyframes entBlink{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.entChatPending:after{animation:none}}
+#enterprise-chat .entChatComposer .dispatch{position:sticky;bottom:10px;margin:0!important;padding:12px 13px;background:linear-gradient(145deg,#131e25,#0a151d)!important;border-color:#9f763e!important}
+#enterprise-chat .entChatComposer .dispatch #answer{display:none!important}
+#enterprise-chat .entChatComposer .dispatch .hudComposerRow #task{min-height:62px}
+#enterprise-chat .entChatComposer .dispatch #audio{max-width:min(100%,500px);margin-top:6px}
+#enterprise-chat .entChatComposer .dispatch .muted{font-size:15px}
+.entChatHistory .entClear{font:13px var(--mono,monospace)}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){.entHero{padding:17px 13px;min-height:146px;margin-bottom:10px}.entHeroText{max-width:66%}.entHeroKicker{font-size:11px;letter-spacing:1px}.entHeroTitle{font-size:24px}.entHeroCaption{font-size:14px}.entHeroBadge{font-size:12px}.entBrain{right:-5%;width:58%;opacity:.8}.entChatHistory{height:clamp(210px,35dvh,420px);min-height:200px;padding:11px;gap:9px}.entBubble{max-width:95%;padding:9px 10px}.entBubbleText{font-size:16px}#enterprise-chat .entChatComposer .dispatch{bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:10px}.entChatHeader{font-size:12px}.entChatHeader small{font-size:11px}}
+
+body.entToolPage{--mono:ui-monospace,Menlo,monospace;--lime:#72e6fa;--green:#72e6fa;--gold:#ffcd79;--cyan:#72e6fa;--line:#355f75;--soft:#9ec0d5;--muted:#9ec0d5;max-width:1540px!important;min-height:100vh!important;margin:0 auto!important;padding:18px clamp(12px,3vw,35px) 38px!important;background:radial-gradient(ellipse at 75% -10%,#154e7550,transparent 54%),radial-gradient(ellipse at 6% 70%,#0b334747,transparent 65%),#040b15!important;color:#e1eff6!important;font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif!important}
+body.entToolPage main{max-width:1380px!important;padding:0!important;margin:0 auto!important}
+body.entToolPage .entToolBar{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #477487;background:linear-gradient(140deg,#0b2434,#071421);border-radius:9px;padding:11px 15px;margin-bottom:12px;box-shadow:inset 0 1px #86e6ff24,0 4px 12px #0003}
+.entToolBrand{display:flex;align-items:center;gap:9px;font:700 16px/1.2 system-ui;letter-spacing:1.2px;color:#eaf8ff}
+.entToolBrand svg{width:34px;height:30px;color:#ffbd5f;filter:drop-shadow(0 0 4px #f4ac3b65)}
+.entToolBrand small{display:block;color:#9ebdcc;font:12px var(--mono);letter-spacing:1.2px;margin-top:3px}
+.entToolNav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.entToolNav a{color:#b9eafb!important;text-decoration:none;padding:6px 10px;border:1px solid #436f81;border-radius:5px;background:#0b1d29;font:600 14px system-ui}
+body.entToolPage .entHero{min-height:155px}
+body.entToolPage h1{font-size:clamp(26px,4vw,40px)!important;letter-spacing:.2px;color:#e6f9ff!important}
+body.entToolPage h2,body.entToolPage h3{color:#c7f2ff!important;letter-spacing:.2px}
+body.entToolPage .card,body.entToolPage .panel,body.entToolPage fieldset{background:linear-gradient(145deg,#102b3c,#0b1a28 70%,#0c1e2c)!important;border-color:#3b6175!important;border-radius:12px!important;box-shadow:inset 0 1px #73dfff19,0 4px 12px #0003;color:#e1eff6!important}
+body.entToolPage button:not(.danger),body.entToolPage a.btn{background:linear-gradient(150deg,#1b536d,#0b2c40)!important;border:1px solid #5397af!important;border-radius:7px!important;color:#e5faff!important;box-shadow:inset 0 1px #9deaff20,0 3px 6px #0003;padding:10px 13px}
+body.entToolPage button.danger{background:linear-gradient(160deg,#873e3d,#472426)!important;color:#ffe9e4!important;border:1px solid #c46c66!important}
+body.entToolPage input:not([type=checkbox]):not([type=radio]),body.entToolPage textarea,body.entToolPage select{background:#061522!important;border-color:#386278!important;color:#e7faff!important;border-radius:8px!important}
+body.entToolPage pre,body.entToolPage code{background:#071521!important;color:#d1f3fa!important;border-color:#355d71!important;white-space:pre-wrap;overflow-wrap:anywhere}
+body.entToolPage a{color:#8be4f9}
+body.entToolPage .muted,body.entToolPage small{color:#a9c4d3}
+body.entToolPage table{max-width:100%;border-collapse:collapse}
+body.entToolPage th,body.entToolPage td{border-color:#36596b!important}
+body.entToolPage input[type=checkbox],body.entToolPage input[type=radio]{accent-color:#67daf1}
+body.entToolPage button:focus-visible,body.entToolPage a:focus-visible,body.entToolPage input:focus-visible,body.entToolPage select:focus-visible,body.entToolPage textarea:focus-visible{outline:2px solid #ffd17c;outline-offset:2px}
+@media(max-width:760px){body.entToolPage{padding:12px max(10px,env(safe-area-inset-right,0px)) 24px max(10px,env(safe-area-inset-left,0px))!important}body.entToolPage .grid{grid-template-columns:1fr!important}body.entToolPage .entToolBar{padding:9px 10px;flex-wrap:wrap}.entToolBrand{font-size:16px;gap:5px}.entToolBrand svg{width:26px;height:25px}.entToolNav a{padding:8px 10px}.entToolNav{justify-content:flex-start}.entToolPage .entHero{min-height:138px}.entToolPage button,.entToolPage a.btn{min-height:44px}.entToolPage input:not([type=checkbox]):not([type=radio]),.entToolPage textarea,.entToolPage select{font-size:16px!important}.entToolPage table{display:block;overflow-x:auto}.entToolPage .card{min-width:0}}
+
+
+</style>
+<script>
+
+(()=>{
+ 
+function enterpriseBrain(prefix){
+ const l=prefix+'-light',a=prefix+'-glass',f=prefix+'-glow';
+ return '<svg class="entBrain" viewBox="0 0 540 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="'+l+'"><stop stop-color="var(--brain)" stop-opacity=".31"/><stop offset=".7" stop-color="var(--brain-dim)" stop-opacity=".11"/><stop offset="1" stop-color="var(--brain-dim)" stop-opacity="0"/></radialGradient><linearGradient id="'+a+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--brain-hi)" stop-opacity=".58"/><stop offset=".43" stop-color="var(--brain)" stop-opacity=".12"/><stop offset="1" stop-color="var(--brain-dim)" stop-opacity=".32"/></linearGradient><filter id="'+f+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g opacity=".46" stroke="var(--brain-dim)" fill="none" stroke-width=".7"><path d="M5 52h106l29 20h50M0 70h84l42 37h46M26 166h88l41-30h27M44 206h72l38-31h52M535 45h-76l-38 25h-52M540 72h-70l-44 32h-37M510 181h-61l-36-32h-32M540 203h-101l-45-36h-19"/><circle cx="111" cy="52" r="3"/><circle cx="84" cy="70" r="2"/><circle cx="114" cy="166" r="3"/><circle cx="459" cy="45" r="3"/><circle cx="449" cy="181" r="2"/></g><ellipse cx="286" cy="114" rx="158" ry="109" fill="url(#'+l+')"/><g fill="none" stroke="var(--brain)" stroke-width=".85" opacity=".55"><ellipse cx="286" cy="103" rx="113" ry="91" stroke-dasharray="2 5"/><ellipse cx="286" cy="103" rx="125" ry="96" stroke-dasharray="32 11 9 7"/><ellipse cx="286" cy="103" rx="123" ry="42" transform="rotate(-22 286 103)"/><ellipse cx="286" cy="103" rx="112" ry="38" transform="rotate(23 286 103)" stroke-dasharray="5 6"/></g><g fill="none" stroke="var(--brain-dim)" stroke-width="2" opacity=".65"><path d="M164 27h-18l-14 12v26M404 27h18l14 12v26M164 172h-18l-14-12v-25M404 172h18l14-12v-25"/><path d="M122 100h-19m362 0h19M286 4v16m0 160v11"/></g><g filter="url(#'+f+')" stroke="var(--brain)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path fill="url(#'+a+')" d="M278 42C264 26 242 28 230 37C208 36 193 49 190 65C177 78 181 96 190 108C186 124 202 137 218 138C224 153 246 155 260 146C270 152 280 145 284 135L284 52C284 48 282 45 278 42Z"/><path fill="url(#'+a+')" d="M292 42C306 26 328 28 340 37C362 36 377 49 380 65C393 78 389 96 380 108C384 124 368 137 352 138C346 153 324 155 310 146C300 152 290 145 286 135L286 52C286 48 288 45 292 42Z"/><path fill="none" opacity=".95" d="M228 40C224 53 234 62 247 57S266 49 274 58M193 66C207 58 221 68 221 79S213 95 223 103C233 109 242 99 251 104S269 121 281 114M194 108C206 104 216 111 217 123M218 138C227 132 235 137 246 135S261 125 258 117M246 57C251 69 242 79 253 89S273 87 284 98M250 87C239 86 229 79 229 69M264 42C263 47 267 53 274 54M340 40C344 53 334 62 321 57S302 49 294 58M378 66C364 58 350 68 350 79S358 95 348 103C338 109 329 99 320 104S302 121 288 114M377 108C365 104 355 111 354 123M352 138C343 132 335 137 324 135S309 125 312 117M321 57C316 69 325 79 314 89S294 87 286 98M318 87C329 86 339 79 339 69M306 42C307 47 303 53 296 54"/><g fill="var(--brain-hi)" stroke-width=".6"><circle cx="228" cy="40" r="2.1"/><circle cx="221" cy="79" r="2.2"/><circle cx="253" cy="89" r="2.2"/><circle cx="258" cy="117" r="2.2"/><circle cx="218" cy="138" r="2"/><circle cx="340" cy="40" r="2.1"/><circle cx="350" cy="79" r="2.2"/><circle cx="314" cy="89" r="2.2"/><circle cx="312" cy="117" r="2.2"/><circle cx="352" cy="138" r="2"/></g></g><path d="M251 160 203 211M319 160 367 211" stroke="var(--brain)" stroke-width=".8" opacity=".4"/><path d="M250 160 209 210H364l-45-50" fill="url(#'+a+')" opacity=".54"/><g fill="none" stroke="var(--brain)" opacity=".65"><ellipse cx="285" cy="210" rx="93" ry="15" stroke-width="1.3"/><ellipse cx="285" cy="210" rx="75" ry="10" stroke-width="1.4" stroke-dasharray="15 7"/><ellipse cx="285" cy="217" rx="102" ry="13" stroke-width="1" stroke-dasharray="2 7"/></g><g fill="#08151f" stroke="var(--brain-dim)" stroke-width="1"><path d="M70 71 88 49 111 49 128 65 131 101 116 121 89 128 72 111Z"/><path d="M72 111 92 126v24l-29 12-15 41h88l-13-40-19-13v-27"/><path d="M473 71 455 49 432 49 415 65 412 101 427 121 454 128 471 111Z"/><path d="M471 111 451 126v24l29 12 15 41h-88l13-40 19-13v-27"/></g><g stroke="var(--brain)" stroke-width="1.7" opacity=".75"><path d="M83 83h32l-8 6H91Z" fill="var(--brain)"/><path d="M460 83h-32l8 6h16Z" fill="var(--brain)"/><path d="M103 97v13m337-13v13"/></g></svg>';
+}
+function enterpriseHero(title,caption,prefix,gold=false){
+ const el=document.createElement('section');el.className='entHero'+(gold?' entHeroGold':'');el.innerHTML='<div class="entHeroText"><p class="entHeroKicker">Apple Enterprises / '+(gold?'AI operations':'Local workspace')+'</p><h2 class="entHeroTitle"></h2><p class="entHeroCaption"></p><span class="entHeroBadge">'+(gold?'LOCAL AI · INDEPENDENT QA':'PRIVATE WORKSPACE · REVIEW FIRST')+'</span></div>'+enterpriseBrain(prefix);
+ el.querySelector('h2').textContent=title;el.querySelector('.entHeroCaption').textContent=caption;return el
+}
+
+ if(document.body.classList.contains('entToolPage'))return;
+ document.body.classList.add('entToolPage');
+ const title=(document.querySelector('h1')?.textContent||document.title.split('·')[0]||'Local workspace').trim();
+ const key=location.pathname.replace(/[^a-z0-9]/gi,'').slice(0,35)||'tool';
+ const bar=document.createElement('header');bar.className='entToolBar';
+ bar.innerHTML='<div class="entToolBrand"><svg viewBox="0 0 64 54" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M31 16C18 6 6 17 11 32C14 42 23 50 31 46C40 51 49 41 52 31C56 17 44 7 31 16Z"/><path d="M31 16C31 8 34 3 37 2M35 12C42 12 51 4 47 1C39 1 35 6 35 12Z"/><ellipse cx="31" cy="30" rx="32" ry="10" transform="rotate(-28 31 30)"/></svg><div>APPLE ENTERPRISES<small>PRIVATE OPERATING SYSTEM</small></div></div><nav class="entToolNav" aria-label="Workspace navigation"><a href="/">Home</a><a href="/#enterprise-chat">Dapple AI</a><a href="/#tools">All tools</a></nav>';
+ const hero=enterpriseHero(title,'Private local workspace. Review outputs before any external action.','ent-'+key,false);
+ document.body.prepend(bar,hero);
+})();
+
+
+</script>
+<!-- APPLE-ENTERPRISE-TOOLS-END -->
+<!-- APPLE-ENTERPRISE-PRIVATE-BACKDROPS-BEGIN -->
+<style>
+
+/* Private user-supplied reference art, scoped to workspace heroes. Original visual fallback remains. */
+.entHero.entPhotoReady{isolation:isolate;background:linear-gradient(122deg,#071624,#102736)!important;overflow:hidden}
+.entHero.entPhotoReady::before{content:"";position:absolute;inset:0 0 0 29%;background-image:linear-gradient(90deg,#071624 0%,rgba(7,22,36,.80) 14%,rgba(7,22,36,.15) 43%,rgba(5,14,23,.20) 100%),var(--entPhoto);background-repeat:no-repeat;background-size:cover;background-position:center 34%;mask-image:none;pointer-events:none;opacity:1;filter:saturate(.93) brightness(.83);z-index:0}
+.entHero.entPhotoReady .entBrain{visibility:hidden}
+.entHero.entPhotoReady .entHeroText{max-width:56%;text-shadow:0 1px 2px #000}
+.entHero.entPhotoReady .entHeroKicker{color:#9be9fc}
+.entHero.entPhotoReady .entHeroTitle{color:#effbff!important;text-shadow:0 2px 6px #020a12}
+.entHero.entPhotoReady .entHeroCaption{color:#d5eaf3}
+.entHero.entPhotoReady .entHeroBadge{background:#05131dde}
+.entHero.entPhotoReady .entBackdropLabel{position:absolute;z-index:3;right:14px;bottom:13px;padding:5px 7px;color:#f1f3f3;background:#040911ad;border:1px solid #5f8294;border-radius:4px;font:12px/1 var(--mono,monospace);letter-spacing:.7px;pointer-events:none}
+.entHero.entPhotoReady[data-backdrop="gold"]{background:linear-gradient(122deg,#16110d,#252016 65%)!important;border-color:#b37c39}
+.entHero.entPhotoReady[data-backdrop="gold"]::before{inset:0 0 0 32%;background-image:linear-gradient(90deg,#17110c 0%,rgba(23,17,12,.83) 18%,rgba(15,12,10,.28) 47%,rgba(6,10,17,.15) 100%),var(--entPhoto);background-size:cover,145% auto;background-position:center,center 45%;filter:saturate(.89) brightness(.67) blur(.65px)}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroKicker{color:#ffd28a}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroTitle{color:#fff0d3!important}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroCaption{color:#f3e5ca}
+.entHero.entPhotoReady[data-backdrop="gold"] .entBackdropLabel{border-color:#96713c;color:#ffe4b3}
+.entHero.entPhotoReady[data-backdrop="card"]{min-height:215px;--brain:#ffb16d;--brain-dim:#9b532a;background:linear-gradient(115deg,#141516,#292016 70%)!important;border-color:#b16a35;box-shadow:inset 0 1px #ffb75436,0 5px 16px #0005}
+.entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 29%;background-image:linear-gradient(90deg,#151415 0%,rgba(21,20,21,.90) 8%,rgba(25,18,18,.34) 39%,rgba(15,13,16,.14) 100%),var(--entPhoto);background-size:cover;background-position:center 36%;filter:saturate(.90) brightness(.79)}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroText{max-width:49%}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroKicker{color:#ffc183}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroTitle{color:#fff2dc!important}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroCaption{color:#f6e5d2}
+.entHero.entPhotoReady[data-backdrop="card"] .entBackdropLabel{border-color:#b8804e;color:#ffdcaa}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){
+ .entHero.entPhotoReady .entHeroText{max-width:67%}
+ .entHero.entPhotoReady::before{inset:0 0 0 13%;background-image:linear-gradient(90deg,#071624 0%,rgba(7,22,36,.82) 22%,rgba(7,22,36,.28) 70%,rgba(5,14,23,.25) 100%),var(--entPhoto);background-position:center 35%}
+ .entHero.entPhotoReady[data-backdrop="gold"]::before{inset:0 0 0 12%;background-image:linear-gradient(90deg,#17110c 0%,rgba(23,17,12,.83) 32%,rgba(15,12,10,.4) 68%,rgba(6,10,17,.20) 100%),var(--entPhoto);background-size:cover,cover;background-position:center,center 46%}
+ .entHero.entPhotoReady[data-backdrop="card"]{min-height:180px}
+ .entHero.entPhotoReady[data-backdrop="card"] .entHeroText{max-width:64%}
+ .entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 15%;background-image:linear-gradient(90deg,#151415 0%,rgba(21,20,21,.90) 20%,rgba(25,18,18,.47) 58%,rgba(15,13,16,.20) 100%),var(--entPhoto);background-position:center 37%}
+ .entHero.entPhotoReady .entBackdropLabel{right:7px;bottom:10px;font-size:10px;letter-spacing:.2px;padding:4px 5px}
+}
+
+/* Keep the full supplied sports montage visible rather than clipping athlete faces. */
+.entHero.entPhotoReady[data-backdrop="card"]{min-height:238px}
+.entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 31%;background-image:linear-gradient(90deg,#151415 0%,rgba(21,20,21,.85) 17%,rgba(25,18,18,.26) 55%,rgba(15,13,16,.12) 100%),var(--entPhoto);background-size:cover,contain;background-position:center,right center;filter:saturate(.92) brightness(.88)}
+.entHero.entPhotoReady[data-backdrop="blue"]::before{background-position:center 17%}
+.entHero.entPhotoReady[data-backdrop="gold"]::before{background-size:cover,220% auto;background-position:center,center 43%;filter:saturate(.90) brightness(.68) blur(1.1px)}
+main>article{scroll-margin-top:calc(var(--hud-head,66px) + 10px)}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){
+ .entHero.entPhotoReady[data-backdrop="card"]{min-height:190px}.entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 12%;background-size:cover,cover;background-position:center,center 31%;filter:saturate(.86) brightness(.69)}
+ .entHero.entPhotoReady[data-backdrop="blue"]::before{background-position:center 20%}
+ .entHero.entPhotoReady[data-backdrop="gold"]::before{background-size:cover,170% auto;background-position:center,center 46%}
+}
+
+
+</style>
+<script>
+
+(()=>{
+ function init(){
+ const paths={card:'/private-card-desk-background.png',blue:'/private-lab-background.jpeg',gold:'/private-command-background.jpeg'};
+ const heroes=[...document.querySelectorAll('.entHero')];
+ if(!heroes.length)return;
+ function mode(el){if(el.closest('#enterprise-chat'))return'gold';if(el.closest('#sales')||location.pathname==='/card-sourcing')return'card';return'blue'}
+ function load(el){
+  if(el.dataset.photoState)return;const key=mode(el);el.dataset.photoState='loading';el.dataset.backdrop=key;
+  const image=new Image();image.onload=()=>{el.style.setProperty('--entPhoto','url("'+paths[key]+'")');el.classList.add('entPhotoReady');el.dataset.photoState='ready';let label=document.createElement('span');label.className='entBackdropLabel';label.textContent=key==='card'?'OWNER REFERENCE ART':'REFERENCE ART · NOT LIVE DATA';el.append(label)};
+  image.onerror=()=>{el.dataset.photoState='fallback'};image.src=paths[key];
+ }
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){load(e.target);observer.unobserve(e.target)}},{rootMargin:'20px'});heroes.forEach(el=>observer.observe(el))}
+ else heroes.forEach(load);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+
+</script>
+<!-- APPLE-ENTERPRISE-PRIVATE-BACKDROPS-END -->
+<style id="enterprise-glass-readability-v1">
+/* Readable glass command console: cool graphite, ice blue and restrained ultraviolet. */
+:root{--glass:rgba(8,20,34,.78);--glass-raised:rgba(22,39,56,.72);--glass-border:rgba(145,204,233,.30);--glass-ice:#8de7ff;--glass-violet:#ab9fff;--glass-muted:#c0d1e0;--glass-ink:#f2f8ff;--lime:#8de7ff;--gold:#b8adff;--cyan:#8de7ff;--sub:#c0d1e0;--line:#416278}
+body:not(.entToolPage){font-size:17px;color:var(--glass-ink);background:radial-gradient(ellipse at 72% 9%,#1b3856 0,transparent 55%),radial-gradient(ellipse at 20% 98%,#302a4e 0,transparent 52%),#060d18!important;}
+body.ent-workspace,body.entToolPage{background:linear-gradient(100deg,rgba(4,12,24,.80),rgba(4,14,28,.66)),url('/private-card-desk-background.png') center 31%/cover fixed no-repeat,#081521!important;}
+body.ent-chat{background:linear-gradient(90deg,rgba(5,14,25,.88),rgba(9,18,31,.70)),url('/private-command-background.jpeg') center/cover fixed no-repeat,#081521!important;}
+body.ent-workspace:has(#sales:not([hidden])){background:linear-gradient(100deg,rgba(7,15,26,.88),rgba(12,19,34,.78)),url('/private-card-desk-background.png') center/cover fixed no-repeat,#081521!important;}
+body.entToolPage{font-size:17px!important;line-height:1.55!important;}
+.bar,aside,.hqMobileNav,.entToolBar{background:rgba(10,24,39,.83)!important;border-color:var(--glass-border)!important;box-shadow:0 8px 28px #0003!important;backdrop-filter:blur(13px) saturate(1.15);-webkit-backdrop-filter:blur(13px) saturate(1.15);}
+.bar .brand small,.railend,#crumb,.entHeroKicker,.entToolBrand small{color:#bcd7e7!important;letter-spacing:.9px!important;}
+#linksCC a,.entToolNav a{font-size:16px!important;color:#dcecf7!important;white-space:normal;overflow-wrap:anywhere;line-height:1.35;}
+#linksCC a:hover,#linksCC a.active,#linksCC a[aria-current=page],.entToolNav a:hover{background:rgba(115,188,233,.15)!important;border-color:#83cbe566!important;color:#e5f9ff!important;box-shadow:inset 3px 0 #8ce5fb!important;}
+.card:not(.hudHero),.panel,.hudStrip,.hudRight .card,.hudComposer.card,.entChatHeader,.entChatHistory,body.ent-workspace main>article:not(#home):not(#enterprise-chat)>.card,body.entToolPage .card,body.entToolPage .panel,body.entToolPage fieldset{background:linear-gradient(138deg,rgba(19,38,56,.76),rgba(8,20,34,.66))!important;border-color:var(--glass-border)!important;box-shadow:0 12px 32px rgba(0,0,0,.20),inset 0 1px rgba(198,231,255,.08)!important;border-radius:14px!important;}
+.hudHero.card{border:1px solid rgba(157,215,245,.36)!important;box-shadow:0 12px 32px #0004!important;}
+.hudStripHeader,.hudRight .card h2,.hudComposer h2,.entChatHeader b{color:#d9eeff!important;font-size:16px!important;text-transform:none!important;letter-spacing:.4px!important;}
+.hudRight .card h2:before{color:#91deef!important;}
+.hudTile,.hudTile.gold,.hudQuick.quick a,.quick a{background:rgba(20,44,62,.66)!important;border-color:rgba(140,198,226,.40)!important;box-shadow:inset 0 1px rgba(191,234,255,.09)!important;min-height:86px;}
+.hudTile strong{font-size:15px!important;line-height:1.3!important;}
+.hudTile small{font-size:13px!important;line-height:1.35!important;color:#c0d8e7!important;}
+.hudTile svg,.hudTile.gold svg{color:#8de7ff!important;stroke:#8de7ff!important;}
+.hudRight .rowCC,.hudRight #statsCC div,.hudRight .emptyCC,.hudSatVisual p,.hudHealth p{font-size:14px!important;line-height:1.5;}
+.hudRight .rowCC span,.hudRight .rowCC em,.hudRight .footCC,.hudRight #statsCC b{font-size:13px!important;}
+.hudComposerRow,.entChatHistory,.entBubble,.entChatHeader{border-color:rgba(142,209,238,.37)!important;}
+.entChatHistory{background:rgba(6,16,29,.68)!important;}
+.entBubble.ai{background:rgba(26,63,83,.72)!important;border-color:rgba(123,208,237,.46)!important;}
+.entBubble.owner{background:rgba(64,54,99,.69)!important;border-color:rgba(171,159,255,.48)!important;color:#f1efff!important;}
+.entBubbleHeader,.entBubble.owner .entBubbleHeader{color:#c6dffd!important;letter-spacing:.4px!important;font-size:13px!important;}
+.entBubbleHeader time{font-size:12px!important;}
+.hudComposerRow #task,textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]),select{font-size:17px!important;}
+.hudComposerRow{background:rgba(5,16,30,.66)!important;box-shadow:none!important;}
+.hudComposerRow #role,.hudComposerRow #improveprompt,.hudComposerRow #mic,.hudComposerRow #ask{font-size:15px!important;}
+button:not(.danger),a.btn,body.entToolPage button:not(.danger),body.entToolPage a.btn{color:#e9f6ff!important;background:rgba(24,59,80,.72)!important;border-color:rgba(126,201,234,.48)!important;box-shadow:inset 0 1px #c6e9ff18!important;}
+button:hover:not(.danger),a.btn:hover{background:rgba(66,114,145,.55)!important;}
+button.danger{color:#fff2f0!important;}
+.hudComposerRow #ask{color:#0b2033!important;background:#a5e4fc!important;}
+input,select,textarea,body.entToolPage input:not([type=checkbox]):not([type=radio]),body.entToolPage textarea,body.entToolPage select{background:rgba(5,16,30,.82)!important;border-color:rgba(136,189,221,.42)!important;color:#ecf7ff!important;}
+input[type=checkbox],input[type=radio]{accent-color:#8de7ff;}
+body.entToolPage pre,body.entToolPage code,pre,code{background:rgba(4,14,26,.78)!important;color:#e5f8ff!important;overflow-wrap:anywhere;}
+.entHero{border-color:rgba(152,204,235,.38)!important;box-shadow:0 10px 26px #0003!important;}
+.entHero.entPhotoReady{box-shadow:0 10px 26px #0003!important;}
+.entHeroTitle,.entHero.entPhotoReady .entHeroTitle{color:#f5faff!important;text-shadow:0 2px 5px #010912c9!important;}
+.entHeroCaption,.entHero.entPhotoReady .entHeroCaption{color:#dbe9f7!important;font-size:17px!important;line-height:1.5;}
+.entHeroBadge,.entBackdropLabel,.entHero.entPhotoReady[data-backdrop] .entBackdropLabel{background:rgba(9,24,40,.75)!important;color:#c8eaff!important;border-color:rgba(157,215,245,.44)!important;}
+.entToolBrand svg{color:#9edaf8!important;filter:none!important;}
+.muted,body.entToolPage .muted,body.entToolPage small{color:#c0d1e0!important;}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #b5dfff!important;outline-offset:2px;}
+@media (min-width:1051px){:root{--hud-rail:205px;--hud-head:72px}.hudTile{grid-template-columns:22px minmax(0,1fr)}.hudComposerRow:has(#improveprompt){grid-template-columns:auto minmax(0,1fr) auto;}.hudComposerRow #role{grid-column:1/3;grid-row:2}.hudComposerRow #improveprompt{grid-column:3;grid-row:2}.hudHero.card{height:clamp(280px,38vh,440px)}}
+@media(max-width:680px){body.entToolPage,body.ent-workspace,body.ent-chat{background-attachment:scroll!important;} .bar .brand b{font-size:15px!important}.bar .brand small{font-size:10px!important}.hudHero .coreText span,.hudHero .coreText small{font-size:11px!important}.hudHero .coreText strong{font-size:12px!important}.hudHero .hud3dTag,.hudHero .hudDecor,.hudHero button.hud3dPause{font-size:10px!important}.hudTile strong{font-size:14px!important}.hudTile small{font-size:12px!important}.hudTile{min-height:82px}.hudComposerRow #mic,.hudComposerRow #ask,.hudComposerRow #improveprompt{font-size:13px!important;padding:9px 6px!important}.hudComposerRow #role{font-size:14px!important}.entHeroCaption,.entHero.entPhotoReady .entHeroCaption{font-size:15px!important}.entToolNav a{font-size:14px!important;padding:8px 10px!important}.entHeroText,.entHero.entPhotoReady .entHeroText{max-width:80%!important}.entChatHeader{flex-wrap:wrap}.entBubble{max-width:95%}.hudStripHeader{flex-wrap:wrap}.hqMobileNav a{font-size:12px!important}.entBackdropLabel{font-size:10px!important;letter-spacing:0!important}.entToolBar{flex-wrap:wrap!important}.hudTile{grid-template-columns:18px minmax(0,1fr)}}
+@media(prefers-reduced-transparency:reduce){.card:not(.hudHero),.panel,.hudStrip,.entChatHistory{background:#101f30!important}.bar,aside,.hqMobileNav{backdrop-filter:none!important;background:#102033!important}}
+
+.entHero.entPhotoReady[data-backdrop="gold"]{background:linear-gradient(122deg,#0a182b,#143245 65%)!important;border-color:#527b90!important;}
+.entHero.entPhotoReady[data-backdrop="gold"]::before{background-image:linear-gradient(90deg,#0a192b 0%,rgba(10,25,43,.75) 23%,rgba(5,23,40,.24) 75%,rgba(7,16,31,.15) 100%),var(--entPhoto)!important;filter:saturate(.8) hue-rotate(145deg) brightness(.82)!important;}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroTitle,.entHero.entPhotoReady[data-backdrop="gold"] .entHeroCaption{color:#e8f8ff!important;}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroKicker,.entHero.entPhotoReady[data-backdrop="gold"] .entBackdropLabel{color:#b9edff!important;}
+.entHero.entPhotoReady[data-backdrop="gold"] .entBackdropLabel{border-color:#6390ad!important;}
+.entHero.entPhotoReady[data-backdrop="gold"]::after{background:linear-gradient(90deg,#8de7ff,transparent 65%,#9aaaff)!important;}
+.hudHero .hudHeroTag,.hudHero .hud3dTag{color:#c5f0ff!important;border-color:#709fb6!important;background:rgba(6,20,36,.8)!important;}
+.hudHero .coreText .hudAiname{color:#d0f5ff!important;letter-spacing:1.2px!important;}
+.hudHero .coreText small,.hudHero .coreText span{color:#c8e6f8!important;}
+.hudRing{filter:drop-shadow(0 0 7px #62caff60)!important;}
+.hudHero.hud3dReady .hudRing{filter:drop-shadow(0 0 6px #63d9ff70)!important;}
+.hudComposer.card{border-color:#709ab255!important;}
+.hudComposerRow #mic{background:rgba(43,70,106,.85)!important;color:#e2f2ff!important;border-color:#7bc8e8!important;}
+.hqMobileNav a.active{background:rgba(45,87,119,.48)!important;color:#c2eeff!important;border-color:#8ad8f7aa!important;}
+.entChatWelcome b{color:#c5edff!important;}
+body.ent-chat{background:linear-gradient(90deg,rgba(5,14,25,.80),rgba(9,18,31,.63)),url('/private-command-background.jpeg') center/cover fixed no-repeat,#081521!important;}
+@media(max-width:680px){.hudHero .hudHeroTag{top:9px!important;left:9px!important;max-width:44%;font-size:10px!important;letter-spacing:.35px!important;line-height:1.3;white-space:normal!important}.hudHero .hud3dTag{max-width:45%;font-size:10px!important;white-space:normal!important;text-align:right}.hudHero button.hud3dPause{top:39px!important}.hudHero .coreText{top:43%!important;height:42%!important}.hudHero .hudDecor{font-size:9px!important;bottom:7px!important;letter-spacing:.15px!important;max-width:48%;text-align:right}.hudHero .coreText .hudAiname{font-size:15px!important}.hudHero .coreText small{letter-spacing:1px!important}.hudHero .coreText span{line-height:1.2!important}.entHero.entPhotoReady[data-backdrop="gold"]::before{inset:0 0 0 8%!important}.entHero.entPhotoReady .entHeroText{max-width:84%!important}}
+
+/* Holographic reference finish: tint the artwork, not the interface text. */
+.entHero.entPhotoReady[data-backdrop="gold"]::before{filter:grayscale(1) sepia(.85) hue-rotate(153deg) saturate(1.5) brightness(.86)!important;}
+.entHero.entPhotoReady[data-backdrop="card"]{background:linear-gradient(115deg,#0b1725,#152b3c 70%)!important;border-color:#7098ae!important;}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroTitle{color:#e5f6ff!important;}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroKicker{color:#c3e9ff!important;}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroCaption{color:#dcebfa!important;}
+.entHero.entPhotoReady[data-backdrop="card"]::before{background-image:linear-gradient(90deg,#0b1725 0%,rgba(11,23,37,.84) 18%,rgba(10,24,37,.20) 62%,rgba(5,17,33,.08) 100%),var(--entPhoto)!important;}
+@media(max-width:680px){.entHero.entPhotoReady{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;min-height:0!important;padding:18px 13px!important;}.entHero.entPhotoReady .entHeroText{max-width:100%!important;}.entHero.entPhotoReady .entBackdropLabel{position:relative!important;inset:auto!important;align-self:flex-start!important;max-width:100%;margin:2px 0 0!important;}.entChatHistory{height:clamp(260px,38vh,380px)!important;min-height:260px!important;}.entChatWelcome{margin:10px auto!important;}.entChatShell .hudComposer{position:relative!important;bottom:auto!important;}.entChatShell .hudComposer.card{border-color:#709ab255!important;}}
+</style>
+</body></html>

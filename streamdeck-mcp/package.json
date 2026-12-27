@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@elgato/mcp-server": "^0.1.8"
+  }
+}

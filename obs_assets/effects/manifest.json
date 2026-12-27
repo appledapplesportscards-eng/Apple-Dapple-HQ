@@ -1,0 +1,128 @@
+{
+  "fuuuk": {
+    "label": "FUUUK!",
+    "gif": "fuuuk.gif",
+    "sound": "fuuuk.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "hellno": {
+    "label": "OH HELL NO!",
+    "gif": "hellno.gif",
+    "sound": "hellno.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "steal": {
+    "label": "THAT\u2019S A STEAL!",
+    "gif": "steal.gif",
+    "sound": "steal.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "yeahbaby": {
+    "label": "YEAH BABY!",
+    "gif": "yeahbaby.gif",
+    "sound": "yeahbaby.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "groovy": {
+    "label": "GROOVY DEAL!",
+    "gif": "groovy.gif",
+    "sound": "groovy.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "whome": {
+    "label": "WHO, ME?!",
+    "gif": "whome.gif",
+    "sound": "whome.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "wtf": {
+    "label": "BRO, WTF?!",
+    "gif": "wtf.gif",
+    "sound": "wtf.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "sheesh": {
+    "label": "SHEEESH!",
+    "gif": "sheesh.gif",
+    "sound": "sheesh.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "wallet": {
+    "label": "MY WALLET HURTS",
+    "gif": "wallet.gif",
+    "sound": "wallet.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "bigw": {
+    "label": "BIG W!",
+    "gif": "bigw.gif",
+    "sound": "bigw.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "sold": {
+    "label": "SOLD!",
+    "gif": "sold.gif",
+    "sound": "sold.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "giveaway": {
+    "label": "GIVEAWAY!",
+    "gif": "giveaway.gif",
+    "sound": "giveaway.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "cook": {
+    "label": "WHO LET HIM COOK?",
+    "gif": "cook.gif",
+    "sound": "cook.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "math": {
+    "label": "THE MATH AIN\u2019T MATHING",
+    "gif": "math.gif",
+    "sound": "math.wav",
+    "duration_ms": 2000,
+    "origin": "Original local text animation and nonmusical synthetic sound effect"
+  },
+  "doneup": {
+    "label": "YOU DONE FUCKED UP!",
+    "gif": "doneup.gif",
+    "sound": "doneup.wav",
+    "duration_ms": 2000,
+    "origin": "Original animated text and synthetic sound, no movie footage"
+  },
+  "deal": {
+    "label": "I REGRET THIS DEAL",
+    "gif": "deal.gif",
+    "sound": "deal.wav",
+    "duration_ms": 2000,
+    "origin": "Original animated text and synthetic sound, no movie footage"
+  },
+  "getout": {
+    "label": "GET OUT!",
+    "gif": "getout.gif",
+    "sound": "getout.wav",
+    "duration_ms": 2000,
+    "origin": "Original animated text and synthetic sound, no movie footage"
+  },
+  "getoutta": {
+    "label": "GET THE HELL OUTTA HERE!",
+    "gif": "getoutta.gif",
+    "sound": "getoutta.wav",
+    "duration_ms": 2000,
+    "origin": "Original animated text and synthetic sound, no movie footage"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "apple-dapple-remotion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "remotion": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "scripts": {
+    "render": "remotion render src/index.tsx AppleDappleDemo out/demo.mp4 --concurrency=1"
+  }
+}

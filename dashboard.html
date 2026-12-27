@@ -1,0 +1,1066 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- PWA-HEAD -->
+<meta name="theme-color" content="#040810"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Apple Enterprises"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/app-icon-180.png"><!-- PWA-HEAD-END --><title>Command Center · Apple Enterprises</title><style>
+:root{color-scheme:dark;--bg:#101410;--panel:#1c231c;--lime:#bcf57e;--sub:#b9c6b8}*{box-sizing:border-box}[hidden]{display:none!important}body{font:16px system-ui;margin:0;background:var(--bg);color:#f5f8f3}main{max-width:1150px;margin:auto;padding:24px}header{display:flex;align-items:center;gap:16px;margin-bottom:20px}h1{font-size:clamp(30px,5vw,48px);margin:0;color:var(--lime)}h2{margin:0 0 12px;font-size:22px}.badge{padding:5px 10px;border:1px solid #66875a;border-radius:100px;color:var(--lime);font-size:16px}.muted{color:var(--sub)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.card{border:1px solid #364736;border-radius:16px;padding:18px;background:var(--panel);margin-bottom:14px}button,a.btn{border:0;background:var(--lime);color:#122211;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;display:inline-block;text-decoration:none;margin:4px}button:disabled{opacity:.5;cursor:wait}input,textarea,select{font:inherit;background:#111911;border:1px solid #596c53;color:white;border-radius:8px;padding:10px;width:100%;margin:4px 0 8px}textarea{min-height:90px;resize:vertical}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#eaf7e7;background:#101710;padding:12px;border-radius:8px}a{color:var(--lime)}.tool{padding:10px 0;border-bottom:1px solid #364736}.tool small{display:block;color:var(--sub)}label{display:block}.danger{background:#f3a9a3;color:#331212}.big{font-size:20px}
+:root{--bg:#070e19;--panel:#0e1a2b;--lime:#64e7fa;--sub:#9cb2c9;--line:#23374e;--mono:ui-monospace,Menlo,monospace}
+body{font:17px/1.48 -apple-system,BlinkMacSystemFont,system-ui;color:#e6f0fc;background:radial-gradient(ellipse at 60% -20%,#112943,transparent 65%),var(--bg);min-height:100vh}
+aside{position:fixed;inset:0 auto 0 0;width:218px;overflow:auto;background:#091321;border-right:1px solid var(--line);padding:26px 15px;display:flex;flex-direction:column;z-index:4}
+.brand,#linksCC a{display:flex;align-items:center;gap:11px;text-decoration:none}.brand{font-size:17px;letter-spacing:-.5px;color:#fff;margin:0 5px 22px}.brand svg{color:var(--lime);filter:drop-shadow(0 0 9px #58dfff55)}
+small,.bar,.railend,.footCC,#linksCC p{font:14px/1.55 var(--mono);letter-spacing:1.3px;color:var(--sub)}.brand small{display:block;font-size:13px;letter-spacing:2px;color:var(--lime)}
+#linksCC p{margin:20px 13px 8px;font-size:13px}#linksCC a{padding:11px 12px;border-radius:8px;margin:3px 0;color:#bbcee1;font-size:17px;font-weight:500}#linksCC a.active,#linksCC a:hover{background:#103044;color:var(--lime)}#linksCC a.active{box-shadow:inset 3px 0 var(--lime)}.railend{margin-top:auto;padding:28px 12px 0}.railend span{letter-spacing:0}
+main{margin:0 auto;padding:0 3vw 60px;max-width:1340px}body{padding-left:218px}.bar{height:64px;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line)}#connection{margin-left:auto;color:#72e5ba;letter-spacing:.5px}#connection:before,#liveCC:before{content:'● ';font-size:15px}#drawer{display:none}
+h1{font-size:clamp(28px,3vw,41px);letter-spacing:-1.5px;margin:20px 0;color:#f2f7ff;line-height:1.2}h2{font-size:20px;letter-spacing:-.5px}
+.card,#tgRemote{border:1px solid var(--line)!important;border-radius:16px;background:linear-gradient(120deg,#101f32,#0d1828)!important;padding:22px;margin:0 0 16px;min-width:0;overflow-wrap:anywhere}
+.topCC,.bottomCC,.quick{display:grid;gap:16px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.topCC .card{min-height:213px;position:relative;overflow:hidden}.core:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 74% 50%,#0aa9df26,transparent 47%),linear-gradient(#4778a310 1px,transparent 1px),linear-gradient(90deg,#4778a310 1px,transparent 1px);background-size:auto,26px 26px,26px 26px}
+#orb{position:absolute;width:55%;height:100%;top:0;right:0}.coreText{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;padding:0 4px}.coreText small,.vitals small,#liveCC{color:var(--lime)}.coreText strong{font-size:clamp(27px,3vw,40px);letter-spacing:-1px}.coreText span{color:#b3c9df;font-size:17px}#barsCC{margin-top:22px;width:32%;height:10px;background:repeating-linear-gradient(90deg,#68e8f4 0 3px,transparent 3px 7px);mask-image:linear-gradient(90deg,#000,transparent)}
+#statsCC div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:17px;border-bottom:1px solid var(--line);padding:9px 0;color:#adbed3}#statsCC div:last-child{border:0;padding-bottom:0}#statsCC b{color:#ebf6ff;font:15px var(--mono)}
+.quick{grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.quick a{background:#102339;border:1px solid #28405b;color:#cef1ff;text-decoration:none;text-align:center;font-size:17px;padding:13px 5px;border-radius:10px;font-weight:550}
+.quick a:hover,button:hover,a.btn:hover{filter:brightness(1.2);border-color:var(--lime)}
+input,select,textarea,pre,.tool{border-color:#2c4664;background:#081321;color:#deedff;border-radius:9px;padding:12px;max-width:100%}textarea{min-height:110px;resize:vertical}button,a.btn{font-size:17px;padding:11px 16px;margin:6px 4px 6px 0}button:not(.danger),a.btn{background:#153451;color:#bdeeff;border:1px solid #29526b}#ask{background:var(--lime);color:#042234;border-color:var(--lime);min-width:130px}.dispatch label,.dispatch .muted{font-size:16px;color:#a8bfd5}.dispatch label{margin:0 0 7px!important}.dispatch p{margin:6px 0 0}.dispatch input{accent-color:var(--lime)}
+.events{display:flex;flex-direction:column}.eventhead,.rowCC{display:flex;justify-content:space-between;align-items:center;gap:9px}.eventhead h2{margin:0}.footCC{letter-spacing:0;margin-top:auto;padding-top:16px}#historyCC{max-height:310px;overflow:auto;margin-top:9px}.rowCC{border-top:1px solid var(--line);padding:12px 0;font-size:17px}.rowCC span{display:block;font:14px var(--mono);color:var(--sub);margin-top:5px}.rowCC em{color:#71e8c2;font:14px var(--mono)}.emptyCC{text-align:center;margin:60px auto;color:var(--sub);font-size:17px}.emptyCC b{display:block;font-size:18px;color:#d6ecff;margin-bottom:8px}
+img,video,audio,canvas{max-width:100%}#tgKeys button{background:#102b44!important}#tgRemote{margin-top:0!important}#tgRemote small{color:var(--lime)!important}#tgRemote a.btn{color:#082137!important}
+@media(max-width:1120px){body{padding-left:0}aside{display:none}aside.reveal{display:flex;top:60px;box-shadow:15px 0 35px #0008}#drawer{display:block;padding:6px 10px}.bar{height:60px}}
+@media(max-width:760px){.topCC,.bottomCC{grid-template-columns:1fr;gap:0}.quick{grid-template-columns:1fr 1fr}#crumb{display:none}.bar{gap:10px}.card{padding:17px}.topCC .card{min-height:178px}.coreText span{max-width:51%}.coreText small{font-size:13px}.grid{grid-template-columns:1fr}.quick a{font-size:16px}#linksCC a{padding:9px}}
+</style><body><aside id="rail"><a href="#home" class="brand"><svg width="38" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 2 38 12V32L20 42 2 32V12Z M9 30 20 11 31 30 20 24Z"/><path d="M20 11V24"/></svg><b>Apple Enterprises<small>HQ  /  LOCAL</small></b></a><div id="linksCC"></div><div class="railend">PRIVATE WORKSPACE<br><span>127.0.0.1 · Mac</span></div></aside>
+<main><div class="bar"><button id="drawer" aria-label="Toggle navigation">☰</button><span id="crumb">WORKSPACE &nbsp; / &nbsp; OVERVIEW</span><span id="connection">Connecting</span><time id="clockCC"></time></div>
+<h1 id="pageTitle">Command Center</h1>
+<article id="home">
+<div class="topCC"><section class="card core"><canvas id="orb" aria-hidden="true"></canvas><div class="coreText"><small>AI CORE &nbsp; / &nbsp; LOCAL</small><strong id="brainCC">Checking</strong><span id="agentCC">Loading specialists…</span><div id="barsCC"></div></div></section>
+<section class="card vitals"><small>SYSTEM MONITOR</small><div id="statsCC">Reading Mac status…</div></section></div>
+<div class="quick"><a href="/business-operations">Business operations ↗</a><a href="#sports">Card desk →</a><a href="/stream-fx">OBS effects ↗</a><a href="#remote">Telegram →</a></div>
+<div class="bottomCC"><section class="card dispatch"><h2>Assign a task</h2><select id="role" aria-label="Specialist"><option value="auto">Auto-select specialist</option></select><textarea id="task" aria-label="Task description" placeholder="What would you like HQ to work on?"></textarea><label style="margin:5px"><input id="voiceAuto" type="checkbox" checked style="width:auto"> Auto-run spoken commands and read the answer</label><button id="mic">Speak</button><button id="ask">Run task  ↗</button><button id="improveprompt" type="button">Improve prompt</button><div id="promptreview" class="card" hidden><p class="muted">Original prompt</p><pre id="originalprompt"></pre><label>Suggested prompt<textarea id="suggestedprompt" rows="5"></textarea></label><pre id="promptqa"></pre><button id="useprompt" type="button">Use improved prompt (does not run)</button><button id="dismissprompt" type="button">Dismiss</button></div><p id="micstatus" class="muted">Record up to 20 seconds. Review AI drafts before use.</p><pre id="answer" hidden></pre><button id="readanswer" hidden>Speak answer using Kokoro</button><audio id="audio" controls hidden></audio></section><section class="card events"><div class="eventhead"><h2>Activity</h2><small id="liveCC">SYNC</small></div><div id="historyCC"></div><div class="footCC">Last 30 tracked requests · cleared on restart</div></section></div>
+</article>
+<article hidden id="sales"><section class="card"><h2 id="sports">Sports cards & profit</h2><a class="btn" href="/whatnot-import">Whatnot Bulk Listing CSV</a> <a class="btn" href="/card-sourcing">Release &amp; Restock Intelligence</a><label>Snap or upload a card (local vision)<input type="file" accept="image/*" capture="environment" id="cardphoto"></label><button id="identify">Identify card + QA</button><pre id="cardresult" hidden></pre><div id="money"></div><button id="calc">Calculate & check</button><pre id="margin" hidden></pre></section><section class="card"><h2>Business email · preview &amp; approve</h2><p class="muted">No password needed for draft mode. Choose a business, create a draft, then copy it to your already signed-in Gmail window. Automated SMTP is optional and not required.</p><div><a class="btn" href="https://example.invalid/setup-needed" target="_blank" rel="noopener noreferrer">Open Reywick Gmail</a><a class="btn" href="https://example.invalid/setup-needed" target="_blank" rel="noopener noreferrer">Open Sports Gmail</a></div><label>Send from<select id="emailbusiness"><option value="reywick">Reywick Digital · owner@example.invalid</option><option value="sports">Apple Dapple Sports · owner@example.invalid</option></select></label><textarea id="csv" placeholder="email,name&#10;example@example.com,Sample"></textarea><input id="subject" placeholder="Subject: Hi {name}"><textarea id="body" placeholder="Email draft, support {name}"></textarea><button id="preview">Preview recipients &amp; draft</button><pre id="email" hidden></pre><div id="draftcontrols" hidden><label>Choose the reviewed draft<select id="draftchoice"></select></label><button id="copyto">Copy recipient</button><button id="copysubject">Copy subject</button><button id="copybody">Copy message</button><span class="muted" id="copystatus"></span><p class="muted">Open your existing Gmail profile above, click Compose, paste each field, and press Send yourself. Apple Dapple never sends in draft mode.</p></div><div id="sendcontrols" hidden><label><input type="checkbox" id="recipientapprove" style="width:auto"> I am authorized to contact these recipients and have reviewed every message.</label><label id="sendphrase"></label><input id="emailconfirm" autocomplete="off" placeholder="Type exact confirmation phrase"><button id="emailsend" class="danger">Send approved email(s)</button></div></section></article><article hidden id="creative"><section class="card"><h2 id="influencer">AI Influencer Studio</h2><p class="muted" id="creator">Create a fictional character, scripts, captions, voice, thumbnails and vertical video. No auto publishing.</p><img src="/fictional-avatar.png" alt="AI-generated fictional portrait demo" style="width:150px;max-width:100%;border-radius:12px;display:block;margin:8px 0"><p class="muted">Fictional demo image. Lip-sync remains a separate setup.</p><label>AI influencer narration<textarea id="avatarnarration" placeholder="Write or paste a short script."></textarea></label><button id="avatarpreview">Render voice + portrait preview</button><video id="avatarvideo" hidden controls playsinline style="max-width:180px"></video><input id="thumbtitle" placeholder="Portrait thumbnail headline"><button id="thumb">Create 9:16 thumbnail</button><label>Local video file path<input id="clipfile" placeholder="/Users/LOCAL_USER/video.mp4"></label><label>Start seconds<input id="clipstart" type="number" value="0"></label><label>Duration seconds<input id="clipduration" type="number" value="15"></label><button id="clip">Render vertical clip</button><pre id="mediaout" hidden></pre><h3>Podcast &amp; audio</h3><p class="muted">Clean user-owned recordings, transcribe, check audio, export MP3/WAV and create captioned shorts.</p><a class="btn" href="/podcast-studio">Open Podcast Studio</a> <a class="btn" href="/video-studio">Video Studio</a> <a class="btn" href="/local-inspection">Static Inspection &amp; Asset Matching</a><h3>Stream Ready</h3><button id="streamready" type="button">Check OBS &amp; Whatnot readiness</button><pre id="streamreadyout" hidden></pre><h3>Prompt to image · local</h3><p class="muted">Type a description to generate one original image on this Mac. Existing SD1.5 checkpoint, no cloud. One image at a time.</p><label>Image prompt<textarea id="imageprompt" maxlength="1000" placeholder="Describe an original image…"></textarea></label><label>Image size<select id="imageorientation"><option value="square">Square · 512 × 512</option><option value="portrait">Portrait · 512 × 768</option></select></label><button id="generateimage">Generate image locally</button><button id="clearimage" type="button">Clear</button><pre id="imagegenstatus" hidden role="status"></pre><img id="generatedimage" hidden alt="Your generated image" style="display:block;max-width:100%;height:auto;border-radius:12px"><a class="btn" id="downloadimage" hidden download="local-image.png">Download PNG</a><h3>PhotoCraft &amp; Paperclip</h3><p id="creativestatus" class="muted" role="status">Checking local services…</p><button id="openphotocraft" type="button">Open PhotoCraft</button><button id="startpaperclip" type="button">Start Paperclip locally</button><a class="btn" href="http://127.0.0.1:3100/" target="_blank" rel="noopener noreferrer">Open Paperclip</a><p class="muted">Paperclip is local; no agents configured. PhotoCraft standalone CLI installed; launch the desktop app for editing.</p><button id="comfy">Start ComfyUI locally</button><a class="btn" href="http://127.0.0.1:8188/" target="_blank" rel="noopener">Open ComfyUI</a><p class="muted">Engine and checkpoint verified; <a href="/fictional-avatar.png" target="_blank" rel="noopener">fictional portrait demo</a>. Real lip sync is not yet verified.</p></section><section class="card"><h2>Natural voice</h2><textarea id="say">Apple Dapple is online and ready.</textarea><select id="voice"><option>af_heart</option><option>am_michael</option><option>af_bella</option><option>bm_george</option></select><button id="speak">Generate local voice</button><audio id="sample" controls hidden></audio><div class="muted" id="voiceStatus"></div></section><section class="card"><h2>OBS visuals</h2><a class="btn" href="/stream-fx">Live FX · GIFs, soundboard &amp; Stream Deck</a><a class="btn" href="https://www.whatnot.com/dashboard/lives/setup" target="_blank" rel="noopener">Whatnot OBS Show Tools</a><input id="headline" placeholder="Stream headline"><input id="subtext" placeholder="Subtext"><button id="overlay">Create local overlay</button><pre id="ob" hidden></pre><p class="muted">Open OBS and add as local browser source. No broadcast starts automatically.</p></section></article><article hidden id="tools"><section class="card"><h2 id="reywick">Business tools · Reywick Digital and Sports</h2><a class="btn" href="/website-preview/e769b9f935994d0fa15e2988a4abe84d.html">Reywick • First prospect list</a><div id="apps"></div><button id="openghidra" type="button">Open Ghidra · Static analysis</button><p class="muted">Ghidra headless ARM64 analysis verified; GUI and native Mac C decompiler are not verified/installed. Only analyze binaries you own or are authorized to inspect.</p><pre id="ghidrastatus" hidden role="status"></pre><div class="grid" id="links"></div></section><section class="card"><h2>Safe Mac controls</h2><p class="muted">Explicit typed local approval required. This is separate from AI chat. Power operations can interrupt an active stream.</p><select id="power"><option>sleep</option><option>restart</option><option>shutdown</option></select><input id="confirm" placeholder="Type CONFIRM SLEEP, RESTART or SHUTDOWN"><button class="danger" id="powerbutton">Request power action</button><pre id="powerstatus" hidden></pre></section><nav class="card"><a class="btn" href="#sports">Sports Cards</a><a class="btn" href="#reywick">Reywick Digital</a><a class="btn" href="#influencer">AI Influencer Studio</a><a class="btn" href="/business-operations">Business Operations · eBay / Whatnot / Etsy / Shopify / SEO / Sheets</a><a class="btn" href="/setup-checklist">Setup checklist</a><a class="btn" href="/legacy-migration">Legacy data / migration</a><a class="btn" href="https://example.invalid/setup-needed" target="_blank" rel="noopener">Reywick client demos</a><a class="btn" href="#connections">Connection settings</a></nav></article><article hidden id="data"><section class="card"><h2>Paper analytics</h2><p class="muted">Evaluate historical/synthetic probabilities. No money or live orders.</p><textarea id="paperdata" placeholder="probability,outcome&#10;0.7,1&#10;0.3,0"></textarea><button id="paper">Score predictions</button><pre id="paperout" hidden></pre></section><section class="card"><h2>Public research</h2><p class="muted">Headless public HTTPS extraction only; no logins, forms, or messages. Internet required.</p><input id="researchurl" placeholder="https://example.com"><button id="research">Read public page</button><pre id="researchout" hidden></pre></section><section class="card"><h2>Call script preview</h2><a class="btn" href="https://dashboard.vapi.ai/" target="_blank" rel="noopener">AI receptionist setup (Vapi)</a><p class="muted">Personal vs Sports vs Reywick call routing prepared; live missed-call forwarding requires tested inbound number and billing approval. Never forward every call by default.</p><p class="muted">Local Pipecat text frame and neural voice. No calls placed.</p><textarea id="callscript" placeholder="Enter a short call script"></textarea><button id="callpreview">Preview script</button><button id="callvoice">Hear script locally</button><audio id="callsample" hidden controls></audio><pre id="callout" hidden></pre></section></article><article hidden id="settings"><section class="card" id="connections"><h2>Private connection settings</h2><p class="muted">Enter credentials here on this Mac, not in ChatGPT. Blank fields keep existing values. Everything below is optional for local AI. No app password is needed to prepare or copy Gmail drafts. If Google asks for identity verification or blocks setup, stop. Nothing sends or calls automatically.</p><h3>Reywick Digital email</h3><label>Gmail address<input id="REYWICK_EMAIL_ADDRESS" type="email" placeholder="owner@example.invalid" autocomplete="off"></label><label>Reywick app password (<a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">create here</a>)<input id="REYWICK_EMAIL_APP_PASSWORD" type="password" autocomplete="new-password"></label><h3>Apple Dapple Sports email</h3><label>Gmail address<input id="SPORTS_EMAIL_ADDRESS" type="email" placeholder="owner@example.invalid" autocomplete="off"></label><label>Sports app password (<a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">create here</a>)<input id="SPORTS_EMAIL_APP_PASSWORD" type="password" autocomplete="new-password"></label><label>OBS WebSocket password<input id="OBS_PASSWORD" type="password" autocomplete="new-password"></label><label>Telegram bot token<input id="TELEGRAM_BOT_TOKEN" type="password" autocomplete="new-password"></label><label>Your numeric Telegram user ID<input id="TELEGRAM_ALLOWED_USER_ID" inputmode="numeric" autocomplete="off"></label><label>Vapi API key (configuration only)<input id="VAPI_API_KEY" type="password" autocomplete="new-password"></label><button id="savesettings">Save settings locally</button><pre id="settingsout" hidden></pre></section><section class="card"><h2>Next integrations · setup required</h2><p>ComfyUI / LivePortrait / SadTalker, Chatterbox, Dyad, Pipecat, video automation, Firecrawl, Crawl4AI, GPT Researcher, Listmonk, OBS WebSocket, Telegram remote bridge, optional cloud APIs and paper analytics. See the module manifest for verified status and setup. These are not represented as installed services.</p></section></article><article hidden id="remote"><section class="card" id="tgRemote" style="background:linear-gradient(115deg,#152e32,#19251f);border:1px solid #416661;border-radius:18px;padding:20px;margin:16px 0;color:#f4faf6">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div><small style="letter-spacing:2px;color:#9ddfec">TELEGRAM  /  PRIVATE CHAT</small><h2 style="margin:5px 0">HQ remote</h2><span id="tgPair" style="color:#c6d9cc">Checking pairing…</span></div><a class="btn" style="padding:12px 16px;background:#a6e3f3;color:#10252c;border-radius:10px;text-decoration:none;font-weight:700" href="https://example.invalid/setup-needed" target="_blank" rel="noopener">Open Telegram ↗</a></div>
+<p><span id="tgLive" role="status">Checking remote…</span><br><span id="tgTime"></span></p>
+<p>Tap a command to copy it, then paste it in Telegram. Send <b>/menu</b> to show the keyboard.</p>
+<div id="tgKeys" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"></div>
+<p id="tgNote" role="status" style="color:#b8d3d1">Only your paired account can use these controls. Keep HQ running on your Mac.</p>
+<button id="tgStart">Start remote</button> <button id="tgStop" style="background:#334741;color:white">Stop remote</button> <a href="/telegram-setup" id="tgManage">Manage pairing</a>
+</section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),note=t=>el('tgNote').textContent=t;
+for(const [k,v] of Object.entries({status:'HQ status',menu:'Show keyboard',cancel:'Cancel pending',apps:'Mac apps',agents:'Specialists',studio:'Media',business:'Business',obs:'OBS status',effects:'Live effects',markets:'Markets',help:'Guide'})){
+const btn=document.createElement('button');btn.style.cssText='margin:0;background:#243f3d;color:#eefaf7;text-align:left;padding:12px 8px;border:1px solid #3b5956;border-radius:9px;cursor:pointer;font:600 14px system-ui';btn.innerHTML=v+'<br><small style="color:#a6e3f3">/'+k+'</small>';btn.onclick=async()=>{try{await navigator.clipboard.writeText('/'+k);note('Copied /'+k+' — paste it into your private bot chat.')}catch{note('Send /'+k+' in Telegram.')}};el('tgKeys').append(btn)}
+fetch('/api/settings').then(r=>r.json()).then(d=>{el('tgPair').textContent=d.TELEGRAM_ALLOWED_USER_ID&&d.TELEGRAM_BOT_TOKEN?'Paired with your private chat':'Open Manage pairing to connect'}).catch(()=>el('tgPair').textContent='HQ unavailable');
+for(const action of ['Start','Stop'])el('tg'+action).onclick=async()=>{try{let r=await fetch('/api/telegram/'+action.toLowerCase(),{method:'POST',headers:{'Content-Type':'application/json','X-Local-Token':'__LOCAL_TOKEN__'},body:'{}'});let d=await r.json();note(r.ok?(action==='Start'?'Start requested. Send /status in Telegram to verify.':'Remote stopped.'):(d.error||'Check pairing.'))}catch{note('Could not reach HQ.')}};
+if(location.pathname==='/telegram-setup')el('tgManage').href='#pairing';
+})();
+</script>
+
+</article><article hidden id="enterprise-chat"><section class="entChatShell"><div class="entChatHeader"><span><b>Conversation</b> · <span id="enterpriseAgentCount">Loading local specialists…</span></span><span id="enterpriseChatNote">Session only · no history saved after refresh</span><button type="button" id="enterpriseClearChat" class="entClear">Clear view</button></div><div class="entChatHistory" id="enterpriseChatHistory" role="log" aria-live="polite" aria-label="Dapple AI conversation"><div class="entChatWelcome"><b>Ready for your next task</b>Type a request, choose a specialist, or speak locally. Every task that requires review is checked independently.<div><span class="entChip">LOCAL AI</span><span class="entChip">PRIVATE SESSION</span><span class="entChip">REVIEW BEFORE ACTION</span></div></div></div><div class="entChatComposer"></div></section></article><section hidden class="card" id="status">Checking local services…</section></main><script>
+const token="__LOCAL_TOKEN__", $=id=>document.getElementById(id);let lastDraft='',emailPreview=null;
+async function post(path,p){let r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Local-Token":token},body:JSON.stringify(p)});if(!r.ok){let j=await r.json().catch(()=>({error:"Local operation failed"}));throw Error(j.error)}return r}
+function show(id,v){$(id).hidden=false;$(id).textContent=typeof v==="string"?v:JSON.stringify(v,null,2)}
+async function run(button,out,fn){let b=$(button);b.disabled=true;try{await fn()}catch(e){show(out,e.message)}finally{b.disabled=false}}
+(async()=>{let s=await fetch('/api/status').then(r=>r.json());$('status').textContent='Brain: '+(s.brain?'Apple Dapple ONLINE':'model not detected')+' · '+s.agents+' worker roles · Kokoro '+(s.kokoro?'available':'setup required')+' · cloud disabled';for(let [d,roles] of Object.entries(s.roles)){let g=document.createElement('optgroup');g.label=d;for(let x of roles){let o=document.createElement('option');o.value=x;o.textContent=x;g.append(o)}$('role').append(g)}for(let [name,installed] of Object.entries(s.apps)){let b=document.createElement('button');b.textContent=name+(installed?'':' (unavailable)');b.disabled=!installed;b.onclick=()=>post('/api/open',{app:name}).catch(e=>alert(e.message));$('apps').append(b)}for(let t of s.tools){let div=document.createElement('div');div.className='tool';let a=document.createElement('a');a.href=t.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=t.name;let sm=document.createElement('small');sm.textContent=t.status;div.append(a,sm);$('links').append(div)}})().catch(e=>show('status',e.message));
+for(let [k,l,v] of [['buy','Buy cost',40],['sale','Sale price',75],['fee','Fee %',13.25],['ship','Shipping cost',5],['fixed','Fixed fee',.3]]){let lab=document.createElement('label');lab.textContent=l;let inp=document.createElement('input');inp.id=k;inp.type='number';inp.min=0;inp.step='.01';inp.value=v;lab.append(inp);$('money').append(lab)}
+let rec=null, chunks=[], micStream=null, micTimer=null;
+$('mic').onclick=async()=>{try{if(rec&&rec.state==='recording'){rec.stop();return}micStream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(micStream);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=async()=>{clearTimeout(micTimer);micStream.getTracks().forEach(t=>t.stop());$('mic').disabled=true;$('mic').textContent='Transcribing…';try{let b=new Blob(chunks,{type:rec.mimeType}),d=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});let x=await post('/api/transcribe',{audio:d.split(',')[1]}).then(r=>r.json());$('task').value=x.text;$('micstatus').textContent=x.status;if($('voiceAuto').checked&&x.text.trim()){await submitVoiceCommand()}else{$('micstatus').textContent+=' Review and click Run.'}}catch(e){$('micstatus').textContent=e.message}finally{$('mic').disabled=false;$('mic').textContent='🎙️ Speak (local)';chunks=[]}};rec.start();$('mic').textContent='Stop & transcribe';$('micstatus').textContent='Recording locally. Click Stop when finished.';micTimer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},20000)}catch(e){if(micStream)micStream.getTracks().forEach(t=>t.stop());$('micstatus').textContent='Microphone unavailable or permission denied.'}};
+async function runSpecialist(spoken=false){
+ const task=$('task').value,role=$('role').value,requestId=typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2);
+ window.dispatchEvent(new CustomEvent('enterprise-chat-start',{detail:{requestId,task,role}}));
+ try{
+  show('answer','Working locally… For larger tasks, the specialist and QA may take a little longer. Simple greetings get a quick answer.');
+  let r=await post('/api/chat',{task,role}).then(r=>r.json());lastDraft=r.draft;
+  show('answer',r.specialist+'\n\nDRAFT\n'+r.draft+'\n\nQA REVIEW\n'+r.qa+'\n\n'+r.status);$('readanswer').hidden=false;
+  window.dispatchEvent(new CustomEvent('enterprise-chat-result',{detail:{requestId,specialist:r.specialist,draft:r.draft,qa:r.qa,verdict:r.review_verdict,status:r.status}}));
+  if(spoken){try{await voice((r.draft+' '+(r.review_verdict==='PASS'?'':'Quality review: '+r.review_verdict)).slice(0,1200),'audio');$('micstatus').textContent='Response ready; press play if audio is paused.'}catch(e){$('micstatus').textContent='Spoken reply unavailable: '+e.message}}
+ }catch(e){window.dispatchEvent(new CustomEvent('enterprise-chat-failure',{detail:{requestId,error:e.message}}));throw e}
+}
+async function submitVoiceCommand(){let t=$('task').value.toLowerCase().replace(/[.!?]/g,'').trim();let actions={'sleep mac':'sleep','put mac to sleep':'sleep','put the mac to sleep':'sleep','restart mac':'restart','restart the mac':'restart','shut down mac':'shutdown','shut down the mac':'shutdown','shutdown mac':'shutdown','turn off mac':'shutdown','turn off the mac':'shutdown'};if(actions[t]){let a=actions[t];$('power').value=a;$('confirm').value='';location.hash='power';show('powerstatus','Voice request received. Review the selected action and type the confirmation above to continue. Nothing has changed.');lastDraft='Ready to '+a+' the Mac. Type CONFIRM '+a.toUpperCase()+' in Safe Mac Controls and click Request power action. Nothing has been changed.';show('answer',lastDraft);$('readanswer').hidden=false;try{await voice(lastDraft,'audio')}catch(e){};return}await run('ask','answer',()=>runSpecialist(true))}
+$('ask').onclick=()=>run('ask','answer',()=>runSpecialist(false));
+$('improveprompt').onclick=()=>run('improveprompt','promptqa',async()=>{$('promptreview').hidden=false;$('useprompt').disabled=true;$('suggestedprompt').value='';$('originalprompt').textContent=$('task').value;show('promptqa','Improving locally…');let r=await post('/api/improve-prompt',{task:$('task').value}).then(r=>r.json());$('originalprompt').textContent=r.original;$('suggestedprompt').value=r.improved;show('promptqa',r.review_verdict+'\n'+r.qa+'\n'+r.status);$('useprompt').disabled=false});
+$('useprompt').onclick=()=>{$('task').value=$('suggestedprompt').value;$('promptreview').hidden=true;show('micstatus','Prompt updated; nothing executed. Click Run task when ready.')};
+$('dismissprompt').onclick=()=>{$('promptreview').hidden=true};
+$('streamready').onclick=()=>run('streamready','streamreadyout',async()=>{show('streamreadyout','Checking current local OBS configuration…');show('streamreadyout',await post('/api/stream-ready',{}).then(r=>r.json()))});
+$('identify').onclick=()=>run('identify','cardresult',async()=>{let f=$('cardphoto').files[0];if(!f)throw Error('Select a photo');show('cardresult','Reading photo locally…');let u=URL.createObjectURL(f);try{let img=await new Promise((res,rej)=>{let i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});let scale=Math.min(1,768/Math.max(img.width,img.height));let c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);let b=c.toDataURL('image/jpeg',.8).split(',')[1];show('cardresult',await post('/api/vision',{image:b}).then(r=>r.json()))}finally{URL.revokeObjectURL(u)}});
+$('calc').onclick=()=>run('calc','margin',async()=>{let p={};for(let k of ['buy','sale','fee','ship','fixed'])p[k]=$(k).value;show('margin',await post('/api/margin',p).then(r=>r.json()))});
+async function voice(t,id){let r=await post('/api/voice',{text:t,voice:$('voice').value});let a=$(id);if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(await r.blob());a.hidden=false;await a.play().catch(()=>{})}
+$('speak').onclick=()=>run('speak','voiceStatus',()=>voice($('say').value,'sample'));$('readanswer').onclick=()=>run('readanswer','answer',()=>voice(lastDraft,'audio'));
+$('overlay').onclick=()=>run('overlay','ob',async()=>show('ob',await post('/api/overlay',{title:$('headline').value,subtext:$('subtext').value}).then(r=>r.json())));
+$('preview').onclick=()=>run('preview','email',async()=>{emailPreview=null;$('sendcontrols').hidden=true;$('draftcontrols').hidden=true;$('emailconfirm').value='';$('recipientapprove').checked=false;let r=await post('/api/campaign',{csv:$('csv').value,subject:$('subject').value,body:$('body').value,business:$('emailbusiness').value}).then(r=>r.json());emailPreview=r;show('email',{from:r.from,connected:r.connected,count:r.count,preview:r.preview,status:r.status});$('draftchoice').replaceChildren();for(let [i,m] of r.preview.entries()){let o=document.createElement('option');o.value=i;o.textContent=m.to;$('draftchoice').append(o)}$('draftcontrols').hidden=!r.preview.length;if(r.send_eligible){$('sendphrase').textContent='Type: '+r.confirmation_phrase;$('sendcontrols').hidden=false}});
+for(let [button,key] of [['copyto','to'],['copysubject','subject'],['copybody','body']]){$(button).onclick=async()=>{try{let d=emailPreview?.preview[Number($('draftchoice').value)];if(!d)throw Error('Generate a draft first.');await navigator.clipboard.writeText(d[key]);$('copystatus').textContent='Copied '+key+'. Nothing sent.'}catch(e){$('copystatus').textContent=e.message}}}
+$('emailsend').onclick=()=>run('emailsend','email',async()=>{if(!emailPreview||!$('recipientapprove').checked||$('emailconfirm').value!==emailPreview.confirmation_phrase)throw Error('Review recipients and type the exact phrase.');if(!window.confirm('Send '+emailPreview.count+' reviewed email(s) from '+emailPreview.from+'?'))return;let r=await post('/api/campaign_send',{campaign_id:emailPreview.campaign_id,confirm:$('emailconfirm').value,authorized_recipients:true}).then(r=>r.json());show('email',r);emailPreview=null;$('sendcontrols').hidden=true});
+$('savesettings').onclick=()=>run('savesettings','settingsout',async()=>{let k=['REYWICK_EMAIL_ADDRESS','REYWICK_EMAIL_APP_PASSWORD','SPORTS_EMAIL_ADDRESS','SPORTS_EMAIL_APP_PASSWORD','OBS_PASSWORD','TELEGRAM_BOT_TOKEN','TELEGRAM_ALLOWED_USER_ID','VAPI_API_KEY'],p={};for(let x of k){if($(x).value.trim())p[x]=$(x).value}let r=await post('/api/settings',p).then(r=>r.json());for(let x of k)$(x).value='';show('settingsout',r)});
+$('avatarpreview').onclick=()=>run('avatarpreview','mediaout',async()=>{show('mediaout','Rendering the local voice and fictional portrait…');await post('/api/media',{operation:'avatar-preview',script:$('avatarnarration').value});let v=$('avatarvideo');v.src='/avatar-preview.mp4';v.hidden=false;v.load();show('mediaout','Local voice + still portrait video rendered. This is not lip-sync. No publishing.')});
+$('thumb').onclick=()=>run('thumb','mediaout',async()=>show('mediaout',await post('/api/media',{operation:'thumbnail',title:$('thumbtitle').value}).then(r=>r.json())));
+$('clip').onclick=()=>run('clip','mediaout',async()=>show('mediaout',await post('/api/media',{operation:'clip',source:$('clipfile').value,start:$('clipstart').value,duration:$('clipduration').value}).then(r=>r.json())));
+$('paper').onclick=()=>run('paper','paperout',async()=>show('paperout',await post('/api/paper',{csv:$('paperdata').value}).then(r=>r.json())));
+$('comfy').onclick=()=>run('comfy','mediaout',async()=>show('mediaout',await post('/api/open_comfy',{}).then(r=>r.json())));
+$('research').onclick=()=>run('research','researchout',async()=>{if(!$('researchurl').value.startsWith('https://'))throw Error('Enter a public HTTPS URL');show('researchout','Reading public page headlessly…');show('researchout',await post('/api/research',{url:$('researchurl').value}).then(r=>r.json()))});
+$('callpreview').onclick=()=>run('callpreview','callout',async()=>show('callout',await post('/api/call_preview',{script:$('callscript').value}).then(r=>r.json())));
+$('callvoice').onclick=()=>run('callvoice','callout',()=>voice($('callscript').value,'callsample'));
+$('powerbutton').onclick=()=>run('powerbutton','powerstatus',async()=>{let action=$('power').value,confirm=$('confirm').value;if(confirm!=='CONFIRM '+action.toUpperCase()){show('powerstatus','Type CONFIRM '+action.toUpperCase());return}if(!window.confirm('This can interrupt your current work. Proceed?'))return;show('powerstatus',await post('/api/power',{action,confirm}).then(r=>r.json()))});
+
+let imageBlobUrl=null;
+function clearLocalImage(){if(imageBlobUrl){URL.revokeObjectURL(imageBlobUrl);imageBlobUrl=null}$('generatedimage').hidden=true;$('generatedimage').removeAttribute('src');$('downloadimage').hidden=true;$('downloadimage').removeAttribute('href')}
+async function creativeStatus(){try{let r=await fetch('/api/local-creative-status',{headers:{'X-Local-Token':token}});if(!r.ok)throw Error('Local status unavailable');let s=await r.json();$('creativestatus').textContent='Image model: '+(s.image.checkpoint_present?(s.image.ready?'ready':'installed; starts on demand'):'missing')+' · PhotoCraft: '+(s.photocraft?'installed':'unavailable')+' · CLI: '+(s.photocraft_cli?'installed':'unavailable')+' · Paperclip: '+(s.paperclip?'online':'offline')+' · Agents: not configured';$('openphotocraft').disabled=!s.photocraft}catch(e){$('creativestatus').textContent=e.message}}
+$('generateimage').onclick=()=>run('generateimage','imagegenstatus',async()=>{const prompt=$('imageprompt').value.trim();if(!prompt)throw Error('Enter an image description.');$('clearimage').disabled=true;try{clearLocalImage();show('imagegenstatus','Generating locally… The first image may take longer.');let data=await post('/api/prompt-image',{prompt,portrait:$('imageorientation').value==='portrait',steps:16}).then(r=>r.json());if(!/^\/prompt-images\/reywick_prompt_[0-9a-f]{32}\.png$/.test(data.url))throw Error('Unexpected image filename');let image=await fetch(data.url,{headers:{'X-Local-Token':token}});if(!image.ok)throw Error('Image generated but preview could not load.');imageBlobUrl=URL.createObjectURL(await image.blob());$('generatedimage').src=imageBlobUrl;$('generatedimage').hidden=false;$('downloadimage').href=imageBlobUrl;$('downloadimage').download=data.url.split('/').pop();$('downloadimage').hidden=false;show('imagegenstatus','Saved locally · '+data.width+' × '+data.height+' · Seed '+data.seed)}finally{$('clearimage').disabled=false;creativeStatus()}});
+$('clearimage').onclick=()=>{clearLocalImage();$('imageprompt').value='';$('imagegenstatus').hidden=true;$('imagegenstatus').textContent=''};
+$('openphotocraft').onclick=()=>run('openphotocraft','creativestatus',async()=>show('creativestatus',(await post('/api/open-photocraft',{}).then(r=>r.json())).status));
+$('startpaperclip').onclick=()=>run('startpaperclip','creativestatus',async()=>show('creativestatus',(await post('/api/start-paperclip',{}).then(r=>r.json())).status));
+$('openghidra').onclick=()=>run('openghidra','ghidrastatus',async()=>show('ghidrastatus',(await post('/api/open-ghidra',{}).then(r=>r.json())).status));
+creativeStatus();
+</script><script>(()=>{
+const el=id=>document.getElementById(id), groups=[
+['COMMAND',['home','Overview','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],['enterprise-chat','Dapple AI','M12 2 3 8v8l9 6 9-6V8Z M7 10h10 M7 14h10 M12 6v12'],['remote','Telegram','M2 11 22 3 17 21 10 15 19 6 7 13Z']],
+['WORKSPACES',['sales','Card Desk & email','M3 6h18v13H3z M3 10h18 M6 15h5'],['/business-operations','Business hub ↗','M2 7h20v13H2Z M8 7V4h8v3 M2 12h20 M11 12v2h2v-2'],['/tutorial-studio','Tutorial Studio ↗','M3 4h18v14H3z M7 22h10 M12 18v4 M9 8l7 4-7 4Z'],['creative','Media studio','M2 5h14v14H2z M16 10l6-3v10l-6-3Z'],['/stream-fx','Live effects ↗','M2 12h4l3-9 5 18 3-9h5'],['/global-intelligence','Global intelligence ↗','M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Z M3 12h18 M12 3q-9 9 0 18 M12 3q9 9 0 18'],['data','Research & calls','M16 16l6 6 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0']],
+['SYSTEM',['tools','Apps & Mac','M2 4h20v13H2z M12 17v4 M7 21h10'],['/private-money','Private Money Planner ↗','M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5'],['settings','Connections','M3 7h7m4 0h7M3 17h12m4 0h2M10 4h4v6h-4zM15 14h4v6h-4z'],['/setup-checklist','Setup guide ↗','M5 3h14v18H5Z M8 12l3 3 5-6']]];
+const titles={'enterprise-chat':'Dapple AI Command Console',home:'Command Center',sales:'Sports cards & email',tools:'Apps & Mac controls',remote:'Telegram remote',creative:'Media studio',data:'Research & calls',settings:'Connections'};
+for(const [header,...items] of groups){
+ const box=el('linksCC');box.insertAdjacentHTML('beforeend','<p>'+header+'</p>');
+ for(const [key,label,d] of items){const a=document.createElement('a');a.href=key.startsWith('/')?key:'#'+key;a.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'+label;box.append(a)}
+}
+function routeCC(){
+ const hash=location.hash.slice(1),target=el(hash),current=target?.closest('article')?.id||'home';
+ for(const a of document.querySelectorAll('main>article'))a.hidden=a.id!==current;
+ for(const a of document.querySelectorAll('#linksCC a'))a.classList.toggle('active',a.hash==='#'+current);
+ el('pageTitle').textContent=titles[current];el('crumb').textContent='APPLE ENTERPRISES   /   '+(current==='home'?'OVERVIEW':titles[current].toUpperCase());
+ el('rail').classList.remove('reveal');window.scrollTo(0,0);
+ if(target&&target.id!==current)target.scrollIntoView({block:hash==='power'?'center':'start'});
+}
+window.addEventListener('hashchange',routeCC);routeCC();
+el('drawer').onclick=()=>el('rail').classList.toggle('reveal');document.querySelector('main').addEventListener('click',e=>{if(!e.target.closest('#drawer'))el('rail').classList.remove('reveal')});
+el('rail').onclick=()=>el('rail').classList.remove('reveal');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')el('rail').classList.remove('reveal')});
+function tick(){el('clockCC').textContent=new Date().toLocaleTimeString('en-US',{hour12:false})}tick();setInterval(tick,1000);
+let busy=false,ready=false;
+async function sync(){
+ if(document.hidden||busy)return;
+ busy=true;
+ try{
+ const r=await fetch('/api/monitor',{headers:{'X-Local-Token':token},signal:AbortSignal.timeout(4800)});
+ if(!r.ok)throw Error();
+ const d=await r.json(), running=d.events.filter(x=>x.state==='Running').length;
+ el('tgLive').textContent=d.bridge?'Telegram bridge running':'Telegram bridge stopped';
+ el('tgLive').style.color=d.bridge?'#72e5ba':'#ffd080';
+ el('tgTime').textContent=d.telegramUpdate?'Last Telegram update · '+new Date(d.telegramUpdate*1000).toLocaleString():'No Telegram updates recorded';
+ if(el('connection').textContent==='HQ OFFLINE')model();el('connection').textContent='HQ ONLINE';el('connection').style.color='#72e5ba';el('liveCC').textContent='LIVE';
+ el('statsCC').replaceChildren();
+ for(const [label,val] of [['HQ requests',running+' active'],['Mac load · 1 min',d.load.toFixed(2)+' / '+d.cores+' cores'],['Storage free',d.free+' GB'],['Telegram bridge',d.bridge?'Running':'Stopped']]){
+ let line=document.createElement('div'),num=document.createElement('b');num.textContent=val;line.append(label,num);el('statsCC').append(line)}
+ const feed=el('historyCC'),list=document.createDocumentFragment();
+ if(!d.events.length)feed.innerHTML='<div class="emptyCC"><b>Ready for a task</b>Requests will appear here as they run.</div>';
+ for(const x of d.events){
+ let row=document.createElement('div'),name=document.createElement('div'),stamp=document.createElement('span'),state=document.createElement('em');
+ row.className='rowCC';stamp.textContent=new Date(x.at*1000).toLocaleTimeString()+'  ·  '+(x.duration??Math.max(0,Math.round(Date.now()/1000-x.at)))+'s';name.append(x.name,stamp);state.textContent=x.state;state.style.color=x.state==='Failed'?'#ff9c9c':x.state==='Running'?'#ffd080':'#71e8c2';row.append(name,state);list.append(row)}
+ if(d.events.length)feed.replaceChildren(list)
+ }catch{el('tgLive').textContent='Bridge status unavailable';el('connection').textContent='HQ OFFLINE';el('connection').style.color='#ff9c9c';el('liveCC').textContent='PAUSED';el('brainCC').textContent='Checking';el('agentCC').textContent='Last sync failed';el('statsCC').textContent='Waiting for the local HQ server…'}
+ finally{busy=false}
+}
+async function model(){
+ if(document.hidden)return;
+ try{const d=await (await fetch('/api/status',{signal:AbortSignal.timeout(6000)})).json();ready=d.brain;el('brainCC').textContent=ready?'Online':'Offline';el('agentCC').textContent=d.agents+' specialists · '+Object.keys(d.roles).length+' teams'}
+ catch{ready=false;el('brainCC').textContent='Unavailable';el('agentCC').textContent='Check the local server'}
+}
+model();sync();setInterval(sync,2500);setInterval(model,20000);document.addEventListener('visibilitychange',()=>{sync();model()});
+const canvas=el('orb'),ctx=canvas.getContext('2d'),pi=Math.PI,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let last=-100;
+function draw(t){
+ if(!el('home').hidden&&!document.hidden&&!document.querySelector('.hudHero.hud3dReady')&&t-last>60){
+ last=t;const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(2,devicePixelRatio),r=Math.min(w,h)*.345;
+ canvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale);ctx.translate(w/2,h/2);ctx.rotate(-.32);
+ const grad=ctx.createRadialGradient(0,0,0,0,0,r*1.4);grad.addColorStop(0,'#08c9ff33');grad.addColorStop(.7,'#1799ed44');grad.addColorStop(1,'#117ffa00');ctx.fillStyle=grad;ctx.fillRect(-w,-h,2*w,2*h);
+ const phase=reduce.matches?0:t*.00019;
+ for(let i=0;i<1750;i++){
+ const y=1-i/875,q=Math.sqrt(1-y*y),a=i*2.399963+phase,z=q*Math.sin(a),x=q*Math.cos(a);
+ ctx.globalAlpha=.18+.8*(z+1)/2;ctx.fillStyle=ready?'#71f5ff':'#96b1cb';ctx.fillRect(x*r,y*r,1.35+z*.6,1.35+z*.6)}
+ ctx.globalAlpha=1;
+ for(let k=0;k<4;k++){ctx.beginPath();ctx.setLineDash(k===1?[1,4]:k===2?[27,12]:[]);ctx.lineWidth=k===2?2:.8;ctx.strokeStyle=['#5edcff88','#89faff99','#45d7ffaf','#57c5fe55'][k];ctx.arc(0,0,r*(1.06+k*.103),phase*(k%2?1:-1),phase*(k%2?1:-1)+(k===2?4.5:2*pi));ctx.stroke()}
+ ctx.setLineDash([]);ctx.strokeStyle='#72edff9c';ctx.beginPath();ctx.ellipse(0,0,1.49*r,.29*r,0,0,2*pi);ctx.stroke();ctx.fillStyle='#fff';ctx.shadowColor='#25efff';ctx.shadowBlur=9;ctx.beginPath();ctx.arc(r*1.49*Math.cos(phase*3),r*.29*Math.sin(phase*3),2.6,0,pi*2);ctx.fill();
+ }
+ if(!reduce.matches)requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);window.addEventListener('resize',()=>{if(reduce.matches)draw(performance.now()+100)})
+})();
+</script><!-- APPLE-DAPPLE-HUD-BEGIN -->
+<style>
+
+:root{--bg:#040810;--panel:#0a1420;--lime:#ffc665;--gold:#ffb52e;--cyan:#62dafa;--sub:#9bb2c4;--line:#324856;--mono:ui-monospace,Menlo,monospace;--hud-rail:176px;--hud-head:66px}
+body{background:radial-gradient(ellipse at 47% 0%,#10222f49,transparent 60%),#040810;color:#ebf2f6;padding-left:var(--hud-rail);padding-top:var(--hud-head);font-size:17px}
+main{max-width:1920px;padding:10px 16px 26px}
+.bar{position:fixed;inset:0 0 auto 0;height:var(--hud-head);background:linear-gradient(110deg,#0c1620,#050a11 45%,#101d27);border-bottom:1px solid #ac7939;box-shadow:0 0 16px #f3b02b15;z-index:8;padding:0 19px;gap:14px}
+.bar .brand{margin:0;min-width:275px;gap:13px;white-space:nowrap;text-decoration:none;color:#f2f1ee;font-size:20px;letter-spacing:1px;line-height:1.2}
+.bar .brand small{font-size:12px;color:#e2c48a;letter-spacing:2.4px;font-weight:600;margin-top:3px}
+.bar .brand svg{color:var(--gold);filter:drop-shadow(0 0 6px #ffb72d8c)}
+#crumb{color:#c9d2d8;font-size:13px;letter-spacing:1.4px}
+#connection,.hudState{margin:0;color:#7ae39d;font:13px var(--mono);white-space:nowrap;border:1px solid #365340;padding:6px 8px;border-radius:5px;background:#0a1919}
+#connection{margin-left:auto;letter-spacing:.3px}
+.hudState{border-color:#355360;color:#7edbf5;background:#0b1822}
+#clockCC{margin-left:4px;text-align:right;color:#f0e6cb;font-size:14px;white-space:nowrap}
+aside{top:var(--hud-head);width:var(--hud-rail);background:linear-gradient(145deg,#0a1621,#07121a);border:1px solid #85612f;border-left:0;border-radius:0 13px 13px 0;margin:13px 0 20px;padding:13px 10px;box-shadow:inset 0 -1px 14px #c5831320}
+#linksCC p{margin:15px 11px 6px;color:#8797a5;font-size:12px;letter-spacing:1.5px}
+#linksCC a{padding:10px 10px;gap:9px;font-size:15px;color:#dbe3e9;line-height:1.2;border:1px solid transparent;margin:2px 0}
+#linksCC a.active,#linksCC a:hover{background:linear-gradient(90deg,#d890253d,#1c1b17);border:1px solid #af792d;box-shadow:inset 0 0 14px #d99c2d20,0 0 8px #d99c2d18;color:#ffe5b1}
+#linksCC a svg{flex:none;color:#c3d6e1}#linksCC a.active svg{color:var(--gold)}
+.railend{font-size:12px;line-height:1.6;padding:14px 9px 4px;color:#d1b477}
+body.hud-home h1#pageTitle{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;margin:0}
+h1{color:#ffdead;font-size:30px}h2{font-size:16px;letter-spacing:.2px}
+.card,#tgRemote{background:linear-gradient(135deg,#0c1924,#08111a)!important;border:1px solid #355061!important;border-radius:11px;box-shadow:inset 0 0 17px #347b9d0d;margin-bottom:12px;padding:16px}
+button:not(.danger),a.btn,#tgKeys button{background:linear-gradient(150deg,#182b37,#0f1c28)!important;border:1px solid #4e6571!important;color:#e8edf0!important}
+button#ask{background:linear-gradient(145deg,#eeca7e,#9a631b)!important;color:#120e09!important;border-color:#ffd578!important}
+input,textarea,select,pre,.tool{background:#07121b;border-color:#3a4d5b;color:#eaf1f5}
+a{color:#ffce83}
+.hudLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,29%);gap:13px;align-items:stretch}
+.hudCenter,.hudRight{min-width:0;display:flex;flex-direction:column;gap:11px}
+.hudHero.card{position:relative;height:clamp(270px,39vh,420px);padding:0;margin:0!important;overflow:hidden;background:radial-gradient(ellipse at 55% 40%,#132b3b,#061019 75%)!important;border-color:#805f34!important}
+.hudMap{position:absolute;inset:0;width:100%;height:100%;opacity:.89;pointer-events:none}
+.hudHero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#060b10d9,transparent 20%,transparent 90%,#07121b66)}
+.hudHero .hudHeroTag{position:absolute;left:15px;top:13px;z-index:3;font:12px var(--mono);letter-spacing:1.7px;color:#ffd696;padding:4px 6px;border:1px solid #85612f;border-radius:4px;background:#07121bc9}
+.hudHero .hudDecor{position:absolute;right:13px;bottom:10px;z-index:3;color:#9bb2c4;font:12px var(--mono);letter-spacing:.7px}
+.hudHero .core{position:absolute;inset:0;background:none!important;min-height:0;border:0!important;box-shadow:none;padding:0;margin:0;overflow:visible}
+.hudHero .core::before{display:none}
+.hudHero #orb{position:absolute;left:53%;top:6%;width:46%;height:88%;opacity:.29;z-index:1;pointer-events:none}
+.hudRing{position:absolute;z-index:2;width:45%;height:87%;left:4%;top:6%;overflow:visible;filter:drop-shadow(0 0 8px #ca861d60);pointer-events:none}
+.hudHero .coreText{position:absolute;left:9%;top:47%;width:35%;height:43%;padding:0;justify-content:center;align-items:center;text-align:center;z-index:3;text-shadow:0 0 8px #070b12;background:none}
+.hudHero .coreText .hudAiname{color:#ffe2ab;font-size:clamp(17px,2vw,26px);font-weight:650;letter-spacing:2.5px;line-height:1.2}
+.hudHero .coreText small{color:#cdb786;font-size:12px;letter-spacing:3px;margin:3px 0}
+.hudHero .coreText strong{color:#9ff4c3;font:14px var(--mono);text-transform:uppercase;letter-spacing:1.8px;margin-top:3px}
+.hudHero .coreText span{color:#c8d4d9;font:13px var(--mono);letter-spacing:.3px;padding:0 5px;margin-top:3px}
+.hudHero #barsCC{display:none}
+.hudStrip{border:1px solid #4e5f63;border-radius:10px;background:linear-gradient(120deg,#0c1820,#071018);padding:10px;margin:0}
+.hudStripHeader{display:flex;align-items:center;gap:10px;margin:0 0 9px;color:#edeae6;font-size:16px;letter-spacing:1px;text-transform:uppercase;font-weight:550}
+.hudStripHeader::before{content:"◈";font-size:18px;line-height:1;color:var(--gold)}
+.hudStripHeader small{margin-left:auto;font:12px var(--mono);color:#9caebb;letter-spacing:1px;text-transform:uppercase}
+.hudCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.hudTile{text-decoration:none;padding:10px 9px;min-height:73px;border-radius:9px;border:1px solid #527785;color:#e7eff1;background:linear-gradient(145deg,#112734,#09151e);box-shadow:inset 0 0 14px #3a9db418;display:grid;grid-template-columns:26px minmax(0,1fr);gap:5px 8px;align-items:center}
+.hudTile svg{width:23px;height:23px;stroke:#c3e2e8;grid-row:span 2;align-self:start;margin-top:3px}
+.hudTile strong{font-size:14px;line-height:1.2;color:#eaf3f5;font-weight:650;display:block;overflow-wrap:anywhere}
+.hudTile small{font:12px/1.25 system-ui;letter-spacing:0;color:#afc9d2}
+.hudTile.gold{border-color:#b7853a;background:linear-gradient(145deg,#312215,#141a1b);box-shadow:inset 0 0 20px #ed9a1520,0 0 8px #ffa92b15}
+.hudTile.gold svg{stroke:var(--gold)}
+.hudTile:hover,.hudTile:focus-visible{border-color:#efc776;box-shadow:0 0 15px #ad842d2c;outline:none;}
+.hudRight .card{margin:0!important;padding:12px 13px;min-width:0;position:relative;border-color:#987135!important}
+.hudRight .card h2{font-size:16px;font-weight:650;letter-spacing:.6px;text-transform:uppercase;margin:0}
+.hudRight .card h2::before{content:"◈ ";color:#eeb655;margin-right:4px}
+.hudRight .events{flex:1;min-height:145px}
+.hudRight #historyCC{max-height:155px;margin:8px 0 0}
+.hudRight .rowCC{font-size:14px;padding:7px 0}
+.hudRight .rowCC span{font-size:12px}
+.hudRight .rowCC em{font-size:12px}
+.hudRight .emptyCC{margin:25px 0;font-size:14px}
+.hudRight .emptyCC b{font-size:15px}
+.hudRight .footCC{font-size:11px;padding-top:7px}
+.hudRight .vitals{min-height:160px}
+.hudRight .vitals>small{display:none}
+.hudRight #statsCC{margin-top:9px}
+.hudRight #statsCC div{font-size:14px;padding:7px 0;border-color:#293f47}
+.hudRight #statsCC b{font-size:13px}
+.hudRight .hudHealth{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;margin-top:9px}
+.hudHealthRing{width:70px;height:70px;border:5px solid #3a6370;border-top-color:#8accd6;border-radius:50%;background:#061018;display:flex;align-items:center;justify-content:center;color:#9ed8e8;font:13px var(--mono);box-shadow:0 0 15px #3ac5d521}
+.hudHealthRing.online{border-color:#44cb78;border-top-color:#90fba0;color:#adffbf;box-shadow:0 0 14px #45d4853e}
+.hudHealthRing.offline{border-color:#ab5555;color:#ffd5cb;box-shadow:none}
+.hudHealth p{font-size:13px;margin:0;color:#bed1d8;line-height:1.5}
+.hudSatLabel{font:12px var(--mono);color:#e6bf81;border:1px solid #ac7f3b;border-radius:4px;padding:3px 6px;float:right}
+.hudSatVisual{display:flex;align-items:center;gap:11px;margin-top:8px}
+.hudSatVisual svg{width:47%;height:66px;border:1px solid #374d5c;border-radius:6px;background:radial-gradient(ellipse at 40% 90%,#155a92,#050913 75%)}
+.hudSatVisual p{font-size:14px;line-height:1.45;color:#bcd0d8;margin:0}
+.hudSatVisual b{color:#e9d4a9;display:block;margin-bottom:3px}
+.hudSatellite .hudSatNote{border-top:1px solid #344653;margin:9px 0 0;padding-top:7px;font:13px/1.4 system-ui;color:#97acb8}
+.hudQuick.quick{grid-template-columns:repeat(auto-fit,minmax(93px,1fr));gap:7px;margin:0!important}
+.hudQuick.quick a{padding:8px 6px;background:#0b1c26;border:1px solid #365866;color:#c9e1e9;border-radius:7px;font-size:13px}
+.hudComposer.card{margin-top:12px!important;padding:11px 13px 10px;border-color:#987135!important;box-shadow:inset 0 0 14px #c5912920}
+.hudComposer h2{margin:0 0 6px;color:#fee0a8;font-weight:650;text-transform:uppercase;letter-spacing:1px;font-size:15px}
+.hudComposerRow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(125px,20%) auto;gap:8px;align-items:center;border:1px solid #8e6735;border-radius:12px;background:#060d14;padding:6px;box-shadow:inset 0 0 19px #ac78131c}
+.hudComposerRow #task{height:45px;min-height:45px;max-height:180px;margin:0;background:transparent;border-color:transparent;padding:9px;font-size:17px;resize:vertical}
+.hudComposerRow #role{width:100%;margin:0;padding:10px;font-size:15px}
+.hudComposerRow #mic,.hudComposerRow #ask{margin:0;white-space:nowrap;min-width:0;padding:10px 13px;border-color:#c18a3e!important;color:#ffe1a8!important}
+.hudComposerRow #ask{color:#120e09!important}
+.hudComposerRow #mic{background:radial-gradient(ellipse at 50% 10%,#643e19,#1a1b17)!important;border-radius:10px}
+.hudComposer .muted,.hudComposer label{font-size:13px}
+.hudComposer label input{margin:4px 4px 4px 0}
+.hudComposer pre{font-size:15px}
+@media(max-width:1260px) and (min-width:1121px){:root{--hud-rail:158px}.hudLayout{grid-template-columns:minmax(0,1fr) minmax(236px,28%)}.hudTile{min-height:72px;padding:8px 6px;gap:3px 5px;grid-template-columns:19px minmax(0,1fr)}.hudTile svg{width:18px;height:18px}.hudTile strong{font-size:13px}.hudTile small{font-size:11px}.bar .brand{min-width:260px}.hudState{display:none}}
+@media(max-width:1120px){body{padding-left:0}aside{top:var(--hud-head);height:calc(100dvh - var(--hud-head) - 16px);width:210px;margin:8px 0}.bar{padding:0 12px}.bar .brand{min-width:0;margin-right:auto}.bar .brand svg{width:32px}.bar .brand b{font-size:17px}.bar .brand small{font-size:11px;letter-spacing:1.5px}#connection{margin-left:0}#drawer{margin:0;flex:none}#crumb,.hudState{display:none}main{padding:12px}.hudLayout{grid-template-columns:minmax(0,1fr) minmax(235px,28%)}}
+@media(max-width:810px){.hudLayout{grid-template-columns:1fr}.hudRight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hudRight .events{grid-column:1/-1}.hudCards{grid-template-columns:repeat(3,minmax(0,1fr))}.hudHero.card{height:330px}.hudComposerRow{grid-template-columns:auto minmax(0,1fr) auto}.hudComposerRow #role{grid-column:1/-1;grid-row:2}.hudHero .coreText span{max-width:none}.hudHero .coreText small{font-size:11px}.hudHero .coreText .hudAiname{font-size:17px}}
+@media(max-width:480px){:root{--hud-head:58px}.bar{gap:6px;padding:0 8px}.bar .brand{gap:5px}.bar .brand b{font-size:15px;letter-spacing:.6px}.bar .brand small{font-size:10px;letter-spacing:.8px}.bar .brand svg{width:24px}#connection{font-size:11px;padding:4px}#clockCC{display:none}main{padding:8px}.hudHero.card{height:220px}.hudHero .coreText{top:46%;height:44%;left:5%;width:43%}.hudHero .coreText .hudAiname{font-size:16px;letter-spacing:1px}.hudHero .coreText span{font-size:11px}.hudHero .coreText strong{font-size:12px}.hudHero .coreText small{font-size:10px}.hudCards{grid-template-columns:repeat(2,minmax(0,1fr))}.hudTile{min-height:66px}.hudRight{display:flex}.hudQuick.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.hudComposerRow #mic,.hudComposerRow #ask{padding:9px 7px;font-size:14px}.hudComposerRow #task{font-size:16px}.hudHero .hudDecor{font-size:11px}}
+
+/* Desktop density and navigation sizing */
+#linksCC a svg{width:18px;height:18px;flex:0 0 18px}#linksCC a{overflow-wrap:anywhere}main{padding-bottom:16px}.hudHero.card{height:clamp(260px,34vh,380px)}.hudStrip{padding:8px}.hudStripHeader{margin-bottom:7px}.hudTile{min-height:65px}.hudComposerRow:has(#improveprompt){grid-template-columns:auto minmax(0,1fr) auto minmax(125px,19%) auto}.hudComposerRow #improveprompt{white-space:nowrap;margin:0;padding:10px 12px;font-size:15px}.hudComposer label{margin:3px 0!important}.hudComposer #micstatus{margin:3px 0 0}.hudRight .card{padding:10px 12px}.hudRight .vitals{min-height:145px}.hudRight .hudHealth{margin-top:6px}.hudHealthRing{width:62px;height:62px}.hudRight .hudHealth{grid-template-columns:64px 1fr}.hudRight #statsCC div{padding:5px 0}
+@media(max-width:810px){.hudHero.card{height:330px}.hudComposerRow:has(#improveprompt){grid-template-columns:auto minmax(0,1fr) auto}.hudComposerRow #role{grid-column:1/3;grid-row:2}.hudComposerRow #improveprompt{grid-column:3;grid-row:2}.hudComposerRow #ask{grid-column:3;grid-row:1}}
+@media(max-width:480px){.hudHero.card{height:220px}.hudComposerRow #improveprompt{padding:9px 6px;font-size:13px}}
+
+@media(max-width:810px){body.hud-home #home{display:flex;flex-direction:column}body.hud-home .hudComposer{order:-1;margin-top:0!important;margin-bottom:12px!important}}
+
+
+</style>
+<script>
+
+(()=>{
+'use strict';
+const home=document.getElementById('home'), bar=document.querySelector('main>.bar'), rail=document.getElementById('rail'), byId=id=>document.getElementById(id);
+if(!home||!bar||!rail||home.dataset.hudEnhanced)return;
+const top=home.querySelector('.topCC'), bottom=home.querySelector('.bottomCC'), quick=home.querySelector('.quick'), core=top?.querySelector('.core'), vitals=top?.querySelector('.vitals'), dispatch=bottom?.querySelector('.dispatch'), events=bottom?.querySelector('.events');
+if(!top||!bottom||!quick||!core||!vitals||!dispatch||!events)return;
+home.dataset.hudEnhanced='true';
+function make(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+const brand=rail.querySelector('.brand');
+if(brand){
+ brand.innerHTML='<svg width="46" height="40" viewBox="0 0 64 54" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M31 16C18 6 6 17 11 32C14 42 23 50 31 46C40 51 49 41 52 31C56 17 44 7 31 16Z"/><path d="M31 16C31 8 34 3 37 2M35 12C42 12 51 4 47 1C39 1 35 6 35 12Z"/><ellipse cx="31" cy="30" rx="32" ry="10" transform="rotate(-28 31 30)"/></svg><b>APPLE ENTERPRISES<small>PRIVATE OPERATING SYSTEM</small></b>';
+ bar.insertBefore(brand,byId('crumb'));
+}
+const aiState=make('span','hudState','AI CHECKING');bar.insertBefore(aiState,byId('clockCC'));
+const localState=make('span','hudState','LOCAL • PRIVATE');bar.insertBefore(localState,byId('clockCC'));
+const designMap=String.raw`
+<svg class="hudMap" aria-hidden="true" viewBox="0 0 960 430" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="hudEarth" cx=".31" cy=".30" r=".75"><stop stop-color="#366b96"/><stop offset=".52" stop-color="#174775"/><stop offset=".84" stop-color="#0b233e"/><stop offset="1" stop-color="#030b17"/></radialGradient>
+ <radialGradient id="hudEarthShine"><stop stop-color="#b1e7ff" stop-opacity=".1"/><stop offset=".82" stop-color="#1f4d7b" stop-opacity="0"/><stop offset="1" stop-color="#56cfff" stop-opacity=".55"/></radialGradient>
+ <linearGradient id="hudLand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0ad67"/><stop offset=".48" stop-color="#746d35"/><stop offset="1" stop-color="#2b403e"/></linearGradient>
+ <pattern id="hudMapGrid" width="33" height="28" patternUnits="userSpaceOnUse"><path d="M33 0H0V28" fill="none" stroke="#385665" stroke-opacity=".24" stroke-width=".5"/></pattern>
+ <pattern id="hudLandDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2.3" r=".75" fill="#ffc45d" opacity=".45"/><circle cx="6" cy="6" r=".6" fill="#ffe4aa" opacity=".65"/></pattern>
+ <pattern id="hudStars" width="53" height="47" patternUnits="userSpaceOnUse"><circle cx="4" cy="17" r=".6" fill="#b0daed" opacity=".55"/><circle cx="21" cy="4" r=".7" fill="#ffcf8a" opacity=".5"/><circle cx="37" cy="36" r=".5" fill="#d9e9f2" opacity=".45"/></pattern>
+ <filter id="hudGoldGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="hudBlueGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="hudEarthClip"><circle cx="720" cy="216" r="148"/></clipPath>
+ <g id="hudLandforms">
+  <path d="M38 89 64 54 106 42 127 59 155 39 192 49 218 71 241 75 265 102 251 120 222 126 212 144 192 149 182 174 158 185 143 172 128 154 106 137 77 130 57 110Z M164 183 180 189 200 209 220 212 217 229 197 232 185 218Z"/>
+  <path d="M209 227 239 219 271 238 281 262 266 287 259 314 244 345 233 369 211 384 206 353 214 331 204 307 194 287 204 258Z"/>
+  <path d="M273 42 305 24 331 32 335 58 319 85 293 83 280 63Z"/>
+  <path d="M418 77 441 63 463 66 475 48 495 53 492 79 515 91 519 113 500 121 491 137 467 133 450 116 426 118 418 101 398 103 397 91Z"/>
+  <path d="M440 151 471 138 511 145 542 174 552 203 534 222 517 258 499 293 478 279 470 252 454 229 432 200 426 174Z M546 275 554 285 545 317 535 315Z"/>
+  <path d="M511 70 550 43 604 49 637 28 678 49 713 37 750 52 790 46 821 67 862 61 898 79 924 115 893 122 867 117 847 139 827 163 811 148 794 158 792 184 766 196 758 171 737 169 717 152 704 167 692 210 677 205 659 180 645 159 631 157 620 177 600 187 585 157 562 145 544 123 526 114Z"/>
+  <path d="M702 216 724 221 749 239 769 235 784 249 765 256 741 246 717 243Z M788 266 802 260 810 280 798 292Z"/>
+  <path d="M792 298 817 276 852 278 878 293 910 294 921 329 903 346 872 342 847 356 815 345 795 328Z"/>
+  <path d="M866 159 878 147 885 176 873 197 865 185Z M920 358 930 345 940 350 931 374 921 383 915 375Z"/>
+ </g>
+</defs>
+<rect width="960" height="430" fill="#07111a"/><rect width="960" height="430" fill="url(#hudMapGrid)"/><rect width="960" height="430" fill="url(#hudStars)"/>
+<g transform="translate(0 -20) scale(1 1.04)" fill="#213f4b" stroke="#668c9b" stroke-width=".65" opacity=".8"><use href="#hudLandforms"/></g>
+<g transform="translate(0 -20) scale(1 1.04)" fill="url(#hudLandDots)" stroke="#609cb6" stroke-opacity=".32" stroke-width=".6"><use href="#hudLandforms"/></g>
+<g fill="none" stroke="#5ebbd8" stroke-width="1.2" opacity=".61"><path d="M86 100Q299-35 492 112Q730-1 856 145M86 100Q160 23 222 135Q484-9 714 87M222 135Q356 39 492 112Q493 254 245 287M492 112Q632 31 790 154Q704 236 866 315M245 287Q535 113 714 87M790 154Q762 69 856 145M86 100Q478-28 866 315"/></g>
+<g fill="#86dafa" stroke="#dbf3ff" stroke-width=".9" filter="url(#hudGoldGlow)">
+<circle cx="86" cy="100" r="3"/><circle cx="222" cy="135" r="3.4"/><circle cx="245" cy="287" r="2.8"/><circle cx="492" cy="112" r="4"/><circle cx="714" cy="87" r="2.8"/><circle cx="790" cy="154" r="2.8"/><circle cx="856" cy="145" r="3"/><circle cx="866" cy="315" r="2.8"/><circle cx="450" cy="183" r="2"/><circle cx="118" cy="69" r="2"/>
+</g>
+<circle cx="720" cy="216" r="154" fill="#0a131c" stroke="#70d5ff" stroke-width="2" opacity=".65" filter="url(#hudBlueGlow)"/>
+<circle cx="720" cy="216" r="148" fill="url(#hudEarth)" stroke="#b9f0ff" stroke-width="2.3"/>
+<g clip-path="url(#hudEarthClip)">
+<g stroke="#9fc6dd" fill="none" opacity=".32" stroke-width=".65">
+ <ellipse cx="720" cy="216" rx="48" ry="147"/><ellipse cx="720" cy="216" rx="105" ry="147"/><ellipse cx="720" cy="216" rx="144" ry="147"/><path d="M572 216H868"/>
+ <ellipse cx="720" cy="216" rx="151" ry="104"/><ellipse cx="720" cy="216" rx="151" ry="55"/>
+</g>
+<g transform="translate(473 56) scale(.52 .78)" fill="url(#hudLand)" stroke="#c3cc90" stroke-opacity=".7" stroke-width="1.2"><use href="#hudLandforms"/></g>
+<g transform="translate(473 56) scale(.52 .78)" fill="url(#hudLandDots)" stroke="none"><use href="#hudLandforms"/></g>
+<circle cx="720" cy="216" r="148" fill="url(#hudEarthShine)"/>
+</g>
+<g stroke="#51cafa" fill="none" stroke-width="1" opacity=".64"><ellipse cx="720" cy="216" rx="185" ry="77" transform="rotate(-31 720 216)"/><ellipse cx="720" cy="216" rx="180" ry="65" transform="rotate(45 720 216)" stroke-dasharray="5 6"/><ellipse cx="720" cy="216" rx="164" ry="159" transform="rotate(9 720 216)" stroke-dasharray="3 8"/></g>
+<g fill="#a5e8ff" stroke="#fff" stroke-width=".7" filter="url(#hudBlueGlow)"><circle cx="572" cy="290" r="3"/><circle cx="829" cy="102" r="3"/><circle cx="867" cy="238" r="3"/></g>
+<g stroke="#407d91" fill="#07141e" stroke-width="1"><rect x="545" y="67" width="82" height="25" rx="4"/><rect x="842" y="325" width="84" height="25" rx="4"/></g>
+<g fill="#a8dfec" font-family="monospace" font-size="9" text-anchor="middle"><text x="586" y="77">LOCAL</text><text x="586" y="87">WORKSPACE</text><text x="884" y="336">GLOBAL</text><text x="884" y="346">VISUAL DEMO</text></g>
+</svg>`;
+const ring=String.raw`
+<svg class="hudRing" viewBox="0 0 330 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<radialGradient id="hudCoreGlow"><stop stop-color="#191d22"/><stop offset=".65" stop-color="#101619"/><stop offset="1" stop-color="#173d5ddd"/></radialGradient>
+<linearGradient id="hudRingGold"><stop stop-color="#6ec9f7"/><stop offset=".4" stop-color="#cdf5ff"/><stop offset="1" stop-color="#31627a"/></linearGradient>
+<filter id="hudRingBloom" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="165" cy="165" r="152" fill="#060d14c0" stroke="#568ea7" stroke-width=".9"/>
+<circle cx="165" cy="165" r="146" stroke="#567385" stroke-width="1.1" fill="none" stroke-dasharray="2 6" opacity=".7"/>
+<circle cx="165" cy="165" r="137" fill="none" stroke="#5dbcf2" stroke-width="6" stroke-dasharray="89 14 30 14 80 18 14 20" filter="url(#hudRingBloom)"/>
+<circle cx="165" cy="165" r="126" fill="none" stroke="url(#hudRingGold)" stroke-width="1.5" stroke-dasharray="80 8"/>
+<circle cx="165" cy="165" r="118" fill="url(#hudCoreGlow)" stroke="#8db6c8" stroke-width="1.3"/>
+<circle cx="165" cy="165" r="114" fill="none" stroke="#9be7ff" stroke-width=".8" opacity=".65"/>
+<g fill="none" stroke="#c0f1ff" stroke-width="2" transform="translate(125 57)" filter="url(#hudRingBloom)"><path d="M37 21C20 8 6 24 13 42C17 53 28 63 37 58C49 63 61 50 65 36C69 21 54 9 37 21Z"/><path d="M37 21C37 10 43 3 45 2M42 16C53 16 61 4 56 1C47 3 42 9 42 16Z"/><ellipse cx="37" cy="40" rx="40" ry="12" transform="rotate(-27 37 40)"/></g>
+<g stroke="#75d9ff" fill="none" stroke-width="1.1" filter="url(#hudRingBloom)" opacity=".88">
+<path d="M76 147C110 147 118 136 141 143S162 159 181 151 208 137 254 147"/>
+<path d="M76 147C111 146 125 123 142 137S163 168 186 154 225 137 254 147"/>
+<path d="M76 147C111 144 126 103 145 129S164 178 185 162 212 110 254 147"/>
+<path d="M76 147C111 149 121 176 142 161S163 124 187 140 216 170 254 147"/>
+<path d="M76 147C111 150 125 188 144 167S165 107 190 135 218 177 254 147"/>
+<path d="M76 147C108 147 125 159 145 151S174 140 191 145 224 147 254 147"/>
+</g>
+<path d="M131 261H199" stroke="#b57b2d" stroke-width=".8"/>
+</svg>`;
+const layout=make('div','hudLayout'), center=make('div','hudCenter'), right=make('div','hudRight');
+layout.append(center,right);home.insertBefore(layout,top);
+const hero=make('section','card hudHero');hero.setAttribute('aria-label','Dapple AI command core and illustrative global map');hero.innerHTML=designMap;hero.append(make('span','hudHeroTag','DAPPLE AI OPERATING SYSTEM'));
+hero.append(core);
+core.insertAdjacentHTML('beforeend',ring);
+const coreText=core.querySelector('.coreText');
+if(coreText){coreText.prepend(make('div','hudAiname','DAPPLE AI'));const small=coreText.querySelector('small');if(small)small.textContent='AI CORE • LOCAL'}
+hero.append(make('span','hudDecor','MAP / ORBITS • ILLUSTRATION ONLY'));center.append(hero);
+const icon={
+ flask:'M8 3h8M10 3v7L4 20a1 1 0 001 1h14a1 1 0 001-1l-6-10V3M7 16h10',
+ layers:'M2 8 12 3 22 8 12 13 2 8ZM2 13l10 5 10-5M2 18l10 5 10-5',
+ image:'M3 3h18v18H3zM5 18l5-5 3 3 3-4 4 6M16 8h.01',
+ search:'M15.5 15.5 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+ network:'M12 8v6M5 18h14M5 18v-3h14v3M9 3h6v5H9zM2 18h6v4H2zM16 18h6v4h-6z',
+ heart:'M12 20S3 15 3 9c0-6 7-7 9-2 2-5 9-4 9 2 0 6-9 11-9 11z',
+ shop:'M3 7l2 13h14l2-13H3ZM8 7a4 4 0 0 1 8 0',
+ box:'M3 7 12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10',
+ live:'M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M12 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4',
+ money:'M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7',
+ mic:'M9 4a3 3 0 0 1 6 0v8a3 3 0 1 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8',
+ book:'M3 4h8a2 2 0 0 1 2 2v15a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z'};
+function svgIcon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('stroke-linecap','round');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',icon[name]||icon.box);svg.append(p);return svg;}
+function strip(title,subtitle,items){
+ const section=make('section','hudStrip'),heading=make('h2','hudStripHeader',title),tiles=make('div','hudCards');
+ heading.append(make('small','',subtitle));section.append(heading,tiles);
+ for(const [label,caption,href,i,gold] of items){
+  const a=make('a','hudTile'+(gold?' gold':''));
+  a.href=href;a.append(svgIcon(i),make('strong','',label),make('small','',caption));tiles.append(a);
+ }return section;
+}
+center.append(strip('Agent network','Core operations',[
+ ['Innovation Lab','Website / business','#reywick','flask',true],
+ ['Reverse Engineering','Authorized static analysis',document.querySelector('a[href="/local-inspection"]')?'/local-inspection':'#openghidra','layers'],
+ ['Image Studio','Generate / edit','#imageprompt','image'],
+ ['Research','Public sources','#researchurl','search'],
+ ['Automation','Draft workflows','/business-operations','network']
+]));
+center.append(strip('Commerce & revenue operations','Review before publishing',[
+ ['Whatnot','Show drafts','/business-operations#showMode','heart',true],
+ ['eBay','Bulk listing drafts','/business-operations#ebayFile','shop'],
+ ['Inventory','Card identification','#sports','box',true],
+ ['Product Sourcing Intelligence','Release & restock watch','/card-sourcing','search'],
+ ['Live Auctions','OBS stream tools','/stream-fx','live'],
+ ['Revenue','Margin calculator','#money','money',true]
+]));
+for(const [href,label] of [['/podcast-studio','Podcast studio ↗'],['/video-studio','Video studio ↗']]){if(document.querySelector('a[href="'+href+'"]')){const a=make('a','',label);a.href=href;quick.append(a)}}
+quick.classList.add('hudQuick');
+center.append(quick);
+const satellite=make('section','card hudSatellite');
+const satHeading=make('h2','','Satellite intelligence');satHeading.append(make('span','hudSatLabel','DEMO'));satellite.append(satHeading);
+const satVisual=make('div','hudSatVisual');
+satVisual.innerHTML=String.raw`<svg viewBox="0 0 140 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="satpanel"><stop stop-color="#5b8eb2"/><stop offset=".5" stop-color="#142b59"/><stop offset="1" stop-color="#36588a"/></linearGradient></defs><path d="M0 72Q70 24 140 55" fill="#397fab" stroke="#9edfff" stroke-width="1.6"/><g transform="translate(69 32) rotate(-19)" fill="none" stroke="#d2e4ed" stroke-width="1.2"><path d="M-28 0h55M0-18v38M-8-9h16v18h-16zM-14 0h-12m40 0h12"/><g fill="url(#satpanel)"><rect x="-56" y="-13" width="29" height="28"/><rect x="27" y="-13" width="29" height="28"/></g><g stroke="#a6bdd0" stroke-width=".5"><path d="M-56-5h29m-29 10h29m-20-18v28m10-28v28M27-5h29m-29 10h29m-19-18v28m10-28v28"/></g><path d="M-4-19h8m-5 38h4" stroke="#f4d297"/></g></svg>`;
+const satText=make('p');satText.append(make('b','','Orbital visual'),document.createTextNode('Illustration only. No live feed configured.'));satVisual.append(satText);satellite.append(satVisual,make('p','hudSatNote','No position, orbital pass, vehicle, or live coverage data is being tracked.'));
+right.append(satellite,events);
+events.querySelector('h2').textContent='Agent activity';
+vitals.prepend(make('h2','','System health'));
+const health=make('div','hudHealth'),ringStatus=make('div','hudHealthRing','CHECK'),healthText=make('p','','Actual local HQ response status. Mac load and disk usage below.');
+health.append(ringStatus,healthText);vitals.insertBefore(health,byId('statsCC'));right.append(vitals);
+dispatch.classList.add('hudComposer');
+const h=dispatch.querySelector('h2');if(h)h.textContent='Ask Dapple AI';
+const compose=make('div','hudComposerRow');dispatch.insertBefore(compose,dispatch.children[1]||null);
+for(const id of ['mic','task','improveprompt','role','ask']){const e=byId(id);if(e)compose.append(e)}
+byId('task').placeholder='Ask Dapple AI anything…';
+byId('mic').textContent='Voice';
+byId('ask').textContent='Run task  ↗';
+home.insertBefore(dispatch,bottom);
+// Preserve future additions to either wrapper. Remove only if truly empty.
+for(const e of [top,bottom])if(!e.children.length)e.remove();
+function syncHud(){
+ const isHome=!home.hidden;document.body.classList.toggle('hud-home',isHome);
+ const status=byId('connection')?.textContent||'',ai=byId('brainCC')?.textContent||'';
+ aiState.textContent='AI '+(ai==='Online'?'ONLINE':ai==='Offline'?'OFFLINE':'CHECKING');
+ aiState.style.color=ai==='Online'?'#81e8ae':ai==='Offline'?'#ffb3a8':'#f2d5a3';
+ ringStatus.textContent=status==='HQ ONLINE'?'ONLINE':status==='HQ OFFLINE'?'OFFLINE':'CHECK';
+ ringStatus.classList.toggle('online',status==='HQ ONLINE');ringStatus.classList.toggle('offline',status==='HQ OFFLINE');
+}
+new MutationObserver(syncHud).observe(home,{attributes:true,attributeFilter:['hidden']});
+for(const id of ['connection','brainCC'])new MutationObserver(syncHud).observe(byId(id),{childList:true,characterData:true,subtree:true});
+syncHud();
+// Add links only for actual local controls; preserve all previously-generated navigation.
+const links=byId('linksCC');
+function linkNav(label,href,name){
+ const a=make('a','');a.href=href;a.append(svgIcon(name),document.createTextNode(label));links.append(a);
+}
+if(links){links.prepend(make('p','','DAPPLE AI OS'));links.append(make('p','','QUICK ACCESS'));linkNav('Podcast & voice',document.querySelector('a[href="/podcast-studio"]')?'/podcast-studio':'#creative','mic');if(document.querySelector('a[href="/video-studio"]'))linkNav('Video Studio','/video-studio','image');if(document.querySelector('a[href="/local-inspection"]'))linkNav('Static inspection','/local-inspection','layers');linkNav('Agent network','#home','network');linkNav('Product sourcing','/card-sourcing','shop');linkNav('Legacy files','/legacy-migration','book');}
+})();
+
+
+</script>
+<!-- APPLE-DAPPLE-HUD-END -->
+<!-- APPLE-DAPPLE-3D-BEGIN -->
+<style>
+
+/* Apple Enterprises HQ · 3D MODE / original local GPU artwork. */
+.hudHero .hud3dCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hudHero.hud3dReady .hudRing>circle,.hudHero.hud3dReady .hudRing>path{opacity:0}
+.hudHero.hud3dReady #orb{visibility:hidden}
+.hudHero.hud3dReady .hudRing{filter:drop-shadow(0 0 7px #f8a41b70)}
+.hudHero.hud3dReady .hudMap3dHidden{display:none}
+.hudHero .hud3dTag{position:absolute;z-index:4;right:12px;top:12px;color:#bdeaff;font:12px var(--mono);letter-spacing:.8px;padding:5px 7px;border:1px solid #376576;border-radius:5px;background:#061420bb;pointer-events:none}
+.hudHero .hud3dControls{position:absolute;z-index:2;inset:0 0 0 49%;cursor:grab;touch-action:pan-y;border:0;background:none;outline:none;color:transparent;font-size:0;padding:0;margin:0;box-shadow:none}
+.hudHero .hud3dControls:active{cursor:grabbing}
+.hudHero .hud3dControls:focus-visible{outline:2px solid #7edff5;outline-offset:-4px;border-radius:12px}
+.hudHero button.hud3dPause{position:absolute;z-index:5;right:12px;top:34px;font:12px var(--mono);font-weight:600;letter-spacing:.4px;border:1px solid #507885!important;background:#071523c9!important;color:#d2eff7!important;padding:5px 7px;margin:0;border-radius:5px}
+.hudHero .hud3dPause:hover{border-color:#ffbd58!important}
+.hudHero .hud3dFallback{color:#dbc091}
+@media(max-width:480px){.hudHero .hud3dTag{font-size:10px;top:9px;right:7px;letter-spacing:.3px;padding:4px}.hudHero button.hud3dPause{top:29px;right:7px;font-size:11px;padding:4px}.hudHero .hudDecor{font-size:10px}}
+
+@media(min-width:1121px){.hudStrip:has(.hudTile:nth-child(6)) .hudCards{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+
+</style>
+<script>
+
+(()=>{
+'use strict';
+const hero=document.querySelector('.hudHero'),home=document.getElementById('home');
+if(!hero||!home||hero.querySelector('.hud3dCanvas'))return;
+const canvas=document.createElement('canvas');canvas.className='hud3dCanvas';canvas.setAttribute('aria-hidden','true');
+const tag=document.createElement('span');tag.className='hud3dTag';tag.textContent='3D VIEW · DRAG GLOBE';
+const control=document.createElement('div');control.className='hud3dControls';control.setAttribute('role','group');control.tabIndex=0;control.setAttribute('aria-label','Illustrative 3D Earth. Drag horizontally or vertically, or press arrow keys to rotate. Home resets the view. Pause motion with the adjacent button.');
+const pause=document.createElement('button');pause.type='button';pause.className='hud3dPause';pause.textContent='Pause motion';pause.setAttribute('aria-pressed','false');
+hero.append(canvas,control,tag,pause);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');const hqTouchPhone=matchMedia("(pointer:coarse) and (max-width:1050px)").matches;let paused=motion.matches,visible=true,lost=false,frame=0,previous=0,phase=0,heading=-1.8,pitch=.10,drag=null,dirty=true;
+const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
+function fallback(){hero.classList.remove('hud3dReady');hero.dataset.renderer='static-fallback';canvas.hidden=true;control.hidden=true;pause.hidden=true;tag.textContent='STATIC VIEW · DEMO';tag.classList.add('hud3dFallback');lost=true;if(frame)cancelAnimationFrame(frame)}
+if(!gl){fallback();return}
+const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+const fs=String.raw`
+precision highp float;
+uniform vec2 resolution;
+uniform float time,longitude,latitude;
+uniform sampler2D map;
+const float PI=3.14159265;
+const float TAU=6.28318531;
+vec4 blend(vec4 back,vec4 fore){
+ float a=fore.a+back.a*(1.0-fore.a);
+ return vec4((fore.rgb*fore.a+back.rgb*back.a*(1.0-fore.a))/max(a,.00001),a);
+}
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return noise(p)*.54+noise(p*2.06+3.2)*.27+noise(p*4.18-6.1)*.13+noise(p*8.34+11.)*.065;}
+vec3 rotY(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(c*v.x+s*v.z,v.y,-s*v.x+c*v.z);}
+vec3 rotX(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(v.x,c*v.y-s*v.z,s*v.y+c*v.z);}
+float aa(float x,float w){return 1.0-smoothstep(w,w+.008,x);}
+vec4 orbit(vec2 q,float depth,vec3 n,float radius,float width,vec3 color,float speed,float dashed){
+ n=normalize(n);float z=-(n.x*q.x+n.y*q.y)/n.z;
+ if(z<depth-.02)return vec4(0);
+ vec3 p=vec3(q,z);float rr=length(p);float dist=abs(rr-radius);
+ if(dist>width+.023)return vec4(0);
+ vec3 basis=normalize(cross(n,vec3(0,1,0))),b2=cross(n,basis);
+ float a=atan(dot(p,b2),dot(p,basis))/TAU;
+ float d=fract(a*44.+speed);float dash=mix(1.,smoothstep(.06,.22,d)*(1.-smoothstep(.72,.89,d)),dashed);
+ float opacity=aa(dist,width)*.7*dash+exp(-dist*85.)*.085;
+ return vec4(color,clamp(opacity,0.,.79));
+}
+vec4 sat(vec2 q,float depth,vec3 n,float ang,float radius){
+ n=normalize(n);vec3 basis=normalize(cross(n,vec3(0,1,0))),b2=cross(n,basis);
+ vec3 pos=radius*(basis*cos(ang)+b2*sin(ang));if(pos.z<depth+.06)return vec4(0);
+ vec2 d=q-pos.xy;if(length(d)>.20)return vec4(0);
+ float a=ang*.6+.6,c=cos(a),s=sin(a);d=mat2(c,-s,s,c)*d;
+ vec2 ab=abs(d);float wings=step(.034,ab.x)*step(ab.x,.115)*step(ab.y,.035);
+ float panel=step(.037,ab.x)*step(ab.x,.111)*step(ab.y,.030);float grid=step(.68,fract(ab.x*76.))+step(.77,fract(ab.y*56.));
+ float beam=step(ab.x,.122)*step(ab.y,.005);float body=step(ab.x,.030)*step(ab.y,.051);
+ float crosspiece=step(ab.x,.050)*step(ab.y,.013);
+ vec3 col=vec3(.78,.86,.92)*max(beam,wings);col=mix(col,vec3(.07,.19,.37)+grid*.08,panel);
+ col=mix(col,vec3(.91,.86,.73),max(body,crosspiece));float opacity=max(max(wings,beam),max(body,crosspiece));
+ float glow=exp(-length(d)*21.)*.20;
+ return vec4(col+vec3(.15,.34,.45)*glow,max(opacity,glow));
+}
+vec4 earth(vec2 q){
+ float r=length(q);if(r>1.4)return vec4(0);
+ float z=r<1.?sqrt(max(0.,1.-r*r)):-100.;vec4 col=vec4(0);
+ float glow=exp(-max(0.,r-1.)*25.)*.72;
+ if(r>1.)col=vec4(.04,.45,.95,glow*(1.-smoothstep(1.11,1.23,r)));
+ if(r<=1.){
+  vec3 n=vec3(q,z);vec3 m=rotY(rotX(n,latitude),longitude);
+  vec2 uv=vec2(fract(atan(m.x,m.z)/TAU+.5),.5-asin(clamp(m.y,-1.,1.))/PI);
+  vec3 tex=texture2D(map,uv).rgb;
+  float land=tex.r,terrain=tex.g,city=tex.b;
+  float light=dot(n,normalize(vec3(-.66,.58,.62)));
+  float day=smoothstep(-.62,.83,light);
+  vec3 ocean=mix(vec3(.008,.025,.074),vec3(.025,.22,.45),pow(day,.85));
+  float deep=noise(uv*95.)*.35+noise(uv*220.)*.13;
+  ocean+=vec3(.005,.055,.10)*deep;
+  float greenery=smoothstep(.2,.8,fbm(uv*85.));vec3 landShade=mix(vec3(.052,.18,.094),vec3(.48,.37,.19),terrain*.65+greenery*.35);
+  landShade*=.27+day*.86;
+  float polar=smoothstep(.79,.98,abs(m.y));
+  landShade=mix(landShade,vec3(.74,.84,.90)*(.43+day*.6),polar);
+  vec3 base=mix(ocean,landShade,land);
+  float cloud=fbm(vec2(uv.x*13.+time*.002,uv.y*9.)+vec2(2.3*noise(uv*9.),1.6*noise(uv*8.+19.)));
+  cloud=cloud*.84+noise(uv*125.)*.10+noise(uv*260.)*.06;float wisps=smoothstep(.48,.73,cloud)*(.45+.50*day);
+  base=mix(base,vec3(.58,.72,.84)*(.38+day*.7),wisps*.82);
+  base+=city*vec3(.29,1.36,2.35)*(.64+.75*(1.-day));
+  float spec=pow(max(0.,dot(reflect(normalize(vec3(.66,-.58,-.62)),n),vec3(0,0,1))),36.);
+  base+=vec3(.13,.30,.48)*spec*(1.-land)*.48;
+  float limb=pow(1.-max(0.,n.z),2.0);
+  base=mix(base,vec3(.06,.53,.99)*(.60+day*.40),limb*.66);
+  base+=vec3(.20,.65,1.)*pow(1.-z,7.0)*(.4+.6*day);
+  col=vec4(base,1.);
+ }
+ col=blend(col,orbit(q,z,vec3(.12,.32,.94),1.16,.003,vec3(.07,.68,1.),time*.5,0.));
+ col=blend(col,orbit(q,z,vec3(-.55,.40,.78),1.25,.0035,vec3(.12,.74,.98),-time*.35,.8));
+ col=blend(col,orbit(q,z,vec3(.42,-.48,.81),1.32,.004,vec3(.58,.54,.97),time*.22,.35));
+ col=blend(col,sat(q,z,vec3(-.55,.40,.78),time*.12+1.2,1.25));
+ col=blend(col,sat(q,z,vec3(.42,-.48,.81),-time*.095+4.4,1.32));
+ return col;
+}
+vec4 metalRing(vec2 q,float depth,vec3 n,float rad,float width,float spin,float count,float on,float fine){
+ n=normalize(n);float z=-(n.x*q.x+n.y*q.y)/n.z;
+ if(z<depth-.014)return vec4(0);
+ vec3 p=vec3(q,z);float rr=length(p),dist=abs(rr-rad);
+ if(dist>width+.055)return vec4(0);
+ vec3 u=normalize(cross(n,vec3(0,1,0))),v=cross(n,u);
+ float a=atan(dot(p,v),dot(p,u))/TAU;
+ float cycle=fract(a*count+spin);float seg=smoothstep(.015,.045,cycle)*(1.-smoothstep(on-.035,on,cycle));
+ float ticks=mix(1.,smoothstep(.1,.22,fract(a*96.+spin*.5)),fine);
+ float ring=aa(dist,width)*seg*ticks;
+ float bevel=pow(clamp(1.-dist/max(width,.004),0.,1.),.7);
+ float gloss=.34+.66*pow(.5+.5*sin(a*TAU+1.0),1.8);
+ vec3 metallic=mix(vec3(.035,.12,.20),vec3(.18,.66,.92),gloss);
+ metallic=mix(metallic,vec3(.72,.94,1.0),bevel*.76);
+ float edge=aa(abs(dist-width*.72),.003)*seg*.65;
+ float neon=exp(-dist*75.)*seg*.25;
+ return vec4(metallic+(edge+neon)*vec3(.12,.57,.92),clamp(max(ring,edge)+neon,0.,1.));
+}
+vec4 core(vec2 q){
+ float r=length(q);if(r>1.58)return vec4(0);float z=r<1.?sqrt(max(0.,1.-r*r)):-100.;vec4 col=vec4(0);
+ if(r>1.)col=vec4(.10,.43,.75,exp(-(r-1.)*14.)*.29);
+ if(r<=1.){
+  vec3 N=vec3(q,z);
+  float broad=pow(max(0.,dot(N,normalize(vec3(-.62,.73,.8)))),8.);
+  float narrow=pow(max(0.,dot(N,normalize(vec3(-.66,.72,.38)))),35.);
+  float rim=pow(1.-z,2.1);
+  float reflection=exp(-pow((q.y-.59-q.x*.20)*16.,2.))*.15*(1.-smoothstep(.72,.98,r));
+  float deep=exp(-dot(q,q)*2.9);
+  vec3 base=mix(vec3(.005,.009,.015),vec3(.009,.025,.047),deep)+broad*vec3(.048,.07,.089)+narrow*vec3(.26,.32,.35);
+  base+=reflection*vec3(.23,.33,.41);
+  base+=rim*vec3(.055,.20,.38)+pow(rim,4.)*vec3(.20,.59,.78);
+  // Two glass interior reflective arcs, not a flat disk.
+  base+=exp(-abs(r-.986)*115.)*vec3(.28,.67,.90);
+  col=vec4(base,1.);
+ }
+ col=blend(col,metalRing(q,z,vec3(.03,-.06,1.),1.13,.014,time*.075,22.,.83,1.));
+ col=blend(col,metalRing(q,z,vec3(-.15,.09,1.),1.25,.033,-time*.10,11.,.87,0.));
+ col=blend(col,metalRing(q,z,vec3(.09,-.12,1.),1.39,.054,time*.065,8.,.80,0.));
+ col=blend(col,metalRing(q,z,vec3(.065,.11,1.),1.49,.008,-time*.12,34.,.83,1.));
+ return col;
+}
+void main(){
+ float h=resolution.y,aspect=resolution.x/h;
+ vec2 p=gl_FragCoord.xy/h;
+ float rc=min(.282,aspect*.165),re=min(.430,aspect*.210);
+ vec2 a=(p-vec2(aspect*.265,.505))/rc;
+ vec2 g=(p-vec2(aspect*.742,.50))/re;
+ vec4 outc=core(a);outc=blend(outc,earth(g));
+ gl_FragColor=outc;
+}
+`;
+function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error('Local shader compile failed: '+gl.getShaderInfoLog(s));return s}
+function seeded(i){let x=(i*1664525+1013904223)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;return (x^(x>>>16))>>>0}
+function mapTexture(){
+ const tex=document.createElement('canvas');tex.width=1024;tex.height=512;const ctx=tex.getContext('2d',{willReadFrequently:true});
+ ctx.fillStyle='white';
+ // Hand-authored approximate geographic coastline anchors in degrees. Artwork only.
+ const coast=[
+ [[-168,65],[-164,59],[-158,57],[-151,60],[-141,60],[-137,58],[-132,55],[-129,53],[-126,50],[-124,48],[-125,42],[-123,38],[-120,35],[-117,32],[-113,31],[-110,32],[-107,31],[-105,29],[-103,29],[-100,25],[-98,22],[-96,19],[-92,18],[-91,20],[-88,22],[-86,21],[-86,18],[-88,16],[-85,15],[-83,11],[-83,9],[-80,8],[-77,8],[-77,11],[-80,14],[-83,18],[-88,22],[-91,25],[-96,26],[-97,29],[-93,29],[-89,30],[-85,30],[-83,28],[-81,25],[-80,25],[-80,30],[-78,33],[-75,35],[-76,38],[-74,40],[-71,42],[-68,44],[-66,46],[-63,47],[-60,49],[-58,52],[-62,57],[-66,59],[-65,62],[-71,64],[-76,62],[-80,58],[-85,55],[-92,55],[-95,59],[-92,63],[-88,65],[-85,70],[-91,72],[-101,73],[-113,72],[-126,70],[-137,69],[-141,70],[-151,71],[-163,70]],
+ [[-115,31],[-118,31],[-115,27],[-112,25],[-109,23],[-110,26]],
+ [[-56,52],[-60,49],[-59,47],[-54,47],[-52,49]],
+ [[-81,23],[-85,23],[-84,21],[-79,21],[-76,20],[-74,21],[-78,23]], [[-72,20],[-74,18],[-71,18],[-68,19]],
+ [[-79,9],[-75,11],[-71,12],[-67,10],[-63,10],[-61,8],[-57,5],[-53,4],[-48,0],[-45,-2],[-41,-4],[-37,-7],[-35,-10],[-37,-15],[-39,-20],[-41,-23],[-46,-24],[-48,-28],[-52,-32],[-56,-35],[-59,-37],[-62,-40],[-64,-43],[-65,-47],[-69,-51],[-70,-54],[-73,-55],[-75,-51],[-74,-46],[-73,-41],[-72,-34],[-71,-28],[-70,-20],[-73,-16],[-76,-13],[-78,-8],[-80,-5],[-81,-1],[-78,3],[-77,6]],
+ [[-73,78],[-67,82],[-49,83],[-27,81],[-19,76],[-20,70],[-29,66],[-40,61],[-46,60],[-52,65],[-55,72],[-66,75]],
+ [[-126,74],[-123,77],[-118,77],[-111,74],[-118,72]], [[-108,76],[-109,81],[-96,80],[-94,76]], [[-88,75],[-91,82],[-72,83],[-64,78],[-66,72],[-76,74]],
+ [[-24,65],[-22,63],[-14,64],[-13,66],[-19,67]],
+ [[-10,36],[-9,43],[-4,44],[1,47],[1,51],[8,54],[9,58],[5,60],[5,65],[14,69],[21,71],[31,70],[30,64],[24,60],[23,56],[29,54],[38,55],[45,62],[56,68],[66,69],[74,73],[87,73],[99,77],[111,75],[125,73],[139,73],[155,70],[168,68],[180,66],[179,61],[169,59],[164,55],[157,52],[151,55],[143,52],[138,47],[132,45],[128,40],[125,38],[121,32],[122,28],[117,24],[112,21],[108,18],[106,12],[104,10],[105,3],[102,2],[99,7],[98,12],[96,17],[91,22],[88,21],[86,18],[82,15],[80,9],[77,8],[75,15],[72,20],[69,23],[64,25],[59,25],[55,26],[51,30],[48,30],[44,34],[42,37],[38,37],[36,40],[31,41],[29,40],[27,38],[23,36],[22,39],[19,41],[15,44],[13,45],[12,42],[15,39],[16,38],[12,36],[10,41],[7,43],[6,42],[3,43],[-2,43],[-5,36]],
+ [[-6,36],[0,36],[9,37],[11,34],[15,33],[22,33],[27,31],[31,31],[34,28],[34,24],[38,18],[43,12],[51,11],[50,7],[46,3],[43,-5],[40,-11],[38,-16],[35,-21],[32,-27],[29,-32],[25,-35],[20,-34],[17,-30],[15,-25],[13,-18],[12,-11],[9,-4],[8,3],[3,5],[-3,5],[-6,4],[-10,6],[-13,10],[-17,14],[-17,20],[-13,27],[-9,31]],
+ [[49,-12],[50,-17],[47,-23],[44,-25],[43,-19],[45,-14]], [[35,29],[41,31],[48,29],[51,26],[56,25],[58,22],[54,17],[49,13],[43,13],[40,20],[38,23]], 
+ [[-9,55],[-8,52],[-6,51],[-5,54],[-6,58],[-9,58]], [[-4,57],[-3,59],[0,58],[1,55],[1,52],[-5,50],[-5,54]],
+ [[130,32],[133,34],[136,36],[139,35],[140,38],[142,40],[145,44],[142,46],[139,42],[138,37],[134,34]], [[121,25],[120,22],[122,22],[122,25]],
+ [[95,5],[100,3],[104,-2],[105,-5],[101,-4],[97,0]], [[105,-5],[108,-7],[114,-8],[116,-7],[112,-6]], [[109,7],[116,6],[118,0],[115,-4],[109,-2]], [[131,-2],[139,-3],[146,-6],[151,-8],[145,-10],[141,-7],[136,-3]], [[120,15],[123,19],[125,13],[124,9]], 
+ [[113,-22],[115,-27],[115,-32],[119,-35],[125,-34],[130,-32],[134,-33],[138,-35],[145,-38],[150,-36],[153,-28],[153,-25],[151,-22],[147,-19],[145,-15],[143,-11],[141,-13],[140,-18],[137,-17],[135,-14],[132,-12],[126,-14],[121,-18],[116,-20]], [[145,-40],[149,-41],[147,-44],[145,-43]],
+ [[166,-46],[169,-44],[172,-41],[174,-40],[177,-38],[178,-35],[176,-35],[173,-39],[170,-41]], 
+ [[-180,-73],[-150,-75],[-120,-73],[-90,-78],[-60,-68],[-30,-74],[0,-72],[40,-69],[70,-73],[110,-66],[140,-71],[180,-73],[180,-90],[-180,-90]]
+ ];
+ function xy(pair){return [(pair[0]+180)/360*tex.width,(90-pair[1])/180*tex.height]}
+ // Densify coastlines with a deterministic tiny displacement, so a smooth globe has detailed edges without a network asset.
+ for(let k=0;k<coast.length;k++){const poly=coast[k];ctx.beginPath();let first=xy(poly[0]);ctx.moveTo(...first);
+  for(let i=0;i<poly.length;i++){let a=xy(poly[i]),b=xy(poly[(i+1)%poly.length]),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),steps=Math.min(18,Math.max(1,Math.ceil(len/3)));
+   for(let t=1;t<=steps;t++){const f=t/steps,jitter=t===steps?0:(seeded(k*38921+i*731+t*97)/4294967295-.5)*Math.min(2.8,len*.16);ctx.lineTo(a[0]+dx*f+dy/Math.max(1,len)*jitter,a[1]+dy*f-dx/Math.max(1,len)*jitter)}
+  }ctx.closePath();ctx.fill()
+ }
+
+ ctx.setTransform(1,0,0,1,0,0);
+ const d=ctx.getImageData(0,0,tex.width,tex.height),a=d.data,w=tex.width,h=tex.height;
+ const mask=new Uint8ClampedArray(w*h);for(let i=0;i<mask.length;i++)mask[i]=a[i*4+3];
+ function sample(x,y){return mask[Math.max(0,Math.min(h-1,y))*w+(x+w)%w]/255}
+ function rand(x,y){return seeded((x*73856093^y*19349663)>>>0)/4294967295}
+ const cityCanvas=document.createElement('canvas');cityCanvas.width=w;cityCanvas.height=h;const c=cityCanvas.getContext('2d');
+ c.fillStyle='black';c.fillRect(0,0,w,h);
+ // Illustrative light clusters; no live power, location, traffic, or satellite telemetry.
+ const hubs=[[-123,38,8],[-118,34,7],[-105,40,11],[-97,32,10],[-87,42,11],[-77,39,9],[-74,41,8],[-80,27,7],[-79,44,8],[-99,20,8],[-46,-23,9],[-43,-22,6],[-58,-34,6],[-77,-12,6],[-1,51,10],[10,49,11],[18,47,10],[30,31,6],[73,19,10],[78,29,10],[115,32,12],[139,36,7],[151,-33,7]].map(h=>[(h[0]+180)/360*960,(90-h[1])/180*430,h[2]*2.7]);
+ for(let z=0;z<5300;z++){let hub=hubs[z%hubs.length],r=Math.sqrt(rand(z,571)),phi=rand(z,86)*Math.PI*2;
+  let x=Math.round((hub[0]+Math.cos(phi)*hub[2]*r)*w/960),y=Math.round((hub[1]+Math.sin(phi)*hub[2]*r*.52)*h/430);
+  if(sample(x,y)<.55)continue;const b=rand(z,733);
+  c.fillStyle='rgba(255,255,255,'+(.20+b*.75)+')';c.fillRect(x,y,b>.70?2:1,b>.85?2:1)
+ }
+ const cities=c.getImageData(0,0,w,h).data;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=y*w+x,k=i*4,land=mask[i]/255,edge=Math.min(sample(x-2,y),sample(x+2,y),sample(x,y-2),sample(x,y+2));
+   let n=(Math.sin(x*.065+Math.cos(y*.063)*2)*Math.sin(y*.092)+Math.sin(x*.183+y*.21)*.36)*.23+.52;
+   n=Math.max(.12,Math.min(.88,n+rand(x,y)*.15+(1-edge)*.08));
+   a[k]=land*255;a[k+1]=Math.round(n*255);a[k+2]=cities[k];a[k+3]=255;
+ }
+ ctx.putImageData(d,0,0);return tex
+}
+try{
+ const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('Local shader link failed: '+gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+ const pos=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+ const U=Object.fromEntries(['resolution','time','longitude','latitude','map'].map(k=>[k,gl.getUniformLocation(prog,k)]));
+ const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mapTexture());gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(U.map,0);
+ // Keep the original vector Earth for fallback. Hide only decorative globe elements.
+ const svg=hero.querySelector('.hudMap'),first=svg?.querySelector(':scope > circle[cx="720"]');
+ for(let e=first;e;e=e.nextElementSibling)e.classList.add('hudMap3dHidden');
+ const deco=hero.querySelector('.hudDecor');if(deco)deco.textContent='3D MAP / ORBITS • ILLUSTRATION ONLY';
+ function syncPause(){pause.textContent=paused?'Resume motion':'Pause motion';pause.setAttribute('aria-pressed',String(paused));dirty=true;request()}
+ function resize(){const rect=hero.getBoundingClientRect();if(!rect.width||!rect.height)return;let scale=Math.min(devicePixelRatio||1,hqTouchPhone?.9:1.12,(hqTouchPhone?600:1120)/rect.width);canvas.width=Math.max(1,Math.round(rect.width*scale));canvas.height=Math.max(1,Math.round(rect.height*scale));gl.viewport(0,0,canvas.width,canvas.height);dirty=true;request()}
+ function request(){if(!frame&&!lost&&visible&&!document.hidden&&!home.hidden)frame=requestAnimationFrame(tick)}
+ let count=0;
+ function tick(t){
+   frame=0;if(lost||!visible||document.hidden||home.hidden)return;
+   const dt=previous?Math.min(100,t-previous):0;
+   if(dirty||(!paused&&!drag&&dt>=(hqTouchPhone?85:48))){
+     if(!paused&&!drag)phase+=dt*.001;previous=t;dirty=false;
+     gl.uniform2f(U.resolution,canvas.width,canvas.height);gl.uniform1f(U.time,phase);gl.uniform1f(U.longitude,heading+phase*.045);gl.uniform1f(U.latitude,pitch);
+     gl.drawArrays(gl.TRIANGLES,0,6);count++;hero.dataset.renderFrames=String(count);
+     hero.dataset.globeLongitude=(heading+phase*.045).toFixed(4);
+   }
+   if(!paused||dirty||drag)request()
+ }
+ hero.dataset.renderer='webgl-3d';hero.classList.add('hud3dReady');syncPause();resize();
+ const obs=new ResizeObserver(resize);obs.observe(hero);new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;previous=0;dirty=true;request()}).observe(hero);
+ new MutationObserver(()=>{if(!home.hidden)resize();else previous=0}).observe(home,{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('visibilitychange',()=>{previous=0;dirty=true;request()});
+ motion.addEventListener('change',()=>{paused=motion.matches;syncPause()});
+ pause.onclick=()=>{paused=!paused;previous=0;syncPause()};
+ control.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,h:heading,p:pitch};control.setPointerCapture(e.pointerId);e.preventDefault()});
+ control.addEventListener('pointermove',e=>{if(!drag)return;heading=drag.h+(e.clientX-drag.x)*.012;pitch=Math.max(-1.15,Math.min(1.15,drag.p+(e.clientY-drag.y)*.012));dirty=true;request()});
+ function release(){drag=null;previous=0;dirty=true;request()}
+ control.addEventListener('pointerup',release);control.addEventListener('pointercancel',release);
+ control.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home',' '].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')heading-=.18;if(e.key==='ArrowRight')heading+=.18;if(e.key==='ArrowUp')pitch=Math.min(1.15,pitch+.12);if(e.key==='ArrowDown')pitch=Math.max(-1.15,pitch-.12);if(e.key==='Home'){heading=-1.8;pitch=.1;phase=0}if(e.key===' '){paused=!paused;syncPause()}dirty=true;request()}});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()},{once:true});
+}catch(err){hero.dataset.rendererError=String(err.message||err).slice(0,200);fallback()}
+})();
+
+
+</script>
+<!-- APPLE-DAPPLE-3D-END -->
+<!-- APPLE-DAPPLE-PWA-BEGIN -->
+<style>
+
+/* Apple Enterprises HQ: installable mobile command center, no offline cache. */
+.hqMobileNav,.hqInstallHint{display:none}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){
+ body{padding-top:calc(var(--hud-head) + env(safe-area-inset-top,0px));padding-bottom:calc(73px + env(safe-area-inset-bottom,0px));padding-left:0}
+ .bar{height:calc(var(--hud-head) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);padding-left:max(9px,env(safe-area-inset-left,0px));padding-right:max(9px,env(safe-area-inset-right,0px))}
+ aside#rail{top:calc(var(--hud-head) + env(safe-area-inset-top,0px));height:calc(100dvh - var(--hud-head) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 76px);z-index:10}
+ main{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+ .hqMobileNav{position:fixed;z-index:12;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px max(5px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));gap:3px;background:#061019f5;border-top:1px solid #987135;box-shadow:0 -6px 20px #01050b8c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .hqMobileNav a,.hqMobileNav button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;min-height:52px;padding:5px 2px;margin:0;border:1px solid transparent!important;border-radius:7px!important;background:none!important;box-shadow:none!important;color:#a5bac9!important;text-decoration:none;font:13px/1.15 system-ui;letter-spacing:.1px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .hqMobileNav a.active,.hqMobileNav button[aria-expanded=true]{color:#ffd48c!important;border-color:#8c622b!important;background:#c38b291c!important}
+ .hqMobileNav svg{width:21px;height:21px;stroke:currentColor}
+ .hqInstallHint{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b1b23;border:1px solid #786039;border-radius:9px;padding:8px 9px;color:#e6d3aa;font-size:14px;line-height:1.4;margin:0 0 10px}
+ .hqInstallHint b{font-weight:650;color:#ffd58c}
+ .hqInstallHint button{background:none!important;border:1px solid #6e6450!important;padding:6px 10px!important;color:#e6d3aa!important;margin:0;min-height:38px;flex:none;font-size:16px}
+ #home .hudComposerRow #task, #home .hudComposerRow #role, article input,article textarea,article select{font-size:16px}
+ .hudComposerRow #mic,.hudComposerRow #ask,.hudComposerRow #improveprompt{min-height:44px}
+ .card button,.card a.btn{min-height:44px}
+ #drawer{min-height:42px;min-width:42px}
+ body.hud-home #home{display:flex;flex-direction:column}
+ body.hud-home .hudComposer{order:-1;margin-top:0!important;margin-bottom:10px!important}
+}
+.hqMacOnly{cursor:default!important;opacity:.72;color:#c6b896!important;border-style:dashed!important}
+
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){#home .hudComposerRow #task{height:58px;min-height:58px;line-height:1.25}}
+
+
+</style>
+<script>
+
+(()=>{
+ const mobile=matchMedia('(max-width:810px), (pointer:coarse) and (max-width:1050px)'),standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ const isRemote=!['127.0.0.1','localhost','[::1]'].includes(location.hostname);
+ const by=id=>document.getElementById(id),home=by('home'),rail=by('rail'),drawer=by('drawer');
+ if(!home||!rail||!drawer)return;
+ const nav=document.createElement('nav');nav.className='hqMobileNav';nav.setAttribute('aria-label','Main app navigation');
+ const symbols={home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',agents:'M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 18l9 4 9-4',cards:'M5 3h14v18H5zM8 7h8M8 11h8M8 15h4',studio:'M3 3h18v18H3zM5 17l5-5 3 3 3-4 4 6M16 7h.01',menu:'M3 6h18M3 12h18M3 18h18'};
+ function svg(key){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('fill','none');e.setAttribute('stroke-width','1.7');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.setAttribute('aria-hidden','true');const path=document.createElementNS(e.namespaceURI,'path');path.setAttribute('d',symbols[key]);e.append(path);return e}
+ const tabs=[['Home','#home','home'],['Agents','#task','agents'],['Cards','#sports','cards'],['Studio','#creative','studio']];
+ for(const [name,href,key] of tabs){const a=document.createElement('a');a.href=href;a.dataset.tab=key;a.append(svg(key),document.createTextNode(name));nav.append(a)}
+ const menu=document.createElement('button');menu.type='button';menu.setAttribute('aria-expanded','false');menu.append(svg('menu'),document.createTextNode('Menu'));menu.onclick=()=>drawer.click();nav.append(menu);document.body.append(nav);
+ function state(){const hash=location.hash||'#home';for(const a of nav.querySelectorAll('a')){const on=a.hash===hash||(a.dataset.tab==='cards'&&hash==='#sales');a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}menu.setAttribute('aria-expanded',String(rail.classList.contains('reveal')))}
+ new MutationObserver(state).observe(rail,{attributes:true,attributeFilter:['class']});window.addEventListener('hashchange',state);state();
+ const hint=document.createElement('div');hint.className='hqInstallHint';hint.setAttribute('role','status');
+ const help=document.createElement('span');help.innerHTML='<b>Install Apple Enterprises</b><br>Safari → Share → Add to Home Screen. Keep the Mac and private connection online.';
+ const close=document.createElement('button');close.type='button';close.setAttribute('aria-label','Hide install tip');close.textContent='×';close.onclick=()=>hint.remove();hint.append(help,close);
+ if(mobile.matches&&!standalone())document.querySelector('main').insertBefore(hint,by('pageTitle'));
+ // These loopback links are Mac-local consoles, not phone endpoints. Never route to the phone's localhost.
+ if(isRemote){function markLinks(){for(const a of document.querySelectorAll('a[href]')){let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{continue}if(!['127.0.0.1','localhost','[::1]'].includes(u.hostname))continue;if(u.port==='8766'){a.href=u.pathname+u.search+u.hash;continue}const text=a.textContent.trim();a.removeAttribute('href');a.removeAttribute('target');a.classList.add('hqMacOnly');a.setAttribute('aria-disabled','true');a.title='This installed console runs on the Mac; the HQ command can still be used remotely.';a.textContent=text+' · Mac console'}}
+  markLinks();const links=by('links');if(links)new MutationObserver(markLinks).observe(links,{childList:true,subtree:true})
+ }
+})();
+
+
+</script>
+<!-- APPLE-DAPPLE-PWA-END -->
+<!-- APPLE-ENTERPRISE-DASHBOARD-BEGIN -->
+<style>
+
+/* Apple Enterprises dimensional workspace shell. No external assets or 3D runtime here. */
+:root{--ent-bg:#040c18;--ent-surface:#0b1d2b;--ent-cyan:#62e5fc;--ent-text:#e3f6ff;--ent-muted:#9dbbce;--ent-line:#315e73;--ent-blue:#123e61;--ent-gold:#ffc35b}
+body.ent-workspace{background:radial-gradient(ellipse at 73% -10%,#174f7455,transparent 54%),radial-gradient(ellipse at 20% 60%,#08334630,transparent 65%),#040a13}
+body.ent-workspace #pageTitle,body.ent-chat #pageTitle{position:absolute!important;width:1px;height:1px;margin:0;clip:rect(0,0,0,0);overflow:hidden}
+body.ent-workspace main>article:not(#home):not(#enterprise-chat)>.card{border-color:#315e73!important;background:linear-gradient(145deg,#102a3a,#081724 55%,#0b1e2a)!important;box-shadow:inset 0 1px #73dfff20,0 5px 14px #0004;border-radius:12px}
+body.ent-workspace main>article h2{color:#d1f4ff}
+body.ent-workspace main>article h3{color:#90d9ed}
+body.ent-workspace main>article button:not(.danger),body.ent-workspace main>article a.btn{background:linear-gradient(160deg,#15475f,#0d2536)!important;border:1px solid #3c91ad!important;box-shadow:inset 0 1px #88d8eb2a,0 3px 6px #0003;color:#e0f8ff!important}
+body.ent-workspace main>article input,body.ent-workspace main>article textarea,body.ent-workspace main>article select{background:#071824;border-color:#3a6576;color:#eafaff}
+.entHero{--brain:#58def9;--brain-hi:#d0faff;--brain-dim:#267da0;position:relative;min-height:166px;overflow:hidden;display:flex;align-items:center;margin:0 0 14px;padding:22px 28px;border:1px solid #477f96;border-radius:12px;background:radial-gradient(ellipse at 75% 45%,#17495c77,transparent 55%),linear-gradient(125deg,#071523 5%,#102932 80%);box-shadow:inset 0 1px #85e4ff3b,inset 0 0 24px #41b8e619,0 7px 18px #0004}
+.entHero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#375f6e19 1px,transparent 1px),linear-gradient(0deg,#375f6e19 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000)}
+.entHero:after{content:"";position:absolute;left:22px;right:22px;height:1px;bottom:12px;background:linear-gradient(90deg,var(--brain),transparent 65%,var(--brain-dim));opacity:.52}
+.entHeroText{position:relative;z-index:2;max-width:62%;min-width:0}
+.entHeroKicker{font:13px/1.35 var(--mono,monospace);letter-spacing:2.2px;text-transform:uppercase;color:var(--brain);margin:0 0 9px}
+.entHeroTitle{font-size:clamp(25px,3.6vw,42px);font-weight:680;line-height:1.05;letter-spacing:.2px;margin:0 0 7px;color:#f3fbff;text-shadow:0 0 15px #4ed8ff22}
+.entHeroCaption{font:16px/1.45 system-ui;color:#a7c8d8;margin:8px 0}
+.entHeroBadge{font:13px var(--mono,monospace);color:var(--brain);padding:4px 8px;border:1px solid var(--brain-dim);border-radius:4px;background:#0515209e;display:inline-block;margin-top:7px}
+.entBrain{position:absolute;top:-7%;right:1%;width:49%;height:114%;pointer-events:none;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--brain) 35%,transparent))}
+.entHeroGold{--brain:#ffb63f;--brain-hi:#ffe9b8;--brain-dim:#a06a2d;border-color:#ad7938;background:radial-gradient(ellipse at 76% 45%,#6c411b66,transparent 55%),linear-gradient(125deg,#100e0b,#14212b 75%);box-shadow:inset 0 1px #ffc15b40,inset 0 0 30px #bc772218,0 7px 18px #0005}
+.entHeroGold .entHeroCaption{color:#d3c7ab}
+.entHeroGold .entHeroTitle{text-shadow:0 0 14px #ffbc5c2c;color:#fff0d3}
+.entHeroGold .entHeroBadge{background:#16130eaa}
+.entChatShell{display:flex;flex-direction:column;gap:10px}
+.entChatHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 13px;color:#acbccc;background:#0b1722;border:1px solid #775b34;border-radius:8px;font:14px var(--mono,monospace)}
+.entChatHeader b{color:#ffe0a0}
+.entChatHeader small{font:13px var(--mono,monospace);letter-spacing:.2px}
+.entChatHistory{min-height:260px;height:clamp(290px,44vh,520px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#886135 #08111b;background:radial-gradient(ellipse at 85% 0%,#25332238,transparent 60%),#07111a;border:1px solid #4d6270;box-shadow:inset 0 0 18px #0004;border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:13px}
+.entChatWelcome{margin:auto;max-width:370px;text-align:center;color:#afc5d0;font:16px/1.6 system-ui;padding:12px}
+.entChatWelcome b{display:block;font-size:21px;color:#ffcf7c;letter-spacing:1px;margin-bottom:9px}.entChatWelcome .entChip{display:inline-block;padding:5px 9px;border:1px solid #49616a;border-radius:20px;margin:4px;color:#a7cddc;font:13px var(--mono,monospace)}
+.entBubble{max-width:88%;width:fit-content;border:1px solid #455866;border-radius:12px;padding:11px 13px;box-shadow:0 2px 6px #0003;overflow-wrap:anywhere}
+.entBubble.owner{align-self:flex-end;background:linear-gradient(145deg,#2c271b,#151e22);border-color:#96713b;color:#fbebcc}
+.entBubble.ai{align-self:flex-start;background:linear-gradient(145deg,#112c3b,#0c1a26);border-color:#3b7187;color:#dff6ff}
+.entBubble.error{border-color:#d87f79}
+.entBubbleHeader{display:flex;align-items:center;gap:10px;margin:0 0 7px;font:13px/1.25 var(--mono,monospace);letter-spacing:1.1px;color:#7fd9ef}
+.entBubble.owner .entBubbleHeader{color:#ffce76}
+.entBubbleHeader time{color:#95a6ad;margin-left:auto;font-size:12px;white-space:nowrap;letter-spacing:0}
+.entBubbleText{white-space:pre-wrap;line-height:1.5;font-size:17px}
+.entBubble details{margin-top:9px;border:1px solid #46616c;border-radius:6px;padding:7px;background:#071520}
+.entBubble details summary{cursor:pointer;color:#a6e5f2;font:14px var(--mono,monospace);padding:4px}
+.entBubble details pre{padding:6px;background:none;margin:4px 0;color:#c0d0d6;font:14px/1.4 var(--mono,monospace)}
+.entBubbleStatus{font:13px/1.3 var(--mono,monospace);color:#aebcbd;padding-top:8px}
+.entChatPending{color:#f6c475!important}.entChatPending:after{content:" …";animation:entBlink 1.4s steps(2,end) infinite}
+@keyframes entBlink{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.entChatPending:after{animation:none}}
+#enterprise-chat .entChatComposer .dispatch{position:sticky;bottom:10px;margin:0!important;padding:12px 13px;background:linear-gradient(145deg,#131e25,#0a151d)!important;border-color:#9f763e!important}
+#enterprise-chat .entChatComposer .dispatch #answer{display:none!important}
+#enterprise-chat .entChatComposer .dispatch .hudComposerRow #task{min-height:62px}
+#enterprise-chat .entChatComposer .dispatch #audio{max-width:min(100%,500px);margin-top:6px}
+#enterprise-chat .entChatComposer .dispatch .muted{font-size:15px}
+.entChatHistory .entClear{font:13px var(--mono,monospace)}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){.entHero{padding:17px 13px;min-height:146px;margin-bottom:10px}.entHeroText{max-width:66%}.entHeroKicker{font-size:11px;letter-spacing:1px}.entHeroTitle{font-size:24px}.entHeroCaption{font-size:14px}.entHeroBadge{font-size:12px}.entBrain{right:-5%;width:58%;opacity:.8}.entChatHistory{height:clamp(210px,35dvh,420px);min-height:200px;padding:11px;gap:9px}.entBubble{max-width:95%;padding:9px 10px}.entBubbleText{font-size:16px}#enterprise-chat .entChatComposer .dispatch{bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:10px}.entChatHeader{font-size:12px}.entChatHeader small{font-size:11px}}
+
+@media(min-width:811px) and (pointer:fine){#enterprise-chat .entChatShell{display:grid;grid-template-rows:auto minmax(220px,1fr) auto;height:calc(100dvh - 267px);min-height:490px}.entChatHistory{height:auto;min-height:220px}.entChatComposer{position:sticky;bottom:10px;z-index:5}#enterprise-chat .entChatComposer .dispatch{position:static}}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){.entChatComposer{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5}#enterprise-chat .entChatComposer .dispatch{position:static}}
+
+
+</style>
+<script>
+
+(()=>{
+
+function enterpriseBrain(prefix){
+ const l=prefix+'-light',a=prefix+'-glass',f=prefix+'-glow';
+ return '<svg class="entBrain" viewBox="0 0 540 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="'+l+'"><stop stop-color="var(--brain)" stop-opacity=".31"/><stop offset=".7" stop-color="var(--brain-dim)" stop-opacity=".11"/><stop offset="1" stop-color="var(--brain-dim)" stop-opacity="0"/></radialGradient><linearGradient id="'+a+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--brain-hi)" stop-opacity=".58"/><stop offset=".43" stop-color="var(--brain)" stop-opacity=".12"/><stop offset="1" stop-color="var(--brain-dim)" stop-opacity=".32"/></linearGradient><filter id="'+f+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g opacity=".46" stroke="var(--brain-dim)" fill="none" stroke-width=".7"><path d="M5 52h106l29 20h50M0 70h84l42 37h46M26 166h88l41-30h27M44 206h72l38-31h52M535 45h-76l-38 25h-52M540 72h-70l-44 32h-37M510 181h-61l-36-32h-32M540 203h-101l-45-36h-19"/><circle cx="111" cy="52" r="3"/><circle cx="84" cy="70" r="2"/><circle cx="114" cy="166" r="3"/><circle cx="459" cy="45" r="3"/><circle cx="449" cy="181" r="2"/></g><ellipse cx="286" cy="114" rx="158" ry="109" fill="url(#'+l+')"/><g fill="none" stroke="var(--brain)" stroke-width=".85" opacity=".55"><ellipse cx="286" cy="103" rx="113" ry="91" stroke-dasharray="2 5"/><ellipse cx="286" cy="103" rx="125" ry="96" stroke-dasharray="32 11 9 7"/><ellipse cx="286" cy="103" rx="123" ry="42" transform="rotate(-22 286 103)"/><ellipse cx="286" cy="103" rx="112" ry="38" transform="rotate(23 286 103)" stroke-dasharray="5 6"/></g><g fill="none" stroke="var(--brain-dim)" stroke-width="2" opacity=".65"><path d="M164 27h-18l-14 12v26M404 27h18l14 12v26M164 172h-18l-14-12v-25M404 172h18l14-12v-25"/><path d="M122 100h-19m362 0h19M286 4v16m0 160v11"/></g><g filter="url(#'+f+')" stroke="var(--brain)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path fill="url(#'+a+')" d="M278 42C264 26 242 28 230 37C208 36 193 49 190 65C177 78 181 96 190 108C186 124 202 137 218 138C224 153 246 155 260 146C270 152 280 145 284 135L284 52C284 48 282 45 278 42Z"/><path fill="url(#'+a+')" d="M292 42C306 26 328 28 340 37C362 36 377 49 380 65C393 78 389 96 380 108C384 124 368 137 352 138C346 153 324 155 310 146C300 152 290 145 286 135L286 52C286 48 288 45 292 42Z"/><path fill="none" opacity=".95" d="M228 40C224 53 234 62 247 57S266 49 274 58M193 66C207 58 221 68 221 79S213 95 223 103C233 109 242 99 251 104S269 121 281 114M194 108C206 104 216 111 217 123M218 138C227 132 235 137 246 135S261 125 258 117M246 57C251 69 242 79 253 89S273 87 284 98M250 87C239 86 229 79 229 69M264 42C263 47 267 53 274 54M340 40C344 53 334 62 321 57S302 49 294 58M378 66C364 58 350 68 350 79S358 95 348 103C338 109 329 99 320 104S302 121 288 114M377 108C365 104 355 111 354 123M352 138C343 132 335 137 324 135S309 125 312 117M321 57C316 69 325 79 314 89S294 87 286 98M318 87C329 86 339 79 339 69M306 42C307 47 303 53 296 54"/><g fill="var(--brain-hi)" stroke-width=".6"><circle cx="228" cy="40" r="2.1"/><circle cx="221" cy="79" r="2.2"/><circle cx="253" cy="89" r="2.2"/><circle cx="258" cy="117" r="2.2"/><circle cx="218" cy="138" r="2"/><circle cx="340" cy="40" r="2.1"/><circle cx="350" cy="79" r="2.2"/><circle cx="314" cy="89" r="2.2"/><circle cx="312" cy="117" r="2.2"/><circle cx="352" cy="138" r="2"/></g></g><path d="M251 160 203 211M319 160 367 211" stroke="var(--brain)" stroke-width=".8" opacity=".4"/><path d="M250 160 209 210H364l-45-50" fill="url(#'+a+')" opacity=".54"/><g fill="none" stroke="var(--brain)" opacity=".65"><ellipse cx="285" cy="210" rx="93" ry="15" stroke-width="1.3"/><ellipse cx="285" cy="210" rx="75" ry="10" stroke-width="1.4" stroke-dasharray="15 7"/><ellipse cx="285" cy="217" rx="102" ry="13" stroke-width="1" stroke-dasharray="2 7"/></g><g fill="#08151f" stroke="var(--brain-dim)" stroke-width="1"><path d="M70 71 88 49 111 49 128 65 131 101 116 121 89 128 72 111Z"/><path d="M72 111 92 126v24l-29 12-15 41h88l-13-40-19-13v-27"/><path d="M473 71 455 49 432 49 415 65 412 101 427 121 454 128 471 111Z"/><path d="M471 111 451 126v24l29 12 15 41h-88l13-40 19-13v-27"/></g><g stroke="var(--brain)" stroke-width="1.7" opacity=".75"><path d="M83 83h32l-8 6H91Z" fill="var(--brain)"/><path d="M460 83h-32l8 6h16Z" fill="var(--brain)"/><path d="M103 97v13m337-13v13"/></g></svg>';
+}
+function enterpriseHero(title,caption,prefix,gold=false){
+ const el=document.createElement('section');el.className='entHero'+(gold?' entHeroGold':'');el.innerHTML='<div class="entHeroText"><p class="entHeroKicker">Apple Enterprises / '+(gold?'AI operations':'Local workspace')+'</p><h2 class="entHeroTitle"></h2><p class="entHeroCaption"></p><span class="entHeroBadge">'+(gold?'LOCAL AI · INDEPENDENT QA':'PRIVATE WORKSPACE · REVIEW FIRST')+'</span></div>'+enterpriseBrain(prefix);
+ el.querySelector('h2').textContent=title;el.querySelector('.entHeroCaption').textContent=caption;return el
+}
+
+ const by=id=>document.getElementById(id),home=by('home'),chat=by('enterprise-chat'),dispatch=home?.querySelector('.dispatch');
+ if(!home||!chat||!dispatch)return;
+ const labels={sales:['Card Desk','Identify cards, calculate margins and prepare email drafts.'],creative:['Creative laboratory','Original images, voice, video, podcast tools and OBS controls.'],tools:['Systems & Mac','Local tools, reverse engineering, approved controls and integrations.'],data:['Research & intelligence','Public sources, independent evidence review and local call-script preview.'],settings:['Secure connections','Private configuration. Nothing is sent or changed automatically.'],remote:['Remote operations','Pair and manage your private Telegram controller.']};
+ for(const [id,[title,caption]] of Object.entries(labels)){const art=by(id);if(art&&!art.querySelector('.entHero'))art.prepend(enterpriseHero(title,caption,'ent-'+id))}
+ const shell=chat.querySelector('.entChatShell'),history=by('enterpriseChatHistory'),composer=chat.querySelector('.entChatComposer');
+ chat.insertBefore(enterpriseHero('Dapple AI Command Console','Your operators and independent reviewers, working together on your Mac.','ent-command',true),shell);
+ const placeholder=document.createComment('Enterprise composer home');dispatch.before(placeholder);
+ const sourceStatus=by('agentCC'),actual=by('enterpriseAgentCount');function count(){if(actual&&sourceStatus)actual.textContent=sourceStatus.textContent}
+ new MutationObserver(count).observe(sourceStatus,{childList:true,subtree:true,characterData:true});count();
+ function route(){
+  const on=!chat.hidden,shown=!home.hidden;
+  document.body.classList.toggle('ent-chat',on);document.body.classList.toggle('ent-workspace',!shown&&!on);
+  if(on){if(dispatch.parentNode!==composer)composer.append(dispatch);if(history.dataset.pendingScroll==='yes'){history.scrollTop=history.scrollHeight;delete history.dataset.pendingScroll}}
+  else if(!home.contains(dispatch))placeholder.after(dispatch);
+ }
+ window.addEventListener('hashchange',route);route();
+ const records=new Map();let countMessages=0;
+ function removeWelcome(){history.querySelector('.entChatWelcome')?.remove()}
+ function bubble(kind,label,text){
+  const node=document.createElement('section');node.className='entBubble '+kind;
+  const head=document.createElement('div');head.className='entBubbleHeader';head.append(document.createTextNode(label));
+  const time=document.createElement('time');time.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});head.append(time);
+  const body=document.createElement('div');body.className='entBubbleText';body.textContent=text;
+  node.append(head,body);history.append(node);return{node,head,body,time}
+ }
+ function endScroll(){if(!chat.hidden)history.scrollTop=history.scrollHeight;else history.dataset.pendingScroll='yes'}
+ function trim(){while(history.querySelectorAll('.entBubble').length>100){const first=history.querySelector('.entBubble');first?.remove()}}
+ window.addEventListener('enterprise-chat-start',e=>{
+  const d=e.detail;if(!d?.requestId)return;removeWelcome();
+  bubble('owner','YOU',String(d.task||''));const pending=bubble('ai','DAPPLE AI', 'Working locally…');pending.node.classList.add('entChatPending');records.set(d.requestId,pending);countMessages+=2;trim();
+  if(chat.hidden)location.hash='enterprise-chat';endScroll()
+ });
+ window.addEventListener('enterprise-chat-result',e=>{
+  const d=e.detail,p=records.get(d?.requestId);if(!p)return;
+  p.node.classList.remove('entChatPending');p.head.firstChild.textContent=String(d.specialist||'DAPPLE AI').toUpperCase();p.body.textContent=String(d.draft||'No draft returned.');
+  if(d.qa){const details=document.createElement('details'),sum=document.createElement('summary'),pre=document.createElement('pre');sum.textContent='Independent QA · '+String(d.verdict||'Review');pre.textContent=typeof d.qa==='string'?d.qa:JSON.stringify(d.qa,null,2);details.append(sum,pre);p.node.append(details)}
+  if(d.status){const status=document.createElement('div');status.className='entBubbleStatus';status.textContent=String(d.status);p.node.append(status)}
+  records.delete(d.requestId);endScroll();
+ });
+ window.addEventListener('enterprise-chat-failure',e=>{const d=e.detail,p=records.get(d?.requestId);if(!p)return;p.node.classList.remove('entChatPending');p.node.classList.add('error');p.body.textContent=String(d.error||'Local request did not complete.');records.delete(d.requestId);endScroll()});
+ by('enterpriseClearChat').addEventListener('click',()=>{if(records.size){by('enterpriseChatNote').textContent='Wait for the active task to finish before clearing.';return}history.replaceChildren();const w=document.createElement('div');w.className='entChatWelcome';w.innerHTML='<b>Ready for your next task</b>Type a request, choose a specialist, or speak locally. No external post is sent automatically.';history.append(w);by('enterpriseChatNote').textContent='Session view cleared; no project data deleted.';countMessages=0});
+ const quick=home.querySelector('.hudQuick');if(quick)for(const [href,label] of [['/tutorial-studio','Tutorial Studio ↗'],['/private-money','Private Money Planner ↗']]){if(!quick.querySelector('a[href="'+href+'"]')){const a=document.createElement('a');a.href=href;a.textContent=label;quick.append(a)}}
+ // Chat always remains in this browser session only; no private API payloads stored.
+ const agentTab=document.querySelector('.hqMobileNav a[data-tab="agents"]');if(agentTab){agentTab.href='#enterprise-chat';for(const n of agentTab.childNodes)if(n.nodeType===3)n.textContent='Dapple AI'}
+})();
+
+
+</script>
+<!-- APPLE-ENTERPRISE-DASHBOARD-END -->
+<!-- APPLE-ENTERPRISE-PRIVATE-BACKDROPS-BEGIN -->
+<style>
+
+/* Private user-supplied reference art, scoped to workspace heroes. Original visual fallback remains. */
+.entHero.entPhotoReady{isolation:isolate;background:linear-gradient(122deg,#071624,#102736)!important;overflow:hidden}
+.entHero.entPhotoReady::before{content:"";position:absolute;inset:0 0 0 29%;background-image:linear-gradient(90deg,#071624 0%,rgba(7,22,36,.80) 14%,rgba(7,22,36,.15) 43%,rgba(5,14,23,.20) 100%),var(--entPhoto);background-repeat:no-repeat;background-size:cover;background-position:center 34%;mask-image:none;pointer-events:none;opacity:1;filter:saturate(.93) brightness(.83);z-index:0}
+.entHero.entPhotoReady .entBrain{visibility:hidden}
+.entHero.entPhotoReady .entHeroText{max-width:56%;text-shadow:0 1px 2px #000}
+.entHero.entPhotoReady .entHeroKicker{color:#9be9fc}
+.entHero.entPhotoReady .entHeroTitle{color:#effbff!important;text-shadow:0 2px 6px #020a12}
+.entHero.entPhotoReady .entHeroCaption{color:#d5eaf3}
+.entHero.entPhotoReady .entHeroBadge{background:#05131dde}
+.entHero.entPhotoReady .entBackdropLabel{position:absolute;z-index:3;right:14px;bottom:13px;padding:5px 7px;color:#f1f3f3;background:#040911ad;border:1px solid #5f8294;border-radius:4px;font:12px/1 var(--mono,monospace);letter-spacing:.7px;pointer-events:none}
+.entHero.entPhotoReady[data-backdrop="gold"]{background:linear-gradient(122deg,#16110d,#252016 65%)!important;border-color:#b37c39}
+.entHero.entPhotoReady[data-backdrop="gold"]::before{inset:0 0 0 32%;background-image:linear-gradient(90deg,#17110c 0%,rgba(23,17,12,.83) 18%,rgba(15,12,10,.28) 47%,rgba(6,10,17,.15) 100%),var(--entPhoto);background-size:cover,145% auto;background-position:center,center 45%;filter:saturate(.89) brightness(.67) blur(.65px)}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroKicker{color:#ffd28a}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroTitle{color:#fff0d3!important}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroCaption{color:#f3e5ca}
+.entHero.entPhotoReady[data-backdrop="gold"] .entBackdropLabel{border-color:#96713c;color:#ffe4b3}
+.entHero.entPhotoReady[data-backdrop="card"]{min-height:215px;--brain:#ffb16d;--brain-dim:#9b532a;background:linear-gradient(115deg,#141516,#292016 70%)!important;border-color:#b16a35;box-shadow:inset 0 1px #ffb75436,0 5px 16px #0005}
+.entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 29%;background-image:linear-gradient(90deg,#151415 0%,rgba(21,20,21,.90) 8%,rgba(25,18,18,.34) 39%,rgba(15,13,16,.14) 100%),var(--entPhoto);background-size:cover;background-position:center 36%;filter:saturate(.90) brightness(.79)}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroText{max-width:49%}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroKicker{color:#ffc183}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroTitle{color:#fff2dc!important}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroCaption{color:#f6e5d2}
+.entHero.entPhotoReady[data-backdrop="card"] .entBackdropLabel{border-color:#b8804e;color:#ffdcaa}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){
+ .entHero.entPhotoReady .entHeroText{max-width:67%}
+ .entHero.entPhotoReady::before{inset:0 0 0 13%;background-image:linear-gradient(90deg,#071624 0%,rgba(7,22,36,.82) 22%,rgba(7,22,36,.28) 70%,rgba(5,14,23,.25) 100%),var(--entPhoto);background-position:center 35%}
+ .entHero.entPhotoReady[data-backdrop="gold"]::before{inset:0 0 0 12%;background-image:linear-gradient(90deg,#17110c 0%,rgba(23,17,12,.83) 32%,rgba(15,12,10,.4) 68%,rgba(6,10,17,.20) 100%),var(--entPhoto);background-size:cover,cover;background-position:center,center 46%}
+ .entHero.entPhotoReady[data-backdrop="card"]{min-height:180px}
+ .entHero.entPhotoReady[data-backdrop="card"] .entHeroText{max-width:64%}
+ .entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 15%;background-image:linear-gradient(90deg,#151415 0%,rgba(21,20,21,.90) 20%,rgba(25,18,18,.47) 58%,rgba(15,13,16,.20) 100%),var(--entPhoto);background-position:center 37%}
+ .entHero.entPhotoReady .entBackdropLabel{right:7px;bottom:10px;font-size:10px;letter-spacing:.2px;padding:4px 5px}
+}
+
+/* Keep the full supplied sports montage visible rather than clipping athlete faces. */
+.entHero.entPhotoReady[data-backdrop="card"]{min-height:238px}
+.entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 31%;background-image:linear-gradient(90deg,#151415 0%,rgba(21,20,21,.85) 17%,rgba(25,18,18,.26) 55%,rgba(15,13,16,.12) 100%),var(--entPhoto);background-size:cover,contain;background-position:center,right center;filter:saturate(.92) brightness(.88)}
+.entHero.entPhotoReady[data-backdrop="blue"]::before{background-position:center 17%}
+.entHero.entPhotoReady[data-backdrop="gold"]::before{background-size:cover,220% auto;background-position:center,center 43%;filter:saturate(.90) brightness(.68) blur(1.1px)}
+main>article{scroll-margin-top:calc(var(--hud-head,66px) + 10px)}
+@media(max-width:810px),(pointer:coarse) and (max-width:1050px){
+ .entHero.entPhotoReady[data-backdrop="card"]{min-height:190px}.entHero.entPhotoReady[data-backdrop="card"]::before{inset:0 0 0 12%;background-size:cover,cover;background-position:center,center 31%;filter:saturate(.86) brightness(.69)}
+ .entHero.entPhotoReady[data-backdrop="blue"]::before{background-position:center 20%}
+ .entHero.entPhotoReady[data-backdrop="gold"]::before{background-size:cover,170% auto;background-position:center,center 46%}
+}
+
+
+</style>
+<script>
+
+(()=>{
+ function init(){
+ const paths={card:'/private-card-desk-background.png',blue:'/private-lab-background.jpeg',gold:'/private-command-background.jpeg'};
+ const heroes=[...document.querySelectorAll('.entHero')];
+ if(!heroes.length)return;
+ function mode(el){if(el.closest('#enterprise-chat'))return'gold';if(el.closest('#sales')||location.pathname==='/card-sourcing')return'card';return'blue'}
+ function load(el){
+  if(el.dataset.photoState)return;const key=mode(el);el.dataset.photoState='loading';el.dataset.backdrop=key;
+  const image=new Image();image.onload=()=>{el.style.setProperty('--entPhoto','url("'+paths[key]+'")');el.classList.add('entPhotoReady');el.dataset.photoState='ready';let label=document.createElement('span');label.className='entBackdropLabel';label.textContent=key==='card'?'OWNER REFERENCE ART':'REFERENCE ART · NOT LIVE DATA';el.append(label)};
+  image.onerror=()=>{el.dataset.photoState='fallback'};image.src=paths[key];
+ }
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){load(e.target);observer.unobserve(e.target)}},{rootMargin:'20px'});heroes.forEach(el=>observer.observe(el))}
+ else heroes.forEach(load);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+
+</script>
+<!-- APPLE-ENTERPRISE-PRIVATE-BACKDROPS-END -->
+
+
+<style id="enterprise-glass-readability-v1">
+/* Readable glass command console: cool graphite, ice blue and restrained ultraviolet. */
+:root{--glass:rgba(8,20,34,.78);--glass-raised:rgba(22,39,56,.72);--glass-border:rgba(145,204,233,.30);--glass-ice:#8de7ff;--glass-violet:#ab9fff;--glass-muted:#c0d1e0;--glass-ink:#f2f8ff;--lime:#8de7ff;--gold:#b8adff;--cyan:#8de7ff;--sub:#c0d1e0;--line:#416278}
+body:not(.entToolPage){font-size:17px;color:var(--glass-ink);background:radial-gradient(ellipse at 72% 9%,#1b3856 0,transparent 55%),radial-gradient(ellipse at 20% 98%,#302a4e 0,transparent 52%),#060d18!important;}
+body.ent-workspace,body.entToolPage{background:linear-gradient(100deg,rgba(4,12,24,.80),rgba(4,14,28,.66)),url('/private-lab-background.jpeg') center 31%/cover fixed no-repeat,#081521!important;}
+body.ent-chat{background:linear-gradient(90deg,rgba(5,14,25,.88),rgba(9,18,31,.70)),url('/private-command-background.jpeg') center/cover fixed no-repeat,#081521!important;}
+body.ent-workspace:has(#sales:not([hidden])){background:linear-gradient(100deg,rgba(7,15,26,.88),rgba(12,19,34,.78)),url('/private-card-desk-background.png') center/cover fixed no-repeat,#081521!important;}
+body.entToolPage{font-size:17px!important;line-height:1.55!important;}
+.bar,aside,.hqMobileNav,.entToolBar{background:rgba(10,24,39,.83)!important;border-color:var(--glass-border)!important;box-shadow:0 8px 28px #0003!important;backdrop-filter:blur(13px) saturate(1.15);-webkit-backdrop-filter:blur(13px) saturate(1.15);}
+.bar .brand small,.railend,#crumb,.entHeroKicker,.entToolBrand small{color:#bcd7e7!important;letter-spacing:.9px!important;}
+#linksCC a,.entToolNav a{font-size:16px!important;color:#dcecf7!important;white-space:normal;overflow-wrap:anywhere;line-height:1.35;}
+#linksCC a:hover,#linksCC a.active,#linksCC a[aria-current=page],.entToolNav a:hover{background:rgba(115,188,233,.15)!important;border-color:#83cbe566!important;color:#e5f9ff!important;box-shadow:inset 3px 0 #8ce5fb!important;}
+.card:not(.hudHero),.panel,.hudStrip,.hudRight .card,.hudComposer.card,.entChatHeader,.entChatHistory,body.ent-workspace main>article:not(#home):not(#enterprise-chat)>.card,body.entToolPage .card,body.entToolPage .panel,body.entToolPage fieldset{background:linear-gradient(138deg,rgba(19,38,56,.76),rgba(8,20,34,.66))!important;border-color:var(--glass-border)!important;box-shadow:0 12px 32px rgba(0,0,0,.20),inset 0 1px rgba(198,231,255,.08)!important;border-radius:14px!important;}
+.hudHero.card{border:1px solid rgba(157,215,245,.36)!important;box-shadow:0 12px 32px #0004!important;}
+.hudStripHeader,.hudRight .card h2,.hudComposer h2,.entChatHeader b{color:#d9eeff!important;font-size:16px!important;text-transform:none!important;letter-spacing:.4px!important;}
+.hudRight .card h2:before{color:#91deef!important;}
+.hudTile,.hudTile.gold,.hudQuick.quick a,.quick a{background:rgba(20,44,62,.66)!important;border-color:rgba(140,198,226,.40)!important;box-shadow:inset 0 1px rgba(191,234,255,.09)!important;min-height:86px;}
+.hudTile strong{font-size:15px!important;line-height:1.3!important;}
+.hudTile small{font-size:13px!important;line-height:1.35!important;color:#c0d8e7!important;}
+.hudTile svg,.hudTile.gold svg{color:#8de7ff!important;stroke:#8de7ff!important;}
+.hudRight .rowCC,.hudRight #statsCC div,.hudRight .emptyCC,.hudSatVisual p,.hudHealth p{font-size:14px!important;line-height:1.5;}
+.hudRight .rowCC span,.hudRight .rowCC em,.hudRight .footCC,.hudRight #statsCC b{font-size:13px!important;}
+.hudComposerRow,.entChatHistory,.entBubble,.entChatHeader{border-color:rgba(142,209,238,.37)!important;}
+.entChatHistory{background:rgba(6,16,29,.68)!important;}
+.entBubble.ai{background:rgba(26,63,83,.72)!important;border-color:rgba(123,208,237,.46)!important;}
+.entBubble.owner{background:rgba(64,54,99,.69)!important;border-color:rgba(171,159,255,.48)!important;color:#f1efff!important;}
+.entBubbleHeader,.entBubble.owner .entBubbleHeader{color:#c6dffd!important;letter-spacing:.4px!important;font-size:13px!important;}
+.entBubbleHeader time{font-size:12px!important;}
+.hudComposerRow #task,textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]),select{font-size:17px!important;}
+.hudComposerRow{background:rgba(5,16,30,.66)!important;box-shadow:none!important;}
+.hudComposerRow #role,.hudComposerRow #improveprompt,.hudComposerRow #mic,.hudComposerRow #ask{font-size:15px!important;}
+button:not(.danger),a.btn,body.entToolPage button:not(.danger),body.entToolPage a.btn{color:#e9f6ff!important;background:rgba(24,59,80,.72)!important;border-color:rgba(126,201,234,.48)!important;box-shadow:inset 0 1px #c6e9ff18!important;}
+button:hover:not(.danger),a.btn:hover{background:rgba(66,114,145,.55)!important;}
+button.danger{color:#fff2f0!important;}
+.hudComposerRow #ask{color:#0b2033!important;background:#a5e4fc!important;}
+input,select,textarea,body.entToolPage input:not([type=checkbox]):not([type=radio]),body.entToolPage textarea,body.entToolPage select{background:rgba(5,16,30,.82)!important;border-color:rgba(136,189,221,.42)!important;color:#ecf7ff!important;}
+input[type=checkbox],input[type=radio]{accent-color:#8de7ff;}
+body.entToolPage pre,body.entToolPage code,pre,code{background:rgba(4,14,26,.78)!important;color:#e5f8ff!important;overflow-wrap:anywhere;}
+.entHero{border-color:rgba(152,204,235,.38)!important;box-shadow:0 10px 26px #0003!important;}
+.entHero.entPhotoReady{box-shadow:0 10px 26px #0003!important;}
+.entHeroTitle,.entHero.entPhotoReady .entHeroTitle{color:#f5faff!important;text-shadow:0 2px 5px #010912c9!important;}
+.entHeroCaption,.entHero.entPhotoReady .entHeroCaption{color:#dbe9f7!important;font-size:17px!important;line-height:1.5;}
+.entHeroBadge,.entBackdropLabel,.entHero.entPhotoReady[data-backdrop] .entBackdropLabel{background:rgba(9,24,40,.75)!important;color:#c8eaff!important;border-color:rgba(157,215,245,.44)!important;}
+.entToolBrand svg{color:#9edaf8!important;filter:none!important;}
+.muted,body.entToolPage .muted,body.entToolPage small{color:#c0d1e0!important;}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #b5dfff!important;outline-offset:2px;}
+@media (min-width:1051px){:root{--hud-rail:205px;--hud-head:72px}.hudTile{grid-template-columns:22px minmax(0,1fr)}.hudComposerRow:has(#improveprompt){grid-template-columns:auto minmax(0,1fr) auto;}.hudComposerRow #role{grid-column:1/3;grid-row:2}.hudComposerRow #improveprompt{grid-column:3;grid-row:2}.hudHero.card{height:clamp(280px,38vh,440px)}}
+@media(max-width:680px){body.entToolPage,body.ent-workspace,body.ent-chat{background-attachment:scroll!important;} .bar .brand b{font-size:15px!important}.bar .brand small{font-size:10px!important}.hudHero .coreText span,.hudHero .coreText small{font-size:11px!important}.hudHero .coreText strong{font-size:12px!important}.hudHero .hud3dTag,.hudHero .hudDecor,.hudHero button.hud3dPause{font-size:10px!important}.hudTile strong{font-size:14px!important}.hudTile small{font-size:12px!important}.hudTile{min-height:82px}.hudComposerRow #mic,.hudComposerRow #ask,.hudComposerRow #improveprompt{font-size:13px!important;padding:9px 6px!important}.hudComposerRow #role{font-size:14px!important}.entHeroCaption,.entHero.entPhotoReady .entHeroCaption{font-size:15px!important}.entToolNav a{font-size:14px!important;padding:8px 10px!important}.entHeroText,.entHero.entPhotoReady .entHeroText{max-width:80%!important}.entChatHeader{flex-wrap:wrap}.entBubble{max-width:95%}.hudStripHeader{flex-wrap:wrap}.hqMobileNav a{font-size:12px!important}.entBackdropLabel{font-size:10px!important;letter-spacing:0!important}.entToolBar{flex-wrap:wrap!important}.hudTile{grid-template-columns:18px minmax(0,1fr)}}
+@media(prefers-reduced-transparency:reduce){.card:not(.hudHero),.panel,.hudStrip,.entChatHistory{background:#101f30!important}.bar,aside,.hqMobileNav{backdrop-filter:none!important;background:#102033!important}}
+
+.entHero.entPhotoReady[data-backdrop="gold"]{background:linear-gradient(122deg,#0a182b,#143245 65%)!important;border-color:#527b90!important;}
+.entHero.entPhotoReady[data-backdrop="gold"]::before{background-image:linear-gradient(90deg,#0a192b 0%,rgba(10,25,43,.75) 23%,rgba(5,23,40,.24) 75%,rgba(7,16,31,.15) 100%),var(--entPhoto)!important;filter:saturate(.8) hue-rotate(145deg) brightness(.82)!important;}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroTitle,.entHero.entPhotoReady[data-backdrop="gold"] .entHeroCaption{color:#e8f8ff!important;}
+.entHero.entPhotoReady[data-backdrop="gold"] .entHeroKicker,.entHero.entPhotoReady[data-backdrop="gold"] .entBackdropLabel{color:#b9edff!important;}
+.entHero.entPhotoReady[data-backdrop="gold"] .entBackdropLabel{border-color:#6390ad!important;}
+.entHero.entPhotoReady[data-backdrop="gold"]::after{background:linear-gradient(90deg,#8de7ff,transparent 65%,#9aaaff)!important;}
+.hudHero .hudHeroTag,.hudHero .hud3dTag{color:#c5f0ff!important;border-color:#709fb6!important;background:rgba(6,20,36,.8)!important;}
+.hudHero .coreText .hudAiname{color:#d0f5ff!important;letter-spacing:1.2px!important;}
+.hudHero .coreText small,.hudHero .coreText span{color:#c8e6f8!important;}
+.hudRing{filter:drop-shadow(0 0 7px #62caff60)!important;}
+.hudHero.hud3dReady .hudRing{filter:drop-shadow(0 0 6px #63d9ff70)!important;}
+.hudComposer.card{border-color:#709ab255!important;}
+.hudComposerRow #mic{background:rgba(43,70,106,.85)!important;color:#e2f2ff!important;border-color:#7bc8e8!important;}
+.hqMobileNav a.active{background:rgba(45,87,119,.48)!important;color:#c2eeff!important;border-color:#8ad8f7aa!important;}
+.entChatWelcome b{color:#c5edff!important;}
+body.ent-chat{background:linear-gradient(90deg,rgba(5,14,25,.80),rgba(9,18,31,.63)),url('/private-command-background.jpeg') center/cover fixed no-repeat,#081521!important;}
+@media(max-width:680px){.hudHero .hudHeroTag{top:9px!important;left:9px!important;max-width:44%;font-size:10px!important;letter-spacing:.35px!important;line-height:1.3;white-space:normal!important}.hudHero .hud3dTag{max-width:45%;font-size:10px!important;white-space:normal!important;text-align:right}.hudHero button.hud3dPause{top:39px!important}.hudHero .coreText{top:43%!important;height:42%!important}.hudHero .hudDecor{font-size:9px!important;bottom:7px!important;letter-spacing:.15px!important;max-width:48%;text-align:right}.hudHero .coreText .hudAiname{font-size:15px!important}.hudHero .coreText small{letter-spacing:1px!important}.hudHero .coreText span{line-height:1.2!important}.entHero.entPhotoReady[data-backdrop="gold"]::before{inset:0 0 0 8%!important}.entHero.entPhotoReady .entHeroText{max-width:84%!important}}
+
+/* Holographic reference finish: tint the artwork, not the interface text. */
+.entHero.entPhotoReady[data-backdrop="gold"]::before{filter:grayscale(1) sepia(.85) hue-rotate(153deg) saturate(1.5) brightness(.86)!important;}
+.entHero.entPhotoReady[data-backdrop="card"]{background:linear-gradient(115deg,#0b1725,#152b3c 70%)!important;border-color:#7098ae!important;}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroTitle{color:#e5f6ff!important;}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroKicker{color:#c3e9ff!important;}
+.entHero.entPhotoReady[data-backdrop="card"] .entHeroCaption{color:#dcebfa!important;}
+.entHero.entPhotoReady[data-backdrop="card"]::before{background-image:linear-gradient(90deg,#0b1725 0%,rgba(11,23,37,.84) 18%,rgba(10,24,37,.20) 62%,rgba(5,17,33,.08) 100%),var(--entPhoto)!important;}
+@media(max-width:680px){.entHero.entPhotoReady{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;min-height:0!important;padding:18px 13px!important;}.entHero.entPhotoReady .entHeroText{max-width:100%!important;}.entHero.entPhotoReady .entBackdropLabel{position:relative!important;inset:auto!important;align-self:flex-start!important;max-width:100%;margin:2px 0 0!important;}.entChatHistory{height:clamp(260px,38vh,380px)!important;min-height:260px!important;}.entChatWelcome{margin:10px auto!important;}.entChatShell .hudComposer{position:relative!important;bottom:auto!important;}.entChatShell .hudComposer.card{border-color:#709ab255!important;}}
+</style>
+</body></html>
